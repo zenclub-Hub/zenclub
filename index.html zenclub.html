@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenClub Think Tank | Free research help</title>
+<meta name="claude:search" content="Website for ZenClub Think Tank, which offers free AI-assisted research on politics, economics, history, geography, international relations, national news and geopolitics. Visitors tap a subject to see an example question, then find a request form. A colorful single landing page in pine green and gold.">
+<meta name="description" content="Free, AI-assisted research for nonprofits, students, small businesses and community groups.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--ink:#112b2d;--card:#fff;--line:#b9cbc7;--pine:#14585a;--on:#fff;--gold:#f0ad2e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2224;--ink:#e6efec;--card:#173033;--line:#345255;--pine:#8fd0c6;--on:#0f2224}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,nav,button,.btn{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+a{color:var(--pine)}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding-top:1.25rem;padding-bottom:1.25rem}
+nav strong{font-size:1.2rem}
+nav a{margin-right:1rem}
+.hero{position:relative;padding:4rem 0 5rem;overflow:hidden}
+.hero::after{content:"";position:absolute;width:18rem;height:18rem;right:-4rem;top:2rem;border:1.6rem solid var(--gold);border-right-color:transparent;border-radius:50%;transform:rotate(-30deg);opacity:.85}
+.hero>*{position:relative;z-index:1}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);margin:0 0 1rem;max-width:13ch}
+.hero p{max-width:34rem;font-size:1.2rem}
+.btn,button{display:inline-block;background:var(--pine);color:var(--on);border:0;padding:.85rem 1.4rem;border-radius:2rem;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-size:2rem;margin:0 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem}
+h3{margin:0 0 .3rem}
+.grid p{margin:0}
+ol{padding-left:1.2rem;max-width:40rem}
+li{margin-bottom:.6rem}
+dl{margin:0}
+dt{font:800 1.1rem "Bricolage Grotesque",sans-serif}
+dd{margin:0 0 1rem}
+form{display:grid;gap:1rem;max-width:36rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.7rem;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{padding:2rem 0;font-size:.95rem}
+.hero{margin:.5rem 0 1rem;padding:4rem 1.5rem;border-radius:1.5rem;background:#10474a;color:#fff}
+.hero::after{right:-6rem;top:-4rem;width:22rem;height:22rem;opacity:.4;animation:draw 1.4s ease-out}
+@keyframes draw{from{transform:rotate(-300deg);opacity:0}}
+.hero .btn{background:var(--gold);color:#112b2d}
+.topics{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.topics button{background:var(--card);color:var(--ink);border:2px solid var(--c);padding:.6rem 1rem;font-size:.95rem}
+.topics button[aria-pressed="true"]{background:var(--c);color:#fff}
+#panel{background:var(--c);color:#fff;padding:1.75rem;border-radius:1.25rem}
+#panel h3{font-size:1.6rem}
+#panel .q{font-size:1.35rem;line-height:1.35}
+#panel button{background:#fff;color:#112b2d}
+.steps{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:1rem;padding:1.25rem;margin:0}
+.steps li::before{content:counter(s);display:block;font:800 2.5rem "Bricolage Grotesque",sans-serif;color:var(--pine)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.team div{background:var(--card);border-radius:1rem;padding:1.25rem;border-top:.4rem solid var(--gold)}
+.team dd{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="wrap"><strong>ZenClub Think Tank</strong><div><a href="#services">Services</a><a href="#team">Team</a><a href="#hire">Request research</a></div></nav>
+
+<main class="wrap">
+<div class="hero">
+<h1>What do you want to understand?</h1>
+<p>Free research on politics, economics, history, geography and world affairs for nonprofits, students, small businesses and community groups.</p>
+<a class="btn" href="#services">Choose a subject</a>
+</div>
+
+<section id="services">
+<h2>Services: pick a subject</h2>
+<div class="topics" id="topics"></div>
+<div id="panel" aria-live="polite"></div>
+<p>We can deliver your research as a policy or law brief, literature review, market or community scan, or data summary.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ol class="steps">
+<li>You send us your question and deadline.</li>
+<li>We reply by email to agree on the scope and a delivery date.</li>
+<li>Our AI assistants help research and draft the report.</li>
+<li>Our CEO checks the sources and sends it to you.</li>
+</ol>
+</section>
+
+<section id="team">
+<h2>Our team</h2>
+<p id="ceo">Led by our founder and CEO, who is responsible for every report.</p>
+<p>The roles below are AI tools directed by the CEO, not human staff.</p>
+<dl class="team">
+<div><dt>Assistant CEO (AI)</dt><dd>Plans each project and breaks your question into tasks.</dd></div>
+<div><dt>Research assistant (AI)</dt><dd>Finds and summarizes sources.</dd></div>
+<div><dt>Editor (AI)</dt><dd>Drafts the report and flags weak or unsupported claims.</dd></div>
+</dl>
+</section>
+
+<section id="hire">
+<h2>Request research</h2>
+<p>It’s free. Please don’t send confidential or personal data. We don’t write graded assignments or give legal or medical advice.</p>
+<form id="f">
+<label>Your name<input name="name" required></label>
+<label>Your email<input name="email" type="email" required></label>
+<label>Type of work<select name="type"><option>Policy or law brief</option><option>Literature review</option><option>Market or community scan</option><option>Data summary</option><option>Something else</option></select></label>
+<label>Your question and deadline<textarea name="question" rows="5" required></textarea></label>
+<button type="submit">Open email to send</button>
+<p id="msg" role="status"></p>
+</form>
+</section>
+</main>
+<footer class="wrap">ZenClub Think Tank. Free, AI-assisted research.</footer>
+
+<script>
+// EDIT THESE TWO LINES
+const CONTACT_EMAIL = "";   // e.g. "zenclub.research@gmail.com"
+const CEO_NAME = "";        // your name
+
+if (CEO_NAME) document.getElementById("ceo").textContent = "Led by " + CEO_NAME + ", founder and CEO, who is responsible for every report.";
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  if (!CONTACT_EMAIL) { msg.textContent = "Requests aren’t open yet. Please check back soon."; return; }
+  const d = new FormData(e.target);
+  const body = `Name: ${d.get("name")}\nReply to: ${d.get("email")}\nType: ${d.get("type")}\n\n${d.get("question")}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Research request: " + d.get("type"))}&body=${encodeURIComponent(body)}`;
+  msg.textContent = "Your email app should open. Press send there to finish. If nothing opens, email " + CONTACT_EMAIL + ".";
+});
+
+const TOPICS = [
+  ["Politics research", "#a8325a", "Elections, parliaments, parties and policy, with the evidence and the main arguments on each side.", "How do coalition governments change the way laws get passed?"],
+  ["Economic research", "#1f7a4d", "Prices, jobs, trade and budgets explained using public data.", "What does a change in interest rates mean for small businesses?"],
+  ["History research", "#8a5a12", "Events, people and movements, traced through reliable sources.", "What led to the Non-Aligned Movement?"],
+  ["Geography research", "#2f6f9e", "Places, climate, resources and population, and how they shape lives.", "How do monsoons shape where and what people farm?"],
+  ["International relations", "#6246a8", "Treaties, diplomacy and global institutions.", "What can the UN Security Council actually do?"],
+  ["National news research", "#b4461f", "Background on a news story, separating what is confirmed from what is claimed.", "What does a newly passed law change, and who does it affect?"],
+  ["Geopolitics research", "#14585a", "How location, power and resources drive relations between countries.", "Why do narrow sea routes matter so much to world trade?"]
+];
+const box = document.getElementById("topics"), panel = document.getElementById("panel"), sel = document.querySelector("select");
+function show(i) {
+  const [name, color, about, q] = TOPICS[i];
+  [...box.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  panel.style.setProperty("--c", color);
+  panel.innerHTML = `<h3>${name}</h3><p>${about}</p><p class="q">For example: ${q}</p><button type="button">Request this research</button>`;
+  panel.querySelector("button").onclick = () => { sel.value = name; document.getElementById("hire").scrollIntoView(); };
+}
+TOPICS.forEach(([name, color], i) => {
+  sel.add(new Option(name), i);
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = name;
+  b.style.setProperty("--c", color);
+  b.onclick = () => show(i);
+  box.append(b);
+});
+sel.selectedIndex = 0;
+show(0);
+</script>
+</body>
+</html>
