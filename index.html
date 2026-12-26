@@ -100,13 +100,13 @@ footer{padding:2rem 0;font-size:.95rem}
 
 <section id="hire">
 <h2>Request research</h2>
-<p>It’s free. Please don’t send confidential or personal data. We don’t write graded assignments or give legal or medical advice.</p>
+<p>It’s free. Please don’t send confidential or personal data. We don’t write graded assignments or give legal or medical advice. Your request is sent and stored through Formspree, our form service.</p>
 <form id="f">
 <label>Your name<input name="name" required></label>
 <label>Your email<input name="email" type="email" required></label>
 <label>Type of work<select name="type"><option>Policy or law brief</option><option>Literature review</option><option>Market or community scan</option><option>Data summary</option><option>Something else</option></select></label>
 <label>Your question and deadline<textarea name="question" rows="5" required></textarea></label>
-<button type="submit">Open email to send</button>
+<button type="submit">Send request</button>
 <p id="msg" role="status"></p>
 </form>
 </section>
@@ -115,19 +115,26 @@ footer{padding:2rem 0;font-size:.95rem}
 
 <script>
 // EDIT THESE TWO LINES
-const CONTACT_EMAIL = "";   // e.g. "zenclub.research@gmail.com"
+const FORM_ENDPOINT = "";   // your Formspree form link, like "https://formspree.io/f/abcdwxyz"
 const CEO_NAME = "";        // your name
 
 if (CEO_NAME) document.getElementById("ceo").textContent = "Led by " + CEO_NAME + ", founder and CEO, who is responsible for every report.";
 
-document.getElementById("f").addEventListener("submit", e => {
+document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
-  const msg = document.getElementById("msg");
-  if (!CONTACT_EMAIL) { msg.textContent = "Requests aren’t open yet. Please check back soon."; return; }
-  const d = new FormData(e.target);
-  const body = `Name: ${d.get("name")}\nReply to: ${d.get("email")}\nType: ${d.get("type")}\n\n${d.get("question")}`;
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Research request: " + d.get("type"))}&body=${encodeURIComponent(body)}`;
-  msg.textContent = "Your email app should open. Press send there to finish. If nothing opens, email " + CONTACT_EMAIL + ".";
+  const form = e.target, msg = document.getElementById("msg"), btn = form.querySelector("button");
+  if (!FORM_ENDPOINT) { msg.textContent = "Requests aren’t open yet. Please check back soon."; return; }
+  btn.disabled = true;
+  msg.textContent = "Sending…";
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    msg.textContent = "Request sent. We’ll reply to your email address.";
+  } catch {
+    msg.textContent = "Your request wasn’t sent. Please try again later.";
+  }
+  btn.disabled = false;
 });
 
 const TOPICS = [
@@ -161,3 +168,4 @@ show(0);
 </script>
 </body>
 </html>
+
