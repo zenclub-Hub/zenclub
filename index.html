@@ -1,930 +1,1710 @@
-<!doctype html>
-<html lang="en">
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZenClub Think Tank | Free research help</title>
-<meta name="claude:search" content="Website for ZenClub Think Tank, offering free AI-assisted research on politics, economics, history, geography and world affairs. It has services, PDF reports, a request page, login, order tracking, a team desk and a help chat, with a sticky menu in pine green and gold.">
-<meta name="description" content="Free, AI-assisted research for nonprofits, students, small businesses and community groups.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#eef3f1;--ink:#112b2d;--card:#fff;--line:#b9cbc7;--pine:#14585a;--on:#fff;--gold:#f0ad2e}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2224;--ink:#e6efec;--card:#173033;--line:#345255;--pine:#8fd0c6;--on:#0f2224}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 "Source Serif 4",Georgia,serif}
-h1,h2,h3,nav,button,.btn{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
-.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
-a{color:var(--pine)}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding-top:1.25rem;padding-bottom:1.25rem}
-nav strong{font-size:1.2rem}
-nav a{margin-right:1rem}
-.hero{position:relative;padding:4rem 0 5rem;overflow:hidden}
-.hero::after{content:"";position:absolute;width:18rem;height:18rem;right:-4rem;top:2rem;border:1.6rem solid var(--gold);border-right-color:transparent;border-radius:50%;transform:rotate(-30deg);opacity:.85}
-.hero>*{position:relative;z-index:1}
-h1{font-size:clamp(2.4rem,8vw,4.6rem);margin:0 0 1rem;max-width:13ch}
-.hero p{max-width:34rem;font-size:1.2rem}
-.btn,button{display:inline-block;background:var(--pine);color:var(--on);border:0;padding:.85rem 1.4rem;border-radius:2rem;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-h2{font-size:2rem;margin:0 0 1.5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem}
-h3{margin:0 0 .3rem}
-.grid p{margin:0}
-ol{padding-left:1.2rem;max-width:40rem}
-li{margin-bottom:.6rem}
-dl{margin:0}
-dt{font:800 1.1rem "Bricolage Grotesque",sans-serif}
-dd{margin:0 0 1rem}
-form{display:grid;gap:1rem;max-width:36rem}
-label{display:grid;gap:.3rem;font-weight:600}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.7rem;width:100%}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-footer{padding:2rem 0;font-size:.95rem}
-.hero{margin:.5rem 0 1rem;padding:4rem 1.5rem;border-radius:1.5rem;background:#10474a;color:#fff}
-.hero::after{right:-6rem;top:-4rem;width:22rem;height:22rem;opacity:.4;animation:draw 1.4s ease-out}
-@keyframes draw{from{transform:rotate(-300deg);opacity:0}}
-.hero .btn{background:var(--gold);color:#112b2d}
-.topics{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
-.topics button{background:var(--card);color:var(--ink);border:2px solid var(--c);padding:.6rem 1rem;font-size:.95rem}
-.topics button[aria-pressed="true"]{background:var(--c);color:#fff}
-#panel{background:var(--c);color:#fff;padding:1.75rem;border-radius:1.25rem}
-#panel h3{font-size:1.6rem}
-#panel .q{font-size:1.35rem;line-height:1.35}
-#panel button{background:#fff;color:#112b2d}
-.steps{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;counter-reset:s}
-.steps li{counter-increment:s;background:var(--card);border-radius:1rem;padding:1.25rem;margin:0}
-.steps li::before{content:counter(s);display:block;font:800 2.5rem "Bricolage Grotesque",sans-serif;color:var(--pine)}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
-.team div{background:var(--card);border-radius:1rem;padding:1.25rem;border-top:.4rem solid var(--gold)}
-.team dd{margin:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-[hidden]{display:none!important}
-nav div{display:flex;flex-wrap:wrap}
-.topics button{width:calc(50% - .3rem);border-radius:1rem}
-.topics svg,.card svg{display:block;width:100%;background:var(--c);border-radius:.7rem;margin-bottom:.6rem}
-.card{background:var(--card);border-radius:1rem;padding:1rem}
-.top{position:sticky;top:0;z-index:15;background:var(--card);border-bottom:3px solid var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font:800 1.3rem/1 "Bricolage Grotesque",sans-serif}
-.brand small{display:block;font-size:.6rem;letter-spacing:.28em;color:var(--pine);margin-top:.25rem}
-.mark{width:2.1rem;height:2.1rem;border:.38rem solid var(--gold);border-right-color:transparent;border-radius:50%;transform:rotate(-30deg)}
-#menu{display:none;padding:.55rem 1rem;font-size:.9rem}
-#links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.1rem;padding:0}
-#links a{margin:0;padding:.5rem .65rem;border-radius:.5rem;text-decoration:none;color:var(--ink);font-weight:500;font-size:.9rem}
-#links a:hover{background:var(--bg)}
-#links a[aria-current]{background:var(--pine);color:var(--on)}
-#links a.cta{background:var(--gold);color:#112b2d;font-weight:800;margin-left:.4rem}
-@media (max-width:68rem){#menu{display:block}#links{display:none;width:100%;flex-direction:column;align-items:stretch;padding-top:.6rem}#links.open{display:flex}#links a{padding:.75rem 1rem;font-size:1rem;border-bottom:1px solid var(--line)}#links a.cta{margin:.6rem 0 0;text-align:center}}
-.hero{margin-top:1rem;background:linear-gradient(135deg,#0b3033,#14585a 55%,#35457e)}
-.btn.ghost,.hero .btn.ghost{background:transparent;color:#fff;border:2px solid #fff;margin-top:.5rem}
-.ticker{overflow:hidden;white-space:nowrap;background:var(--gold);color:#112b2d;border-radius:.8rem;font:800 1rem "Bricolage Grotesque",sans-serif}
-.ticker p{display:inline-block;margin:0;padding:.7rem 0;animation:move 28s linear infinite}
-@keyframes move{to{transform:translateX(-50%)}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.25rem 0 2.5rem;text-align:center}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem .5rem;font-size:.85rem;line-height:1.3}
-.stats b{display:block;font:800 2.2rem "Bricolage Grotesque",sans-serif;color:var(--pine)}
-div.card{border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
-div.card:hover,.topics button:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
-[data-page]{animation:enter .45s ease-out}
-@keyframes enter{from{opacity:0;transform:translateY(14px)}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenClub Think Tank | Bespoke Policy, Geopolitics &amp; Market Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#081512',
+              900: '#0c1f1b',
+              850: '#102722',
+              800: '#15322b',
+              700: '#1c443b',
+              600: '#24584c',
+            },
+            cream: {
+              50: '#f7f9f8',
+              100: '#e9efed',
+              200: '#cedad6',
+              300: '#a3b8b2',
+            },
+            gold: {
+              400: '#e4b963',
+              500: '#d4a345',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0c1f1b;
+      color: #f7f9f8;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081512;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c443b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #24584c;
+    }
+
+    /* Pill transitions */
+    .subject-pill {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .subject-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Drawer backdrop blur */
+    .glass-panel {
+      background: rgba(16, 39, 34, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .typing-dot:nth-child(1) { animation: pulseDot 1.2s infinite 0s; }
+    .typing-dot:nth-child(2) { animation: pulseDot 1.2s infinite 0.2s; }
+    .typing-dot:nth-child(3) { animation: pulseDot 1.2s infinite 0.4s; }
+  </style>
 </head>
-<body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#home"><span class="mark"></span><span>ZenClub<small>THINK TANK</small></span></a><button id="menu" aria-expanded="false" aria-controls="links">☰ Menu</button><nav id="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#reports">Reports</a><a href="#how">How it works</a><a href="#team">Team</a><a href="#track">Track</a><a href="#login">Log in</a><a href="#staff" id="staffNav" hidden>Team desk</a><a href="https://www.instagram.com/z_club_law?lqvp=OTNscTNpcnRmOHRj" target="_blank" rel="noopener">Instagram</a><a class="cta" href="#hire">Request research</a></nav></div></header>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-white">
 
-<main class="wrap">
-<div class="hero" data-page="home">
-<h1>What do you want to understand?</h1>
-<p>Free research on politics, economics, history, geography and world affairs for nonprofits, students, small businesses and community groups.</p>
-<a class="btn" href="#hire">Request free research</a> <a class="btn ghost" href="#reports">Read our reports</a>
-</div>
-<div data-page="home">
-<div class="ticker" aria-hidden="true"><p>Politics ◆ Economics ◆ History ◆ Geography ◆ International relations ◆ National news ◆ Geopolitics ◆ Politics ◆ Economics ◆ History ◆ Geography ◆ International relations ◆ National news ◆ Geopolitics ◆ </p></div>
-<div class="stats"><div><b>₹0</b>cost to clients</div><div><b>7</b>research subjects</div><div><b>4</b>sample reports</div></div>
-<h2>Latest reports</h2><div class="grid" id="homeRep"></div>
-</div>
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-emerald-800/40 bg-forest-900/95 backdrop-blur-md">
+    <!-- Top Contact & Slogan Ribbon -->
+    <div class="bg-forest-950/90 border-b border-emerald-800/30 px-4 sm:px-6 py-1.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+        <span class="text-gold-400 font-semibold tracking-wide">
+          We complete your request at the cost of 0$
+        </span>
+        <div class="flex items-center gap-3 text-cream-200">
+          <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="hover:text-white underline underline-offset-2 decoration-emerald-600 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>zenclubhub@gmail.com</span>
+          </a>
+          <button onclick="copyOfficialEmail()" class="px-2 py-0.5 rounded-md bg-forest-800 hover:bg-forest-700 text-cream-100 border border-emerald-700/40 text-[10px] font-medium transition">
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </div>
 
-<section data-page="services">
-<h2>Services: pick a subject</h2>
-<div class="topics" id="topics"></div>
-<div id="panel" aria-live="polite"></div>
-<p>We can deliver your research as a policy or law brief, literature review, market or community scan, or data summary.</p>
-</section>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#home" onclick="navigateToView('home')" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-forest-700 border border-emerald-500/30 flex items-center justify-center shadow-inner group-hover:border-gold-400/60 transition">
+          <svg class="w-5 h-5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white block leading-none">ZenClub Think Tank</span>
+          <span class="text-[11px] uppercase tracking-widest text-cream-300/80 hidden sm:block mt-1">Intelligence &amp; Research</span>
+        </div>
+      </a>
 
-<section data-page="reports">
-<h2>Reports</h2>
-<p>Researched and drafted with AI. Information as of 26 December 2026.</p>
-<div class="grid" id="rep"></div>
-</section>
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Order Track Button -->
+        <button onclick="navigateToView('portal', 'tracking')" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium text-cream-100 bg-forest-850 hover:bg-forest-800 border border-emerald-700/40 transition">
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          Track Order
+        </button>
 
-<section data-page="how">
-<h2>How it works</h2>
-<ol class="steps">
-<li>You send us your question and deadline.</li>
-<li>We reply by email to agree on the scope and a delivery date.</li>
-<li>Our AI assistants help research and draft the report.</li>
-<li>Our CEO checks the sources and sends it to you.</li>
-</ol>
-</section>
+        <!-- Client Login / Dashboard Button -->
+        <button id="headerAuthBtn" onclick="navigateToView('portal')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-forest-950 hover:bg-white shadow-sm transition">
+          <svg class="w-4 h-4 text-forest-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span id="headerAuthLabel">Client Login</span>
+        </button>
 
-<section data-page="team">
-<h2>Our team</h2>
-<p id="ceo">Led by our founder and CEO, who is responsible for every report.</p>
-<p>The roles below are AI tools directed by the CEO, not human staff.</p>
-<dl class="team">
-<div><dt>Assistant CEO (AI)</dt><dd>Plans each project and breaks your question into tasks.</dd></div>
-<div><dt>Research assistant (AI)</dt><dd>Finds and summarizes sources.</dd></div>
-<div><dt>Editor (AI)</dt><dd>Drafts the report and flags weak or unsupported claims.</dd></div>
-</dl>
-</section>
+        <!-- Dedicated Separate Menu Button -->
+        <button onclick="toggleMenuDrawer(true)" aria-label="Open All Website Options Menu" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-forest-700 hover:bg-forest-600 border border-emerald-500/40 shadow-sm transition">
+          <svg class="w-4 h-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<section data-page="hire">
-<h2>Request research</h2>
-<p>It’s free. Please don’t send confidential or personal data. We don’t write graded assignments or give legal or medical advice. You can also write to us at <a href="mailto:zenclubhub@gmail.com">zenclubhub@gmail.com</a>.</p>
-<form id="f">
-<label>Your name<input name="name" required></label>
-<label>Your email<input name="email" type="email" required></label>
-<label>Type of work<select name="type"><option>Policy or law brief</option><option>Literature review</option><option>Market or community scan</option><option>Data summary</option><option>Something else</option></select></label>
-<label>Your question and deadline<textarea name="question" rows="5" required></textarea></label>
-<button type="submit">Open email to send</button>
-<p id="msg" role="status"></p>
-</form>
-</section>
-<section data-page="login">
-<h2>Log in</h2>
-<form id="auth"><label>Email<input id="em" type="email" required></label><label>Password<input id="pw" type="password" minlength="6" required></label>
-<button name="in">Log in</button><button name="up">Create account</button><button type="button" id="reset">Forgot password</button></form>
-<p id="who" role="status"></p><button type="button" id="out" hidden>Log out</button>
-</section>
-<section data-page="track"><h2>Track your work</h2><div id="mine">Log in to see your orders.</div></section>
-<section data-page="staff"><h2>Team desk</h2><div id="all">Only ZenClub staff can see this.</div></section>
-</main>
-<footer class="wrap">ZenClub Think Tank. Free, AI-assisted research.<br><a href="mailto:zenclubhub@gmail.com">zenclubhub@gmail.com</a> · <a href="https://www.instagram.com/z_club_law?lqvp=OTNscTNpcnRmOHRj" target="_blank" rel="noopener">Instagram @z_club_law</a></footer>
+  <!-- Separate Slide-Out Directory Menu Drawer (All Options Available in Website) -->
+  <div id="menuDrawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMenuDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"></div>
+    <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-forest-900 border-l border-emerald-700/40 shadow-2xl flex flex-col z-10 overflow-y-auto">
+      <div class="p-6 border-b border-emerald-800/50 flex items-center justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Platform Directory</p>
+          <h2 class="text-xl font-bold text-white mt-0.5">All Website Options</h2>
+        </div>
+        <button onclick="toggleMenuDrawer(false)" class="p-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 transition" aria-label="Close Menu">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-<script>
-// EDIT THESE TWO LINES
-const CONTACT_EMAIL = "zenclubhub@gmail.com";
-const CEO_NAME = "";        // your name
+      <div class="p-6 space-y-6 flex-1">
+        <!-- Section 1: Research & Discovery -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-cream-300/70 mb-3">Research &amp; Discovery</h3>
+          <div class="space-y-2">
+            <button onclick="menuNavigate('home', 'top')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
+              <div class="p-2 rounded-xl bg-forest-700 text-gold-400 group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Home &amp; Practice Overview</div>
+                <div class="text-xs text-cream-300 mt-0.5">Capabilities, constitutional &amp; market impact briefs</div>
+              </div>
+            </button>
 
-if (CEO_NAME) document.getElementById("ceo").textContent = "Led by " + CEO_NAME + ", founder and CEO, who is responsible for every report.";
+            <button onclick="menuNavigate('home', 'subject-explorer')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
+              <div class="p-2 rounded-xl bg-forest-700 text-emerald-300 group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm flex items-center gap-2">
+                  Interactive Subject Explorer
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">17 Topics</span>
+                </div>
+                <div class="text-xs text-cream-300 mt-0.5">Explore sample research questions across 17 domains</div>
+              </div>
+            </button>
 
-document.getElementById("f").addEventListener("submit", e => {
-  e.preventDefault();
-  if (window.sendOrder && sendOrder(e.target)) return;
-  const d = new FormData(e.target);
-  const body = `Name: ${d.get("name")}\nReply to: ${d.get("email")}\nType: ${d.get("type")}\n\n${d.get("question")}`;
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Research request: " + d.get("type"))}&body=${encodeURIComponent(body)}`;
-  document.getElementById("msg").textContent = "Your email app should open. Press send there to finish. If nothing opens, email " + CONTACT_EMAIL + ".";
-});
+            <button onclick="menuNavigate('home', 'methodology')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
+              <div class="p-2 rounded-xl bg-forest-700 text-sky-300 group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Research Standards &amp; Turnaround</div>
+                <div class="text-xs text-cream-300 mt-0.5">How our analysts verify primary sources and data</div>
+              </div>
+            </button>
+          </div>
+        </div>
 
-const TOPICS = [
-  ["Politics research", "#a8325a", "Elections, parliaments, parties and policy, with the evidence and the main arguments on each side.", "How do coalition governments change the way laws get passed?"],
-  ["Economic research", "#1f7a4d", "Prices, jobs, trade and budgets explained using public data.", "What does a change in interest rates mean for small businesses?"],
-  ["History research", "#8a5a12", "Events, people and movements, traced through reliable sources.", "What led to the Non-Aligned Movement?"],
-  ["Geography research", "#2f6f9e", "Places, climate, resources and population, and how they shape lives.", "How do monsoons shape where and what people farm?"],
-  ["International relations", "#6246a8", "Treaties, diplomacy and global institutions.", "What can the UN Security Council actually do?"],
-  ["National news research", "#b4461f", "Background on a news story, separating what is confirmed from what is claimed.", "What does a newly passed law change, and who does it affect?"],
-  ["Geopolitics research", "#14585a", "How location, power and resources drive relations between countries.", "Why do narrow sea routes matter so much to world trade?"]
-];
-const box = document.getElementById("topics"), panel = document.getElementById("panel"), sel = document.querySelector("select");
-function show(i) {
-  const [name, color, about, q] = TOPICS[i];
-  [...box.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-  panel.style.setProperty("--c", color);
-  panel.innerHTML = `<h3>${name}</h3><p>${about}</p><p class="q">For example: ${q}</p><button type="button">Request this research</button>`;
-  panel.querySelector("button").onclick = () => { sel.value = name; location.hash = "hire"; };
-}
-TOPICS.forEach(([name, color], i) => {
-  sel.add(new Option(name), i);
-  const b = document.createElement("button");
-  b.type = "button";
-  b.innerHTML = art(i) + name;
-  b.style.setProperty("--c", color);
-  b.onclick = () => show(i);
-  box.append(b);
-});
-sel.selectedIndex = 0;
-show(0);
+        <!-- Section 2: Client Workspace & Orders -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-cream-300/70 mb-3">Client Workspace &amp; Reports</h3>
+          <div class="space-y-2">
+            <button onclick="menuNavigate('portal', 'login')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
+              <div class="p-2 rounded-xl bg-forest-700 text-gold-400 group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Client Sign In / Account Portal</div>
+                <div class="text-xs text-cream-300 mt-0.5">Access your dedicated client workspace</div>
+              </div>
+            </button>
 
-function art(i) {
-  const P = ['M20 60H100M28 60V36M44 60V36M60 60V36M76 60V36M92 60V36M22 36H98M40 34a20 18 0 0 1 40 0M60 16V6h12',
-   'M20 62H100M32 62V48M52 62V38M72 62V44M92 62V26M28 34L50 22L68 30L94 8M82 8H94V20',
-   'M40 8H80M40 62H80M44 8C44 30 76 40 76 62M76 8C76 30 44 40 44 62',
-   'M10 60L42 20L60 42L76 26L110 60ZM92 8a8 8 0 1 0 .1 0',
-   'M46 11a24 24 0 1 0 .1 0M74 11a24 24 0 1 0 .1 0',
-   'M26 10H94V60H26ZM36 22H84M36 34H56M36 42H56M36 50H56M66 32H84V50H66Z',
-   'M60 8a27 27 0 1 0 .1 0M33 35H87M60 8C42 22 42 48 60 62M60 8C78 22 78 48 60 62',
-   'M30 58C28 24 58 8 94 12C94 44 70 64 30 58ZM22 64L72 30'];
-  return `<svg viewBox="0 0 120 70" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="${P[i]}"/></svg>`;
-}
-document.getElementById("rep").innerHTML = [
-  ["Geopolitics", "The Strait of Hormuz: why it is still shut", "geopolitics.pdf", "#14585a", 6],
-  ["Environment", "COP31: a climate summit without a deal", "environment.pdf", "#1f7a4d", 7],
-  ["International politics", "A caretaker at the United Nations", "international-politics.pdf", "#6246a8", 4],
-  ["Economics", "The world economy heading into 2027", "economics.pdf", "#8a5a12", 1]
-].map(([k, t, f, c, i]) => `<div class="card" style="--c:${c}">${art(i)}<small>${k}</small><h3>${t}</h3><p><a href="#reports" download="${f}">Download PDF</a></p></div>`).join("");
-function route() {
-  const pages = [...document.querySelectorAll("[data-page]")];
-  let id = location.hash.slice(1);
-  if (!pages.some(p => p.dataset.page === id)) id = "home";
-  pages.forEach(p => p.hidden = p.dataset.page !== id);
-  document.querySelectorAll("#links a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  scrollTo(0, 0);
-}
-addEventListener("hashchange", route);
-route();
-const menuBtn = document.getElementById("menu"), links = document.getElementById("links");
-menuBtn.onclick = () => menuBtn.setAttribute("aria-expanded", links.classList.toggle("open"));
-links.onclick = e => { if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } };
-document.getElementById("homeRep").innerHTML = document.getElementById("rep").innerHTML;
-</script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
-<script>
-// PASTE YOUR FIREBASE SETTINGS HERE: replace this block with the firebaseConfig that Firebase gives you
-const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
-};
+            <button onclick="menuNavigate('portal', 'reports')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
+              <div class="p-2 rounded-xl bg-forest-700 text-purple-300 group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Read Commissioned Reports</div>
+                <div class="text-xs text-cream-300 mt-0.5">Open completed intelligence briefs &amp; executive memos</div>
+              </div>
+            </button>
 
-const $ = id => document.getElementById(id);
-const say = (id, t) => $(id).textContent = t;
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const ready = !!(firebaseConfig.apiKey && window.firebase);
-const STATUS = ["Received", "Accepted", "In progress", "Review", "Delivered", "Declined"];
-let auth, db, user, stops = [];
+            <button onclick="menuNavigate('portal', 'tracking')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
+              <div class="p-2 rounded-xl bg-forest-700 text-amber-300 group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Live Order Tracking</div>
+                <div class="text-xs text-cream-300 mt-0.5">Check real-time research milestones by Order ID</div>
+              </div>
+            </button>
+          </div>
+        </div>
 
-document.head.insertAdjacentHTML("beforeend", `<style>
-#chatBtn{position:fixed;right:1rem;bottom:1rem;z-index:20}
-#chat{position:fixed;right:1rem;bottom:4.5rem;width:min(22rem,calc(100% - 2rem));background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.75rem;z-index:20}
-#log{max-height:40vh;overflow:auto}#log p{margin:.4rem 0}#log .me{text-align:right;font-weight:600}
-#ask{display:flex;gap:.5rem}progress{width:100%}#mine .card,#all .card{margin-bottom:1rem}
-</style>`);
+        <!-- Section 3: Direct Actions -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-cream-300/70 mb-3">Commission &amp; Support</h3>
+          <div class="space-y-2">
+            <button onclick="toggleMenuDrawer(false); openRequestModal();" class="w-full text-left p-3.5 rounded-2xl bg-forest-700/80 hover:bg-forest-700 border border-emerald-500/40 flex items-start gap-3.5 transition">
+              <div class="p-2 rounded-xl bg-cream-50 text-forest-950">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Request Custom Research (0$)</div>
+                <div class="text-xs text-cream-100 mt-0.5">We complete your request at the cost of 0$</div>
+              </div>
+            </button>
 
-// Help chat: fixed answers to common questions
-const FAQ = [
-  [/assignment|homework|exam/, "We don’t write graded assignments. We can help with background reading."],
-  [/contact|e-?mail|insta|phone/, "Email zenclubhub@gmail.com or message @z_club_law on Instagram."],
-  [/free|cost|price|pay|charge|fee/, "Yes, our research is free."],
-  [/track|status|progress/, "Log in and open Track to see your order’s progress."],
-  [/how long|time|deadline|when/, "Put your deadline in the request. We’ll confirm a delivery date."],
-  [/order|request|hire/, "Open the Request page, choose a subject and describe your question."],
-  [/log ?in|password|account/, "Use the Log in page. “Forgot password” sends a reset link."],
-  [/\b(ai|human|robot|bot|who)\b/, "Reports are drafted with AI and checked by our CEO. I’m an automated helper, not a person."],
-  [/topic|subject|service|research|paper/, "We cover politics, economics, history, geography, international relations, national news, geopolitics and environment."],
-  [/\b(hi|hello|hey)\b/, "Hello! Ask me about cost, topics, ordering or tracking."]
-];
-document.body.insertAdjacentHTML("beforeend", `<button id="chatBtn">Ask a question</button><div id="chat" hidden><div id="log"><p>Hi! I’m ZenClub’s automated helper. What’s your doubt?</p></div><form id="ask"><input id="q" placeholder="Type here" required><button>Send</button></form></div>`);
-$("chatBtn").onclick = () => $("chat").hidden = !$("chat").hidden;
-$("ask").onsubmit = e => {
-  e.preventDefault();
-  const q = $("q").value, hit = FAQ.find(([r]) => r.test(q.toLowerCase()));
-  $("log").insertAdjacentHTML("beforeend", `<p class="me">${esc(q)}</p><p>${hit ? hit[1] : "I’m not sure. Email zenclubhub@gmail.com and we’ll answer."}</p>`);
-  $("log").scrollTop = $("log").scrollHeight;
-  e.target.reset();
-};
+            <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition">
+              <div class="p-2 rounded-xl bg-forest-700 text-gold-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Send Request via Email</div>
+                <div class="text-xs text-gold-400 mt-0.5">zenclubhub@gmail.com</div>
+              </div>
+            </a>
 
-// Orders
-function card(o, staff) {
-  const head = `<h3>${esc(o.type)}</h3><p>${esc(o.question)}</p>`;
-  const done = Number(o.progress) || 0;
-  if (!staff) {
-    const link = /^https:\/\//.test(o.link) ? `<p><a href="${esc(o.link)}" target="_blank" rel="noopener">Download your report</a></p>` : "";
-    return `<div class="card">${head}<p><b>${esc(o.status)}</b> · ${done}% done</p><progress max="100" value="${done}"></progress><p>${esc(o.note)}</p>${link}</div>`;
-  }
-  return `<form class="card" data-id="${esc(o.id)}">${head}<p>${esc(o.name)} · ${esc(o.email)}</p>
-<label>Status<select name="status">${STATUS.map(s => `<option${s === o.status ? " selected" : ""}>${s}</option>`).join("")}</select></label>
-<label>Percent done<input name="progress" type="number" min="0" max="100" value="${done}"></label>
-<label>Message to client<textarea name="note">${esc(o.note)}</textarea></label>
-<label>Report link (https)<input name="link" value="${esc(o.link)}"></label>
-<button>Save</button></form>`;
-}
-function watch(box, query, staff) {
-  stops.push(query.onSnapshot(s => {
-    const rows = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.created - a.created);
-    $(box).innerHTML = rows.length ? rows.map(o => card(o, staff)).join("") : "No orders yet.";
-  }, () => say(box, "Couldn’t load orders.")));
-}
-function sendOrder(f) {
-  if (!ready) return false; // falls back to email
-  if (!user) {
-    say("who", "Log in or create an account to place your order.");
-    location.hash = "login";
-    return true;
-  }
-  const d = new FormData(f);
-  db.collection("orders").add({
-    uid: user.uid, email: user.email, name: d.get("name"), type: d.get("type"), question: d.get("question"),
-    status: "Received", progress: 0, note: "", link: "", created: Date.now()
-  }).then(() => { f.reset(); location.hash = "track"; })
-    .catch(() => say("msg", "Order not sent. Please try again."));
-  return true;
-}
+            <button onclick="toggleMenuDrawer(false); toggleChatWidget(true);" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition">
+              <div class="p-2 rounded-xl bg-forest-700 text-emerald-300">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white text-sm">Ask Client Support Chatbot</div>
+                <div class="text-xs text-cream-300 mt-0.5">Get instant answers on scope, citations, and process</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
 
-// Login
-$("auth").onsubmit = e => {
-  e.preventDefault();
-  if (!ready) return;
-  const method = e.submitter?.name === "up" ? "createUserWithEmailAndPassword" : "signInWithEmailAndPassword";
-  auth[method]($("em").value, $("pw").value)
-    .catch(() => say("who", "That didn’t work. Check your email and password (6+ characters)."));
-};
-$("reset").onclick = () => ready && auth.sendPasswordResetEmail($("em").value)
-  .then(() => say("who", "Check your email for a reset link."))
-  .catch(() => say("who", "Enter your email first."));
-$("out").onclick = () => auth.signOut();
-$("all").addEventListener("submit", e => {
-  e.preventDefault();
-  const f = e.target, d = Object.fromEntries(new FormData(f));
-  d.progress = Math.min(100, Math.max(0, Number(d.progress) || 0));
-  db.collection("orders").doc(f.dataset.id).update(d)
-    .catch(() => f.querySelector("button").textContent = "Not saved, try again");
-});
+      <div class="p-5 border-t border-emerald-800/40 bg-forest-950/60 text-xs text-cream-300 flex items-center justify-between">
+        <span>ZenClub Think Tank</span>
+        <span class="text-emerald-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Analysts Online
+        </span>
+      </div>
+    </aside>
+  </div>
 
-if (ready) {
-  firebase.initializeApp(firebaseConfig);
-  auth = firebase.auth();
-  db = firebase.firestore();
-  document.querySelector("#f button").textContent = "Place order";
-  auth.onAuthStateChanged(async u => {
-    user = u;
-    stops.forEach(stop => stop());
-    stops = [];
-    $("auth").hidden = !!u;
-    $("out").hidden = !u;
-    $("staffNav").hidden = true;
-    say("who", u ? "Logged in as " + u.email : "");
-    say("mine", "Log in to see your orders.");
-    say("all", "Only ZenClub staff can see this.");
-    if (!u) return;
-    watch("mine", db.collection("orders").where("uid", "==", u.uid), false);
-    const staff = (await db.collection("staff").doc(u.uid).get()).exists;
-    $("staffNav").hidden = !staff;
-    if (staff) watch("all", db.collection("orders"), true);
-  });
-} else {
-  say("who", "Accounts aren’t switched on yet.");
-}
-</script>
-<!-- Report PDFs. Kept last so the menu works even if this part is damaged. -->
-<script>
-const PDF = {
-"geopolitics.pdf": `
-data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoK
-PDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNv
-ZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250
-IC9IZWx2ZXRpY2EtQm9sZE9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+
-PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlw
-ZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lF
-bmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxOCAwIFIgL01lZGlh
-Qm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxNyAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1Rl
-eHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8
-PAovQ29udGVudHMgMTkgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQg
-MSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUg
-L1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvbnRlbnRzIDIwIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE3
-IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUg
-MCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRw
-czovL3d3dy5laWEuZ292L3RvZGF5aW5lbmVyZ3kvZGV0YWlsLnBocD9pZD02NTUwNCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxOTUuODEgNDM5
-Ljg4OTggNDQxLjIyIDQ1MS44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9U
-eXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9zdHJhdGVnaWNlbmVyZ3ltYXAub3JnL2Nob2tlcG9pbnRzL3N0cmFpdC1vZi1ob3JtdXovKQo+PiAvQm9yZGVy
-IFsgMCAwIDAgXSAvUmVjdCBbIDE3OS43MSA0MjEuODg5OCA0NDYuNDggNDMzLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2Jq
-CjExIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2VuLndpa2lwZWRpYS5vcmcvd2lraS8yMDI2X1VuaXRlZF9T
-dGF0ZXNfbmF2YWxfYmxvY2thZGVfb2ZfSXJhbikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA3OCAzOTEuODg5OCA0MDQuODMgNDAzLjg4OTggXSAv
-U3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczov
-L3d3dy5pYnRpbWVzLmNvbS9pcmFuLXVzLXByb3Bvc2FsLXJlb3Blbi1zdHJhaXQtaG9ybXV6LTM4MTA2MTMpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0
-IFsgMTIwLjIzIDM3My44ODk4IDQ0MS40MyAzODUuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTMgMCBvYmoKPDwKL0Eg
-PDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vc2FtYWEudHYvMjA4NzM2MjkxMy1pcmFuLXNlZXMtbm8tc2VyaW91cy1jZWFzZWZpcmUt
-bmVnb3RpYXRpb25zLXdpdGgtdXMpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMTE1LjI0IDM1NS44ODk4IDQ3NC44MiAzNjcuODg5OCBdIC9TdWJ0
-eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTQgMCBvYmoKPDwKL0Fubm90cyBbIDkgMCBSIDEwIDAgUiAxMSAwIFIgMTIgMCBSIDEzIDAgUiBd
-IC9Db250ZW50cyAyMSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxNyAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAx
-IDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAv
-UGFnZQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjE2IDAg
-b2JqCjw8Ci9BdXRob3IgKFplbkNsdWIgVGhpbmsgVGFuaykgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyNzEwMDkxOSswMCcwMCcpIC9DcmVhdG9yIChcKHVu
-c3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIyNzEwMDkxOSswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJy
-YXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoVGhlIFN0cmFpdCBvZiBIb3JtdXo6IHdoeSBpdCBp
-cyBzdGlsbCBzaHV0KSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjE3IDAgb2JqCjw8Ci9Db3VudCA0IC9LaWRzIFsgNiAwIFIgNyAwIFIgOCAwIFIgMTQg
-MCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAy
-MTYwCj4+CnN0cmVhbQpHYXUwQ2dNWWI4JjpNbCtiYkpCJVdsVzhFZ2MkVSc7Ul5QLGVkO0htSCEtOnRFVTJePVpiKlRFSVhUTm5GYFppaDhWJy1XNWBzajRT
-b1xNLmQyOEssST91UDVvKiwqXjE4P0N1Nzg7SEcxbmhsRz5xVl5ySSQvQCdTQllia1FBdCV1by9UUyhfKU9VSWI5bzk9bUVFQzMkV0Imc2ooJ1ZVNlJSQGle
-NCgpI21QdWtKXjNdYC4vTT9QYytlUidEZWBFOjBEbSQ4Wj0iZUlUcSZgXCkwPkY6JD9hVFQ3PmxUaTFJSjxRalVbQkxecWUpLzxgSTQ/NVQ4Y0BpblUtQTtN
-aSg3RiVGXCZEOGszblpyVG5wZHM3N0o7UlBqJmElTVlXcUwtakEwRChuY1MpMGRqQm5hJm4hMVYka1xIcUhWQ2FfZWtjbmhHVGldKTlCcVBxTylaOEQva01Z
-TmdyMFEmWjtaPmBmQFpMVCMlMmE2R05GaFpyaT1VWnBoL21Sb1Ezbl1rKEdeW2RnU1ZlbGk0PnUxMHJxQWNsJkdXa2thYyI/XzpuI2AzWG1vZlpxb09nUGBu
-PShgPWRoTWFyRkJdVjQ/LylZPDIoZW9fXSUvL2IuVCFydE08Z1ZSVzovQj9FUlJKM0sxO1tkVEA2RmNJJzxIL0ZfWiQqITtXcz49YiRWPz9XVmFjSD9WX1do
-JylDLFxGTlsjLzFlPSViJWJNOD1XYlBxKDU0NVY4UiYzYzdmZT8iISJIXjhBcGxmPUVWOnVqKyRWQUYlcWdDQC5GNk4uTmZDSkBWPFYkWml1MzBQQGlyY3Bv
-Tlk1bjZrJiYpLFMxUS5AOWVXTD5wJmxVZzFSYmBEal42bG9yaCJtXHNtZTBFZDs8KkAvOzRNYUZRSV84ZkZjblc/R2JFT2FTMS8tVFpOOFBfXEFcVkpmWk1r
-YTptM3AsS1tqRCJfODYlciZYaFxjViQtRzpQLV5BTSIjXioqN2FdPyJyMCZcOzYtJSJESFNGPDMhRC0iXiYjPXA+ZjRsSi1WRjRWLyxpc2tJLmUzbj5bJDxo
-NjdnRjlCVzs2JmUjL1QnUytsJitlLGk6aEsibS9tND1TaFInb1lVNVYoRyo4NT5wdDNTQFh0TzVGMidsZTsjZlkzW2hoO1ErJXNOZVFdLiVRNF1cP1RALjA3
-cFJVTmxmLUNgQktTSCRgW0tEMWIoUTQqV2wqJz5eSDJOI0tKV1xKP1BwcjtXWCdTdDtlZixkXF9oXFYsVEVgVClULj5WPjw+YydGYyhnLUtONlxqK0tGNl8p
-Q0okQFhbPl1RK25PL15WY0JNXkM7Z2BkZipySCw7QmVpWltadV9dSyxmdGNVcWY3ViMsTk07OD9jLlZJZGlsV2hSMlBKakJJa102bG1xTSdXPzohPUVJMmVm
-c1dmTU4pVmQoNUFXXV5tTUxbWUUoRCRFaDtsJSROV0EvdS9aPChFYWZVNENHSFVaYlxwdXRYJ0VII3JDK3IqZygnRyk9OkBmVz9LbkNPNEQ7PzQxZ0dvTyNw
-Oz9FJFhiVWl1U11nRTkzUWYtTW88NmkkJU41JSpvZjtEIkxRK0xbL0g6PThtaGQ5KEVcOHNAalZtQD0oW1tyM1tGR21ZcT9hTnRZYmdbcnBgSyZoJihITDls
-O2cuTStIYi44JkQtK0BqT2xCK1hfY2NFVnNTImZQUjQ7alxyQj90Wi49YywhX1U2VFswcWA5Uy1uQkhZWWxjRjZLT09DK0Y/YEYuTGgmN2YpVWw0bXBnXVk+
-UU5LIio1Ky9gW2grUlxdcmxycDAoYSEuPVdOLnIqKzVVIUJtMk5NOjZeUSVfZTBAXyRDcTRMKkIkKWpiPFQsUzdQJy5GSzQ6V2E7NjVZK15RZDIyWVlYUjJP
-YDJubFhic2VeUFk5cGoqQD4/TGdcTChbQmg7PlRON1xjPElUS0FRYUQjIywvUD0qcTMva3MyYk1gPERSRCo1XiZDVF8vY01pITlhclZfOm9FRFxoTGNIQUNv
-WSthQkJXTSxhOm88My9QI3VeIzBNLFpNO1BMI0o1cC5YOEM1bl4wclxWNFA3LjZxWTpiXnJacWFsVzxUR1RgWjVlYlAwJmdoISkkREg0K0tcL1dXZGUsTW0i
-KEJSKVUwZ1E6Ym9vTVMzT1dbUFxsalFaJWpJV1RcKFtnP2BSNi5SSDtcTztcNkZ0YCQoVTE+RjZbMDheTEZcRVdXUzUsNGVsJnVncyI2PTVGX1dfbDNhcTJk
-bElEZSNobWIjQ2ByUGtCWEF1OGNyKDklXmZROEAyT29OXEpBQyg9SkVUcj9IPEJFazs2aVR1X3I2LFhWby1nSjxHaXIwMiopNCouIW1JWF9oXiNhNUZBKmkj
-cGNqUUNLJitUUlVUT0NDVDJmay84YXFfQmkmWCFAX0BgSGJAZ20yXz8jLV5uL1RmNy5nSFljJCZnJyxnJWRiLkdIXjdiWl9JRG0nbEw2dVhdQVlsQEMyZyY6
-aVtIPiQ5MjZKblhhSUUkLUpoQjc3ZXR1Ol49QjskLnIsXyEhYStpVWpcJTEvJUp1ZE5GXGhfLEBcYnVWRTBNOkFGPF1ZP21dbmU0UVMzSmUnRys/SD0zakkp
-c25QXlJGbD1EJVsrVVctPXI6M0c5NDMvLEROTUVFWmxzJitBTSwoRiwkI1E7UyFSPUVQYiJVZTBaSD9sZiJZWUUoKmsqXWRhR1JTRyEwRyVWREwuOD44aFJZ
-XT1hZTIuR1dCNj8+aEMlTldgW0xcK1FaOlVLakoqLFojWjg9SHBbSj1xKCtpbjhIR0MoYWNQbj1dKVgoKmQsQztySE81NnQoVUM6dGM9TmU5MkkkZzMvKEpz
-ImZmJWFoTVQmJitmfj5lbmRzdHJlYW0KZW5kb2JqCjE5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3Ro
-IDIxNDkKPj4Kc3RyZWFtCkdhdD0rPyNMXCgmVWE+VmthKTlFXmdqbCI6IXJcSmFFTFpbXkEnbDkqVj5NXWciZyEmKitzS0hvLSMxRGY7RXEsYVY+Z14lTGBA
-TitPNSonPCoqJ1kkWDJKZDhBRDNja2hTRSNyTUg1czhiV1ovbGhSIjtzJGNERj9bWzYjTiRrZztGTD9RUmhlcT1oRTxAOjZkS2FbYSQ/cURMMypiZV1DNSFj
-WmU1Y1hhSVY6PWA0RStZU1o5QElBPTFcRiZtZitVX0lgOVclUlM/WSwwaGtNTWpbPyZYODtUNVJkQyVTYC5jbTE0OlMlMDBDZFhuLWldZFk1VVo0QWpwOVwn
-VWYvJDtmWW4rRUVKU1d1QnMpTC8oXFFDWGpEL2M0NSgmR01JSUVmSUdASk1qIT02SzBFSXU8I3AiUi9wQjopVmI3OlA4NEVwSCttYTJYWGNGXzdEOHU4SStZ
-YyJcVmEsSWgoPGFcKildNG9OZU1FMisqQTJgaCpjVjVgcTV0Y0duNVpPNExTUW0yW0ZULEtDUGI4KiZMPXJOLGU2ZlJvZmdfciJSPyRALTwtZVdUPilsYlhy
-N25tRUlkSE0wLnBbPEhUcilVNTlZNkdwbT1IZHBrPjJEZEMhYVhMSVZrNk9nK0VOK29eLm8lMjZVR0BzLWk9VikrRkxsQ0xQMGU6SC1cKl0sT2UmQz48VlZy
-b21eLGgkLjtXXy5TIjhSQWJdRWowaCx0JUZfKEtdJWIyKj4zamdAKkhNMHFFJktXSWBLbmgiMEBwYCppaUJmJlFESyshaUVcYGpdXy0rTURgZ0xYMW9jc0c/
-JS9gIUMuQ1YiXGgiTlFiMzRqJ2BSKWdnTz4iLEwlNWU6dDZXVz4iSTlXP1paYVI8cEA6NS1qSzkrW2QyYG9HIl00Yz9jLFFpZ2xiMihzZyQqbWItdWYjWjAz
-N2s6YXM/YzFdP09IIVs/KVUhcGpbaTJdK0hCaVhySzk8JE0uWDA1UmhjVE49LS1sOipJSUwzLTddYmJcJj0kRCQnIS9dLXMjPCFLRks3S0IiNVhbbTYyaXRk
-YVExOTdFYG51KG8/JzBzOF49KlJ0cCFlUkBNR0FfP2lwUjNyWyY3I18oMjJVT1NIOlYpMGZtSVBVcFNhQW1JXkRPSDZVUGM0QDBGPVc9ZyxHamE5RidZYFtl
-LW4wJ11RWlc5UiYqVyU4T1daXlYiTFo9Y1RGL2ZOZFthRVVfbVEjb0c8IksuUitTRCRqWic4NEFMWS1eIVByW0NwQj1WN0tOcnU+NHI5PDhJam5GIjlTSytl
-SFwtZDIzLVgjdDVKM1JVOktzKThNZmpfNHIvOigoY1dQMWpqaTEzRmlqPyRvXVdZQTxcYyhEYW86OztiRG5sI2B0O29aXjxvSCssTixSaC1FWHBPKCJCXSgj
-KDo7WFZOX3MhQTE1KXEpVywjLy9gUFRYcD1wJmVGUlUiUlM5bys+RUFQaXU4YE8zcDNUJC0hV3Rta1UxOFlscSZMbTwyYVQuWC9SLFNfP2Y/LWltMV5gQyJV
-Q0s2IVpGKE0xKi9eOSE9V0FVJHFPcDsrPmlXPCc2SGdqMUYiV3FjLWloUys4OUtxaF8rMS5sMCZSV0NlJDlvQ2VSQC03KjBGRXM+Rk0wMGQ4ckJwbThwI3Ru
-YWdbLj1yKU01IV87ZUo/KWhzK1gzbFFvVzRBKHBbbz0tXm1UWVBMRG5vVXN1QmBxOCIrck0xS3FSKlYmLUY6SEdLMU5rak9rNCtOJko2JEVIOFpxcjFYcXUi
-ZkwyXCgyLXU1bjFgViQ+NDlJJ2ZHSGw/WEJWQDUhPWMzSmhSbShtQkZRNiVKX2pKUFRCalNdV1cpdElkXTVzVydUOjMidScmaVNiPysoP25fPU1DMjNGdC9p
-OVdKbDhaYWsmb1AvUz4rRkpQJ25eIj1DS2lAL3M7czdUVmstLWVhaio8ZFYhNSxWYnBiQ1dCPiRTZ2JXLFNwW0BDP1RiLignNG9bQlJqcG9xZnElOTpvXEA1
-a2E1UFMlNS10QWRkTDcrdChCYS5bRWRZRnJnNGYjJEhVbm1KYi1TcSQqPy9lWldRITFwLzJtT0tgKiFmI0VhPFcna0pDTHEiIU1lPDJcNDFGWCpzQ1heZmJS
-PkwuYD8hSl9BT1RZXDAlVFlTSy9pcjtbOVovRWdVdXMtcChNU2E6Q0wmWzwsNWJIYGdRKEQ3WTBpJicsRSdqWkcoLT8zNFZGSTwzRU1hIkRHS0tUcmhrRXNe
-OkVNOUY7RGRbISJga1koXSgzN3AwUmpBRTsoVmosSiN1VGM8Qk5hM1dmT0BrLD5EUDkiVXMhaTQ2OyIhbEgoUGVgOWtFSSIkXW1ANG0hYnRIUUZfJDNjPS0m
-aT5dXmszJlUvJUsqUDRvRylETVZsNl8yWyxwdDFTOmVtalhkYENpKDYtOXF0XlpSZ3RXJ29XSGkwS3FISlAwSUR1QHJpQEs/bl1Hckwwc1IlbD1xdExkbjUz
-SVZTLzBcMEgmYFMkIkcvaE0kPylqSkNHIk9LaWVQT1t0JjEsNEBoWCs8PFBMR2lMdDVtOTVPcSZIISsrY2w+JFhGSz9VVSxEZzQ2T205ZSNDPnRMY2tidEZJ
-KmNZbWEyKylnP1puRl0nTlRNVlxeJnNzbWVaLkVILiRMUzpMUDhrVGg+X0AsRig2ITtmKjhKcDhwX00+RG0mIWMpQTNecUJsXypkRUIuWWsvaDM2Z1NuSVgt
-PkE/Z3VeLWFiOWtfKlQjOjxuYmZyNi5CdTBdayFTZkA+Vzh0LEVGKjBDUlswIVprTkI2LzlCPSIkSXRwJVpCWmE1OlJfYUQxVnRuZ28mLmovYmdOUWwhW2Io
-a2xNfj5lbmRzdHJlYW0KZW5kb2JqCjIwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIwOTEKPj4K
-c3RyZWFtCkdhdD0rOTVpUVMmQUk9L2JnQSFWZVdfWGk4UFd1YCdKOV9MRCxnL1ViREk5OylqPU5NKyhFYy1oZiEqUThrQyY4I1JqZkpha2BBVW1rTV8zMChF
-JCxzMDxtR0lTSl81LyNaUnNcdStKNUlTSy4jbDBcPyM/ZEZWSVBJRSdSL1hIIllsR1gpXEU4c2k3cHVXSUYoPVJHLlwkWVNvP0E3ZmksPEonJ1M2dC1TWTMh
-XHAoWFxgQ2hZJUJecCxjSyErTz5dM09YYVNlbSgmMixWZidDOU9RZTpcYmFwajchcSJlIjFgWVpNRy9sYEwybCFsby9GbSU4bFsja3EpZDdgZW9zYCFFRT1m
-TGU+LSsjXyU5ZzJWcihIPUdtbj9CTmxUNGE5YFJpRSZcPEU6YSc2JCNXUkAmQkplWFNnPm1HUHUqTTlPJzcrbyxWP1Y8OVNbQlxXNkVMX2kzcTdELHJBcEVj
-JChXQVBqYThQUkhMNUxdUjpoc1NWNWkqJSg6TSUhKThdN14/TmBKY11bNDNyUihlWzZ1azlvMCIkUWxkT1JRIWEoVSNyNEg/VmllTzheZyRuSCJfSydyPmhq
-VlJzMSk1XyFxSFh1YjRvKS9qaiExVkVKaHMhK1VWSlVIJkdlJ2AnMDlCNVRtSEw6P01naC42JU8lKHRWN3NbaGAlNzghUThBbGVVSEYpYz4/I2Q3IUsjaXM+
-NCsiaWsuLDklUi41Xi1ZaS5XS09QMypXclMvQl41WU8nViVPZk5GcmVILXFMYWlydV9VXSFscDgnNE9EZWNUbFpbPCdQUHQsbyVtPi5WYFBIVTZnPHVtals8
-NE0xck8jbEVjKGNmaWBeVjgpP11cJDEsNENVRjhEYDJgPTlMaCs6YVEtMGgqcnJwRUZDKDI9JiRkYihyZm85N11eV1wtQ2lpa0pmcitFXWloWzFRSm5SY2oq
-LmdsKCojPVNWKF5vRSojaDRHKl4yJUgvMz0kIitJZCUsIiRjYW5jb2YmZE42USNCbCtkI1BIblJmKUFGY2krc0VxR1JVY3NgMS9FWjsjbzssRyVNQmByRWcy
-IW1aQ0xxIWpbPF4pTGw0I1QlLWRzbDgpMFBDXEg7REQwJVUodCVbK1dZKz0oKD03clMzJWpeNypBO0NDW0YwT0EuUkhITE0najBPSi9GcU9EQU5zWFU/L1A/
-IVtFZlhzUUgxZU5bKm5LKmI9aE1iIitUREBpYW1RYGJuXlhwbG1sPzFHNzldVDwlSS51TWZTWUVqQmwvLEhwNCJxKGhSLFpSOlo/K3MyOnVlTUFhYVo2ZDZx
-R0hzMjNaLkhEPj9kNj4/cT5INSRjM1VaYjlPPUolPXNmYlU1SmFwRjU3OS5FdCEzKDdmR0pjXj5RKVZgWkxbSDJTO2w0JCtpW11eTXAsJW5pLjVaUGM5bVtY
-UF4mai82a1FqMiYsPl5ZNzFcMCY4NCpXJTEnWG90NnQvTGRYKCZwQlBISCxiaDs/Z24tNkovWUBda1Mmb2ZTRXUqQG9WKD4zODNDYT1bXTtGPWlNW1YuZS4v
-VkhUXS1TME5FYkssVXVeTF1mN0hlTjJFJTZaNmxKJkJuTV0wcGVIWyVRPHE2QyJrT2AoaEtvVS4sQmRjOkVWZUxjRlpyYU5FJVxgNSE6V1I3RFozWENRUHNv
-LksoT25LYTVwcG5SNy9qLDFZI1w/aW9PMT4oR0d0OzZBWlw9RS9CMi9sWy1VaTpMSD8mZCI8WTtaJk4sU25KL0VoKDlPbEs/P1YsT2onPnVtdGFoPDhtTD45
-LiVTXVlQb0xVZ1MxZCZCKjMxPnIiM1hjdCRMS0FAWis1bkUzWjtUXjRMZFZEb05IY3NDIl1GOiMwcCg+SGBfbWtJZ1psZm1wIVhqX3NxNChBN1NlMjNvN2ho
-OTdHQkBqLiY5WyhrIkJsMTljJzM0aFZXTGBDK3JHVzNtWi8qImRmKDZTZCgzKjpQS0Y8ZnJda3EhKUB1dV9UUEEvP1s1bmtRI1gwP2JCUHM7QS5PZkZvKyFQ
-PV9YNGIlTGQ/cTZUKS84IWpPPTB0PE9lV2c/QkRkOXVrYzFOMWpzSV5FRkkqUUY3I2tTMUslKUpyPFZ1Y3NyWjBFQyZGYmgua2NFSjFnIl1BLzpwOWVdSDlP
-WUE2QCJnS01yaVFacj8oPS0lWi8sRXFjSllgcT1HKmkiXy5NTzdlaF02QmdIT2QhWFg2IiErcV1BaWRaZipZVGMmaDxhPTdOJzFeTy5MS0R0JztxRjAwaV5k
-IyNdJ1g5b1JGXDhrUyk4ZCxWdEshKzRbLTUtQjMrNlcvPTs2TDNoJjApRj9EOHJYOSpONUo1Z0NpTmBXZSVjVlRyci04TTo5LGZkWFA1SVsyblx0Z1MjR0Ze
-bVk6S2lYNzBeLkRnbGRQUXNpOzxlUjdKPDJSZztEXiw2Zj9tNkFzNCtGYERxPj8mP08jK0tBJzklOUdlMCM5XGRxU0RDOTNwKCtjJyJbYjZPMiMrNWdwKlUy
-TVFAbVcoJ1JYTGQhWWt1Y2s7NDYrXyorIXVGXUlcX0dlJkBVJCkpKlA+MmEjNzFAZSRpWiFDLG8vbyxvTDhvazAkSzpvJXBEW2w5QDo+IStkKWE/WSFcXGdt
-ODkuLCldIShUX2BCPXJAL3QrPz8+aGhMUElYYyNlJltiWT44c2glcDhZSF1pSEEjaUIrSkM9J1RlM2NNJEFBYygpZy8rSzMxXzQlO1ciKCZnLCVSYlsiKTRm
-TzokP2hHLEA9JiEvYlwtJTJCRSYkRUNYdTt+PmVuZHN0cmVhbQplbmRvYmoKMjEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURl
-Y29kZSBdIC9MZW5ndGggMTU1Nwo+PgpzdHJlYW0KR2F0PSo/JyFfdSY6RDYiWiZkTXIvNmkqNz9cImtBSmkhcHVbT0JFZSp0UGBjUCN0WVk2O2drPj9mLCNP
-bHE/J04vSWh1NEI4YDljY0haaWhkZ1dFQl1iYDlKWCJAJXFhc2l0M1tcQS87L1NZKlJoSkJBWj9LSTR1RGA+JldnaComI2gkLHQxQCRWbC9xP2hUQDFMLlkj
-ZEMoKDNuY1pCOlc5XUlsWCI8IXJVJGskYF1WNDczMkdDaEQqMm1uTDQ8JTxlZ0tNPTAuNVwxZC0xLickYShWdC5EK1R1dEFJSGZJPElfczBtcURTR0Q4MyI3
-Yi5FclIlRCQoJ2xjRS9WR3VzXENxWigxJi1XJW8qZ1FEUyYlVHJGXDVOb29VT2AqZFlMbC09QmBuP2daJCRuQU1vJUFEdWBhSyhfNS5JQWZKYE4oKzlTRWov
-ITJoKmMiJFlFJTxJbyhfZyt1MVJpbSFWVj8zKWFUW2ptSUxrVWEkOTdYOFxfY1RRSkEnbiEjPzk2Rl49Ly8+bFBkQV0jSFRobWxabEEvJjsicHVAZT1yRUV0
-XTxRdG9LIWVUKkFHIlZCT01VPS9QNFtzbT4zRjQjWS46UVNUaywyS0RLSSRIJi5pXiU1IihJcmE9I1ksVi8mKFo+cHMzQy1WQCVLVy9CZD4mW0FjMFk5ViJe
-cG4nU2BIQ2tKaUQ8SDtiVlErOFJQSmA+PiJJLC4xOSU4czYlOCRuQVssJFdFQTNeaTRQYS4qIjRNTmtOQSctXnBsOjsjJ0RwV1hZJGdWKz5mRHJhYzBhZCFy
-aEdjSS1mVDMmXSwpMmRnOzIzP1BXaS1HQSIiVEdeMyllXCguc082a04pWCIkNjNOWU0uK3IiQTU+a3AjKVdCaEBwXmRKSzVZOCVtOlY0P0JUdHFvWj1SQ18z
-M3VnX2VFQHE1VUJOTCdiKWRVV14rWGM1S1QoLE1wYEtlaDZYJUlZT3I2WiksNzU0cmM7bkZHVUBQK0U0SEw2IS5dXjMwdWlTJ1VyQjAlSzdgS0JJYUhPUSJJ
-anFxWDlqRTkrOWEyKlFWKm0iWnBJRihHbjdeQlghNmc6RidiXU5TOUMubnFDYGQhYmQnPWZbYjlEIihRYCFbZGM8LUltXU4pQ08hYDlgLy5UX1RWMzA+aERw
-aGROaTJVTG8ocThsO29kOz1pTXBfRV9YLTlSSTshcSoyYDRbSjRMJkQrMU8mKXIwWWY8PWZIYmtTI1cjK20rX1M7JS5YQW03O01ROV05V1gjP3FjRFNhbjUv
-VEZMIyVXSXNiUztRZW9fWDFjQitXKG8qciM6NU5GRnFJJSNZY0ttWT4zPytWWFxXLHQlcCJWRW1OWj1wYUZRNSg/by5ZJSdacTwuNW9xJGllJEgjIi1VbjYq
-YCZxXTg4SlZKUjByKCg3Xz9yQVddT1pkNydmazFYN2RqTFgubG09LkxUNSRDYzAkIXJNciNbKFc5dERTTzhLaE8kSzkiJCg6WlosbTcicTMqbFZSNWpAOkxt
-LzYqVSQqTVRAQi4kcyYlamAxbE4+UmhSZChPKUwmSXQ5VHI5WSEoPSIqbUs2OVRXJzNsMiY6XF1tOUFDTDQ0azBxUy11a0FgMSlmSmw5LGs3K080TUcyXkRe
-M1hlQnE+JVAqJzlWWCpRL2lnQixsZjVBNVczaltYVllhNVc1SElxZWclJlVxb0RHIi5oYT4mPUNULXUlV19DMSttW08wMGUpSVhVPGNvOiNCaio/MmNeaU5D
-TD9bb2RNNXFzdCwlNWVzbURbbT9nV2wuUHF1L3RPRlUoWD8paywrOENZQlktbHJFaydEPl8ibVtiNVdSUTI2ZUI7cV8rJ0hLXGYwY3BSQldfWzVrTDw9YFFZ
-TVstZHU0SG9laFlJPTVmRSo0QjItYmg5I0w0bDE2Rj5FKnUiPys4algzPixIa04lZCJPbj9iKVBMJWhVaWFVKjNlVDMlMz4sQXM4JlVCaGEiLFBkZzAlVFgr
-SG5lMmUjR2YyUzNySHMmTF9DS3RxOFg0KkE3P0YjUyZZLWZDbVlXZS9LRjclWGpiaFhiZ0IwYX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMjIKMDAwMDAw
-MDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMjIgMDAwMDAgbiAKMDAwMDAwMDIyOSAwMDAwMCBuIAowMDAwMDAwMzQ4IDAwMDAw
-IG4gCjAwMDAwMDA0NjAgMDAwMDAgbiAKMDAwMDAwMDU3NSAwMDAwMCBuIAowMDAwMDAwNzgwIDAwMDAwIG4gCjAwMDAwMDA5ODUgMDAwMDAgbiAKMDAwMDAw
-MTE5MCAwMDAwMCBuIAowMDAwMDAxMzkxIDAwMDAwIG4gCjAwMDAwMDE2MDAgMDAwMDAgbiAKMDAwMDAwMTgxNiAwMDAwMCBuIAowMDAwMDAyMDM0IDAwMDAw
-IG4gCjAwMDAwMDIyNjIgMDAwMDAgbiAKMDAwMDAwMjUxNCAwMDAwMCBuIAowMDAwMDAyNTg0IDAwMDAwIG4gCjAwMDAwMDI4OTkgMDAwMDAgbiAKMDAwMDAw
-Mjk3OCAwMDAwMCBuIAowMDAwMDA1MjMwIDAwMDAwIG4gCjAwMDAwMDc0NzEgMDAwMDAgbiAKMDAwMDAwOTY1NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAK
-Wzw1Y2ZhNDVkYjEzNWQyMTIwZmU0MGNiY2ZmN2NhN2U1OD48NWNmYTQ1ZGIxMzVkMjEyMGZlNDBjYmNmZjdjYTdlNTg+XQolIFJlcG9ydExhYiBnZW5lcmF0
-ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDE2IDAgUgovUm9vdCAxNSAwIFIKL1NpemUgMjIKPj4Kc3RhcnR4cmVmCjEx
-MzAzCiUlRU9GCg==`,
-"environment.pdf": `
-data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoK
-PDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNv
-ZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250
-IC9IZWx2ZXRpY2EtQm9sZE9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+
-PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlw
-ZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lF
-bmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAyMCAwIFIgL01lZGlh
-Qm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1Rl
-eHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8
-PAovQ29udGVudHMgMjEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQg
-MSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUg
-L1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvbnRlbnRzIDIyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE5
-IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUg
-MCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRw
-czovL3dlZG9jcy51bmVwLm9yZy9zZXJ2ZXIvYXBpL2NvcmUvYml0c3RyZWFtcy9jOGQ4MmRjZi1mMjMwLTQ0ZmItOTE3YS04ODIxODgyNDkzYjAvY29udGVu
-dCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyMzkuMTcgNDE5Ljg4OTggNTEyLjYyIDQzMS44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fu
-bm90Cj4+CmVuZG9iagoxMCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93ZWRvY3MudW5lcC5vcmcvc2VydmVy
-L2FwaS9jb3JlL2JpdHN0cmVhbXMvYzhkODJkY2YtZjIzMC00NGZiLTkxN2EtODgyMTg4MjQ5M2IwL2NvbnRlbnQpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9S
-ZWN0IFsgNzggNDA3Ljg4OTggMjQ4LjY3IDQxOS44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMSAwIG9iago8PAovQSA8
-PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly90ZWNoLXF1aXJlLmNvbS9hcnRpY2xlcy91bmVwLWFkYXB0YXRpb24tZ2FwLXJlcG9ydC0y
-MDI2LWZpbmFuY2Utc2hvcnRmYWxsLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA3OCAzNzcuODg5OCA0MzUuMzcgMzg5Ljg4OTggXSAvU3VidHlw
-ZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL25ld3Mu
-dW4ub3JnL2VuL3N0b3J5LzIwMjYvMTEvMTE2ODg1NSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxMjUuNzggMzU5Ljg4OTggMzI5LjI0IDM3MS44
-ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMyAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAo
-aHR0cHM6Ly93d3cuY2FyYm9uYnJpZWYub3JnL2NvcDMxLWtleS1vdXRjb21lcy1hZ3JlZWQtYXQtdGhlLXVuLWNsaW1hdGUtdGFsa3MtaW4tYW50YWx5YSkK
-Pj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA3OCAzMjkuODg5OCA0NzguNjggMzQxLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4K
-ZW5kb2JqCjE0IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2FiY25ld3MuY29tL1RlY2hub2xvZ3kvY2xpbWF0
-ZS1jb25mZXJlbmNlLWVuZHMtc2lnbmF0dXJlLWFncmVlbWVudC1jb3VudHJpZXMtY2xhc2gtZm9zc2lsL3N0b3J5P2lkPTEzODM1OTE3OSkKPj4gL0JvcmRl
-ciBbIDAgMCAwIF0gL1JlY3QgWyAxMzEuOSAzMTEuODg5OCA1MTYuNDkgMzIzLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2Jq
-CjE1IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2FiY25ld3MuY29tL1RlY2hub2xvZ3kvY2xpbWF0ZS1jb25m
-ZXJlbmNlLWVuZHMtc2lnbmF0dXJlLWFncmVlbWVudC1jb3VudHJpZXMtY2xhc2gtZm9zc2lsL3N0b3J5P2lkPTEzODM1OTE3OSkKPj4gL0JvcmRlciBbIDAg
-MCAwIF0gL1JlY3QgWyA3OCAyOTkuODg5OCAyMzcuMjMgMzExLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjE2IDAgb2Jq
-Cjw8Ci9Bbm5vdHMgWyA5IDAgUiAxMCAwIFIgMTEgMCBSIDEyIDAgUiAxMyAwIFIgMTQgMCBSIDE1IDAgUiBdIC9Db250ZW50cyAyMyAwIFIgL01lZGlhQm94
-IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQg
-L0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTcgMCBvYmoKPDwK
-L1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxOSAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjE4IDAgb2JqCjw8Ci9BdXRob3IgKFplbkNsdWIgVGhp
-bmsgVGFuaykgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyNzEwMDkxOSswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAv
-TW9kRGF0ZSAoRDoyMDI2MTIyNzEwMDkxOSswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9T
-dWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoQ09QMzE6IGEgY2xpbWF0ZSBzdW1taXQgd2l0aG91dCBhIGRlYWwpIC9UcmFwcGVkIC9GYWxzZQo+
-PgplbmRvYmoKMTkgMCBvYmoKPDwKL0NvdW50IDQgL0tpZHMgWyA2IDAgUiA3IDAgUiA4IDAgUiAxNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjIw
-IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIxMDkKPj4Kc3RyZWFtCkdhdTBDPyQiSWEnUmYuR2df
-WFNOOjJoTlRTJHJyJlJ0MWJOVk9jdUBaQmhaXGBASihDPyxhPWdePztZODNNRjk/YzdtQCJGc1BuKUYzY2pqU1BrJzMxcXIpdWRCYmszbmZqbmVVXFUpJDYj
-VCRbPSM/QzJxWGMybGhgNzpUR2FTMU9QTmAzR2knSiYwXENEZmRScyphJVRMPmA7ZE5qUmksZ2I2JVpnNWU5biI4IypcI1xoXTFyJGlMTE1TZkVnJUN0PURk
-UWxPNS5kRThaYVgjQihJLT1GLEwoXyhlOjZFPkRZZTJFQC88MFleLyp1XWRVdDw1QCtuNyMjXzdkPjNrS2U8Vk9wJHU3Q2dnQiQ7QS9fOS0lXUhfcUkhTChD
-RjQqOnJuaF4mKVVTbDFCKDxSIydXcWQ3ZUUzbC9mM2smOUNPQj5uczJFaFFgbXFCPD5BSW1bMSU6NWpqRCReLklYWVRXbGssTzxobm9hVyVUZmAqajU1Q2l1
-bG83TT1uVUQqUyIxbF80T0NhMzAqNj1ab1g/QmxwRWZUaGhjaUE0cnJJOXJqRCRIRD10dT5gazgnS3JIdWszOyRDTlNNWFw0SWApUWhHRCdfJExbUSFSciVR
-IkgsZXJFQSEvK2RZImQoKHAtPGZYYE8uZUhJW09TKylLIWs0blIqczFvN0I1YV9scCo4YjpQP0xNSD1gNEFtLSdyLy9ack85WWVWWSwoYjBoUS8jNUMxIylz
-PlJmNm06MUs6VWNwazVJMHRDQDA9KlVvYlNDTDBza2NMT0FYUS47KElbdD4zXF9lNnNGZ2MxVCk1KzNmTFlzXjJDZGltMS4xYys1JCNLa2hrIls0J09JVi9E
-IjRfYiM4YnVpOFFqVyR1W2soYGJOS2NLWmZyLCRkVlVtM2RBMCNxZCY1JmxyQ1VQV1NpRi5fZkpQOW9XLDpjVmBySihYZDBmdSRrbG0zOzgsbVtKP1RgKHI6
-cDkmWmkmVFoyczs3PjpzIjldblwkYEtlJUJaPmhPUGIyNF9vSlRuTm1TYmFLUi1eLDguNj9QbXBuZyh1TSpoNVliPTIyJCpoWTAsRUNdMykiNGtEcVQ8V0VP
-bDpEbz5EQV9iQzQtYFg9RVhaKydfZUhoR2ltaDhIWlwhUVlZQmdbUGQldFhtOVIqSSdhSFg3S1VtYTk3aCpERU4qYzg5Wlw6JGU5UUMscm85XG9pM1VxRC8w
-K0F0LSZQZDhPTHAkYVFYR09EPy5FODpCT1srQzUxRVZZVFMyV2VCYjV0dEBJJW0qQFtrWCVZKW9pLGhyaUBdTV84bkgrXiNyJCMzJipSKjdscz4pMjFQTVta
-LVcuKCtTNDNlIlJHdVdOYTEzWkBVWFcrRlhqT0EpXSpFKnE7TU0nXy5rIzZPM1ooMiUnUFNQbjQ4ZiVkaDRZLFEzYGk1aGEzV1NzN0xYKV1cMG1mYStlQXF1
-UDA5Uz5SITJoZihKSHF1KGpmRlAxWF4jNjhlc2ZaV0IxO15IQGFnUEU/TEsjLXA7KmVoY3BYSFouO2wjYEJlODg/L1ZjSTEhRW1PWk0xajcmTEEsUC5YYFkk
-KGlUW2g6bFZYSS8+YFJuLWg+MTJTSUUtM2hZVkY9OG9hZTFWPG1tdChkWzJmYCpOYkddY1hnaEpCIVEqNmdDOyF0ITkqR3FAJU9baTomRCszODdDSWhqUC9K
-aiUuMjtrbUxoS2RZPmRcWW06W1wxXU00KVdeZ0U1Z0hdQWFTZCQtRzxoPTxkb1lXYCRtTnApc1BJc2o0YEVwaipXJ15vK00hK1oocnVXWWdlZks4PGloJjBk
-UFBNJmpQUm46OTMmOSY6V0llUFU+JTVCYmFBc1VybUllNzA5TmxnPG5AJSclYV1wTFJ0UjcrSWkiZEJwb085VCFpYVwndGAiVnI2Pk8iIU9lZWw4dCdDLWUm
-WWxBKzEtYik2LiFjSyxEW01zTCk9LzthK0soKDdMMmpuQSFAWDRtXCUnV14qTWksVWs8MWZTK2JGS1Y9OjcyYWchKVQlcUA/bSxTbjtbNlt0SmhxZ3NSM2dL
-LWxkMypkSTAsbT4nYSVXVDQ8SHAqcEwmcWlHYWVAcTE9ckU7M0FmUi5HZFtzKSNicFtjX2kuPkdPJDpdQlFzP2twbGsnbEtkSlcmdW84QGpkIi5ZZ01BSShG
-TksyYlBuW1FyLHAmQUpZImpqV0RvKCtcMCRjLHFFUitAbDcuTVFCQFZ1YjJFSkU/RzZKWC5gPlc9WSErMDduTXJsUVxNZEtKRERfKmI6aDxscGlsPysuIXA9
-WlBfYilGZ0NKcTd1aWBlcWgqXDIhYFU7J0ZWRmEmMFBKY1dSVkohU2JCb0NHPi89bTZtWnErT2knX0lbRDsuKW4iTlRUTDgtRWJoWDJTSU9COlYuTG84UkA6
-dVFMIjg1LlRKaWxNLWAwQypuXVE+Z2hraUZCZS1vPGtXJk8hUUNtQk1HU2cpallqckdFRTVPIlBLLUwlWyM+JUtjYGwhbTRRMEFHJ0RhQDxvdWc/U0dSRmJf
-SilkOmpzWWRaNF1KR3JGV3JESmtWa01bPzJkXUxOSkthTGtRYztWQTloSihtWj5hNCE5ZW1ma004UTBWJV9PLD02Z2NqZzZzYVhfYjo1ZSsnPiozcmxdRUco
-RTVAV0RtITNmWykuRWlmNlpWQysxcnMyQVl1IjJjMjdPU05Pb2EvZFtJXDNOJ15fblxJKGwjR15QX28pS1NsWi9YPUgxWUZXXTRQVzxkOnRoRGljI1ZuXWlh
-OkRnZWNoW3ErWS5tMjAtIStFY05+PmVuZHN0cmVhbQplbmRvYmoKMjEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBd
-IC9MZW5ndGggMTk5MQo+PgpzdHJlYW0KR2F0VTNfL2U5ZyZBQDZXcDZeIyZlV1Q5JGwtM3ErOjFvX2BST1teJChRX2FeTGQ2SWs1VilkMF4nLHJYcDosOG4q
-UkF0SCZfdEA+SUlIUTw3MlBgJWpraldCb1AtbFxeMC9pdTl0UTlgUWNpJVVdcXM+bUI0JTc0Vk5dVjldJidOU2dbMzA5aFM9YyVyI2pNOG5FdCQkW3BJSWIq
-RmwzbFg7O042cTRUTlM2XC9IUT5icDVBKiJyNlVkVmp1LE5MalNkKiRbc2czQW50TCFmKDpLPnI3N0hXZEdwKEkuJm1AOHJYLkdJLlxOSTUxQXFIIkJWOVNY
-c1NoJDwqNTY+Myl1ckZrYiYsUCNdQlRsVkdrW3VDVC1aRnI3bkZEaW9wZSdgclwyTS4yVE09Im4hO2FkUHVzJ2tZJzVWKT1KV2lGRVI3dVZVXTtNK0lNVWsx
-Ojw4UjVZRC4oWjs0JGxpNz5pJk81a2ZsMyxoZiJGbThnNyhWIUMwYzNnQFA8RXVDbFl0Jms3UyxvYW5wRFE9OTxiTiIvZj4sKzxkWlFmLUosUz9wb20uWUNq
-cVJZbmVeNm5USHE6V1k9TUkrN0JiXTlnYUxLMSlqXlpIWW5bbE4+VkVEV0wmXDlJZVE4SUwpb2M3aTRoPVFiNVxPPjNlJHFQRChNW044YkFrMjFTRVwzV0pV
-UCNEcDwjQkJzWWtIWUomOS87bWdMVl8lRkppLHFWYFIpNCFVbDReU0I3Vl5KTW48R0YsS2tCJ2IuNUcnYSdWOFkqTD5MOC1kTWhlMy8mOCdYOChEQCsjN0Aj
-QmlbQGx0VHFwKj1IKSpUaTFmWTY5XklFJWZmJTAxbXBJVCJWSDhcQzpyPlJNRV4tN2c7SzNmNE1sW1w+TjJpV2MmK1M+X2w6Nl1mJU5KJUowPys5bT8+WV9M
-ZUlVKytbISYkPE4oNmM2KmpuXVYiRTAzK3Rfc1AzJS1dZV8tM2UlPiNbNmduLTBRI0JYOGA0UTRKT1RnKTtFSkRqVSsmUVlcJlZnY1ZHJF1GaGdTUyxobm8m
-a3NXJEg8aTxkLzBJQ0Q0bihISyVAZGI/PW42QHNIbC9LYjR0bjZpREdgOC5FPTN0dGtmJzxfRTQsW0c5REQvIUMvaWZpIi0jUl0paSktOmxFUC9sWC1aVW9n
-S20mLCQ5TWhuT28xYTpddGBbOyEiXUMhUllTODlMIUEzKEVZbnAtbCxQPF5uIz8jUjxzK1FLakMtQnJXTitXY1tBOTpzR3FGKkdTVi1GYl0qMyI7PEc0Z1pi
-VjNjZGhsTEk4XT5sWSw+aHBWLU5ZM3JebDxzbUdbU0shKTMqbytwIm88LkdHVThxLXJnTj5FQW9cc2ErWSprUUo6VCNMJG5XPmlUTURWXlgpZ2UwRU07PGRl
-UFVSJjI7WCtuZVVkPjg5KUIqISJhYlU4VjxVPmNjKSZOT01HWVspUC5RciJLUS5rcSdtUGBKRWphJywrLVA+RkctQ3JkTjlrIixpXCFGND91ciEiIkdHJipK
-Y2RBREcsXUg7cUdLO0I5P1lJbVByaVw7cDc7IURVQz5zcFRCPUE0JiQ4YD8sL1tnVE9yLW1nZUY2WEtzK2ZRVW5hSWxFNlQjamtQN0YzMVQjI14uI0kmRDwy
-Y1csUChcQUpiS2tPWVVJcUtHbVRMci8pbjspRlE5SjBYVEdqZ1VEM1FpbjVFRzI/OmZuLUlNNTEoQUMwTlU/OEBKJnBWJD5AVTEtW2NJVW0xVit1aUFDdVJa
-TkR0LUg3K0A2NihwTl9OZXVBISZ0O0ckIyMuPlJjQ3RoZUZPcWFPVilZXUY5WUAuMDlgSmY0OVQmJWNhJFM5LkFEJ2cuNFYraVxiM18vaEE+ND8oRlxvYEEj
-VjNmI05YWFhgWlBwXVlGKEc/b2QxYGlsTmopRDwyLHEsXjVDM2RbLlRzYkZCT2tkZW4hQGlBIyctLmJJRTNnPEBIPFBVPlg7MWhDZEFybG5VY1VFQmE/VDFB
-XVVbYVxxLStNQDcsYk47byw+QzhUMDlKVStRRlVjTlBuVTBKUyddX2pyNmEmM2xBRFk2aWlkVEwkWEsiRzs7XCoqOWV1UlJXVTQ3aHJHR3InK3QpPGc5VXFt
-XFwlMVhPYGtaPG1lci9dTWllSGM6P2lrKXNINDQoLFlJTElaXiRHJXMjIyVmc1lQXWQkcnRAPCZFIXJyP2lIYGg7X2h0V1JTYC1VQz9AXUBdLkhXZG1pNjwt
-cWFkSiY7QFZMVnBUKzwyRjBsIzZaWi1UX15NZEEwXUtnMV8tQCwoQVJKVk4jPF5uZGsoRGhANkVGVSNjcjovYmNwR3VVa1dFL3NGXlgjbTRlOygpK2EvO25h
-SHIkUXFcNmBLZSlgOixLUisvWjMsUSQ4N1kjOj5iaTA3Qj1DPSxaTjw5PEQ5cUYkYlcnKz4vXCxiVWo+VzBsM08zJmJtJ0QjJjo9IT83bW1ZaGlSLDslP19k
-LysraV9OJ0tKLEhmK1wxJjUpQkZjYScpaiFbdFc7QygkbVZkcFtma1pMMDNNRzYtZydcUyJXSVhLaj85PD0kPDwycFFsbUJiVFNqIyY7ZlJSQzY7QyxzJUFM
-SVxjRTE2X1k0YEFkM1xaS1oiR2UrXSRQWltWcylwOUUkfj5lbmRzdHJlYW0KZW5kb2JqCjIyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAv
-RmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIwNzQKPj4Kc3RyZWFtCkdhdFUzOWxDdDAmQUBzQmJWOltQZVsiT0QzQDhIbCMmJ0o/KCFvVCwnVVJOYmJVIzRHT0o3
-Nl4yYV9qbEVgM2lIK2tYI0Nhbl4+VWslUi01cGFrTDhtWVRmJWwpNDdgPjI3Sk45OGhSIy9aak4hR08pOl89LForXHFcP2VsR3M+Wjw/RUovSzA8WEQqQ3Au
-ZiUwcSk+JmRDUU5pKDFRU1U+QypSQiUtY11aLTVzJnNtOFk+UDE3PFU0TEg1PExacVdJUjcpPihdY1IhL0Y7PkZgWVQkQmthQzwzRlNdc1YxTyQwQFd1QmA0
-QE01TEtyKlpcX3V1LWpNdEYwTiVoRTRXTkktKHBbamBhNW5xPFtcTCZ1LUxPUSRQZ2w6TmpVVyc2UFdSP1g4dSgmXyMmVGVBUSgtOCJVWUVkOD51RCxURF1P
-MnJnJW8vczQsUmxEcVthaFRRZVNKOCpcUlROPmkyWEZLSGNyPypeVlVrOHEnSlIodWY0dWkxLFtoPEdZQyxEMjlSLU8sNWcoT2tUS25KWG1eKWlAKDIhM1Io
-KGtUPm9OXyk2OWcnVmonNCw/PWZAOzdOOCsmOFJnakojdTdobzlpYDNHZFlyOSkuTjk6cmRPJCxzZEM7LFBhSGtfVyRoUmlONWdddWBVKEFvYSFQYCdSakQp
-KC8mb0wpb0x1LmR0PU07c0YkRCo0MlI0MylfbUxPXWpFT1U8OkdJSjwxOTdVKU9baEA/bGVZdTRYWzUlYTIsbzpkS11EaSEjW2lbaWpYTjJqSig9YTxtbkg8
-NCVNOyMhNEQuRGVXPDJBdHI+RHU1KSpRTVB0TjlCPjpqLiwnIiJQX19qMnNSKXFyR01kYT4uXi5XOjhVJENSXWgtP21cIjZvLzt1Oko6akYraGU6ZydVOkUn
-OlpoXSYxOE46MCxSJUo9c0VqJjllT1w/MFNuKkpdQ2VIdHJeTWMrMidfcFciXiVLIVk7LWl1IWU5Y28pc21ZZyNXUj42VCxEI1dlY09HZzxaYDNyaUM9cTs9
-U2RPUDwuMDQxOFpfaS9mdD9WdDVVVTNdM0VtQk0mQCVSaVAhaldVcj1sWSFfKF9EbmhPT1FaaWZHcSNPS0EvVihjKDRIazpVbEFUMCpmYHE4REUiaSglKSlg
-PGUwNWtqczgzOnRiMEs1cHU4WixRV1xTXSVkamgnakFFVj01dEoqNytPPmNPRUwpQiovUV9HRGFlSSNjY19LX1hzLW5wO1BaKnB1Sz4uJ1ghIi0yUU89WChH
-OFlgYl9HcE06PGtbbjJDXVxUUzNoYWZdUi1BYGdiVTlgVFJwUC1gN08tY0x1V0tnQFIocz9VLVsxU2RyWlYjKCM+TDBNbUJVKDM4UkpDZ0A8QFdmOSEzYTko
-NWpcQGg4YSFpKCUuQU9ESUFqWFA5ZyFxcTYkOihtTytKcy0/bCVeIU4uVVlhOjlkLjI5a2s0QytuK1EyYnJPa1lERlwxbEtMPHVVLi5TN04kcm8hWUx1Vl02
-bToiKyg5c2JbMC4hKjJualNuP1ErbVwwO3FrInRgVUFlIklvKXEtdSVzQllhZ0JgOkFrJzxVPkVKaSsubG1FYHNOVShscmI3RDsmZUtxK11xNiluPWVaJysr
-YCI0SiFgUjctanUkN3VtZCs/ck08MWVXPktSTlhONV4kUiRcPkh1VUYwTXFEQ241N2JPOzFuTCxbWkwwP1VcQEdzbzA/Mm8yYz0zNFZLPUluJmR0K2BqZzZY
-YTMvYXIzKzNQREQ3Nk4zUzJUR2VDU1NabyZHI09pVkROPiZuJF85JEE9Yj8lOXRmLXNqUjJOZzo3PFFpU1tCTF9iTT4mO1hmN21rcmhSbF1FTU5TVSs0Pl0+
-N10hTVclK110Rj8yWFBoJlBQPT11PilGVElSTWo1TmZWIjVvKShfITpQJSlVdUljIkdQRCNqJyMxcTEtak1TRGkvKCIiYmQ7VzsmaFc0Qig/dWU0TGtKXChE
-L1s2cXRgNGZSV1QtRD8saVspakBOUyZZRmhzRCg+Llc2LGQpMShgN25BM1QwXkhUPnRIKSpibExZb2UzJzRrNFgnS3I+L1dKO2hiXlklU2FMcGxCUVYqSXNL
-L2RAXylDYENnWGZHOzRANjBDW2hqUTYhT182ODdtJTBaMmhTJyFNQnVGKGdBbkJLV1RyTkQ3P2hGcF5EPG0iMFhLUT1MZlhzJCxOIjRkJlxQOUUnMDssVU8o
-OHIpRTI5YEpnaEAoJUM3YUdDLW9uM00iWEhVOCVnV2tlPU9dck83bik6US5EZl5HPzBvMGxjUSYjYFNBRGQvOEAsXDpscG9TWjpRTUoxK2pKKyQjS0FhJmoy
-PFU+SlFuIjZtYjBXImUoY1RSc0wxMSUlX0xKMTE0X25APyEqWClCMD5ASWNSSiE2Sl89XWp0TmB1bDxsYSo2T1BtU2Y/ZFg1cUAiMCordHA5Oi1wWjYvSSkt
-LloiSFxea1BvdWYrQCpfZTpQJ3JsPSxrJURSNyc8ZCMzV1QtajQ0TiNeXzJjQE1qc2IwdWEkZDI9I3RRPG8iZjtYLjxkSW5FJjZYcjlBckdDOVBAPE9jOGsm
-PSoiYygzJEU9LzUwIzQvLzIlVFQyLiY5VkZMXzs1dDBIZGlOcVFDLjImYU0jTVFkTVUkdDJcJ0pxJ2ZARUonVEZVVm1AViNMayNfKVE7Wi9wXF5OUC0rR0tM
-Wl8xW21YUz9TJlRdOURybDdMVmZuITtCTydWQTNmREUrOSFcVT5Rfj5lbmRzdHJlYW0KZW5kb2JqCjIzIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURl
-Y29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE1NjIKPj4Kc3RyZWFtCkdhdFUyPyNTYV0mOkRnLWZaMUBUL0JdLT8nOyxVYEMmLmlNWTNGSipULitNJG5L
-TylWUClAUWJeLWclREVlY2BTXEFGOSE4RUIzX20tTi48YzEvcDg8T1A8KTQlYiJFLXNQJyRVaGhubWRJJlVCbic0K2dBVlpQPy9UIk9YZmxoX01gPUJQSmB0
-dTBGX3FvMjpcIypGbUw8PHUoYjdObW1FYkRJdCxdbD48Nzc0MyldViFUU2p1cDkvb00lV0cuKipAVV9DTUNkVWhkSz1HaGYnUmExZVxnUDApPjJjQDJHQiNN
-VCtuK1RANURrOmo2b0BCTihlOTVva0VbaDdiQEFkQXIzb0xNWkgyM2hiOTo4TS0kXjdIZlkwIytGLkhQUWNoN29GJGtsb15RSG1rJzBxMlNHRjNaQSloQG5o
-Z18nR3AnImdCTDNlZi87P1ExN19jUi43UjVaV2EvIiFqMzIvUHBRPjVBTEgtMlFKJ1hiYGtWNlBEaGdmdTxcbi9PRzwvJSEoLE5OPzkpZS8vMFFQXiJkYWIz
-bjtyQHRuTVhTJCtjO0NOKDNVZ3QwREFnVWlQIlBZLmxgYDMtSVthUVJSK1RBI0JJR2ouOF49I21iaiNvMjZvLWFsV0shLiw9JFNhVTd1bkkiNSJjc3Q1bytW
-YjZNLWwzQHQyL1hxPDFib1RMT3U0dSRFJ1lULERqZ1soQWA5OnVFQzJyMChzO01XRSs7UW8kSVNcNVw0SltUJzJdWW1pUEVZOlIzIWpqSjRcNHVdaUpJRV0w
-SUA7Sz5hVWpEKCZwREEwYlM4PSspO0U9aGtAT2IuKGtQRSotMEk/KlE5IyxLTD0+aFVpc0BsUG5wTXFSZlwuN15XZG4iSmRWPEtwPTojQHBGK2gjZmpmVj1K
-TF9NcGltdSkmV1twITcycTU1S20jZ2MkaVNpZylrZDdsbTFZLmVpPHJLM1YqYis0QnFiNmhWb1VUTy5FYDpBa1trPz1pLyhkZklASVImRFA5Qj9Eb2BnUXB0
-NFdmNypGIT1PS24sVSZSQUgsJy91Y2o3anBIcTMnN1dPOEpwJTUuITxsWD45SkRDMW5LWVolUCFUVzwiI1JqKG5jK28xcCEmJDN1W09HUTstZ1MpISxRJz04
-dVxNWE02cS9tZiVINUIjTDwmaXVqMSMlKUxcWlw6cE1bJistTz9TaUJFZSlFT1VwK1xISFZwQksqIVMnZSM2cUo5Q29XUzM0LVRiKCw8JiNyU0FjPzVMbFVV
-TTBYOlEwdGBVRkVsa3EnJVgvbVxhY0hDaCkqZCJUb20iWWMtVi5wXEReOD9BOU1WWmQ9Iyg1X18yM1RZMSMtJmZob0glYkxoY1lvOj1EcVI0QXRhZl1OJypv
-PC1VSkk5cWxqMTJXJGQ6NENrMVc2YGBfYSJWOGBSTCIuJCc6ISdBP0JtNS1TO1kjRE4iRihIN1NnUEgqTmdRJTAkJlcmVkdmP3Bhbmg5LiU/Ij1hOEMmWXBV
-ZzstXHRBY3RNQCc1RlN1VC9iMC5zRldWQig7Q2pnRmlSXTIkaCskUj1LL2ZBK1cwWGpZa2UyQU1jVC0vKE4sUSQ0Oy9abkBXdUBfNCUhUj9URiwnUlswVS1g
-Xjc4LVdldGosaHFdMV9yJ2BvUkVyLFlRSSxVRmg8IWYhZD0hZkZrSyRfWkJlMWFKSVFlOlZWIUQxN2FpQF5qU21iYHNfS21NOlpTXy9JU3FoX2xNKFRacVBV
-JlEvakRZR1FrU3JpP2xkRCEwZWxVYmdbPFJaSF4jUXFXWldvSyw2YTorIj1Kc0ZgXTImT0cxcz5DJWdodGEwUEs0TnM3LyEpL0dKYEpScUEnYVI0SkQ2dSRv
-OGNmayRfZ2guU1tDclAiNEBWVllBSC4+cEBYOD5VNzA2QllVQHBhXkleZj84Ul1xOyopTjIrZSQpKGBGYSxfaC8ocydoT1JcTmo+KVQ1Q3BKXC9adFc0QTpR
-STNJMG8xQXM0RnVQRCx1LkktTCVsQjsxKC5TQSklV1wvQiMyOmRSX21VczMwVkRSaDVLPjJDcTU3NFpIXm85RCFDOm5gSC0pP34+ZW5kc3RyZWFtCmVuZG9i
-agp4cmVmCjAgMjQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMjIgMDAwMDAgbiAKMDAwMDAwMDIyOSAwMDAwMCBu
-IAowMDAwMDAwMzQ4IDAwMDAwIG4gCjAwMDAwMDA0NjAgMDAwMDAgbiAKMDAwMDAwMDU3NSAwMDAwMCBuIAowMDAwMDAwNzgwIDAwMDAwIG4gCjAwMDAwMDA5
-ODUgMDAwMDAgbiAKMDAwMDAwMTE5MCAwMDAwMCBuIAowMDAwMDAxNDMzIDAwMDAwIG4gCjAwMDAwMDE2NzMgMDAwMDAgbiAKMDAwMDAwMTkwMCAwMDAwMCBu
-IAowMDAwMDAyMDkzIDAwMDAwIG4gCjAwMDAwMDIzMjYgMDAwMDAgbiAKMDAwMDAwMjU5MCAwMDAwMCBuIAowMDAwMDAyODUxIDAwMDAwIG4gCjAwMDAwMDMx
-MTcgMDAwMDAgbiAKMDAwMDAwMzE4NyAwMDAwMCBuIAowMDAwMDAzNDk4IDAwMDAwIG4gCjAwMDAwMDM1NzcgMDAwMDAgbiAKMDAwMDAwNTc3OCAwMDAwMCBu
-IAowMDAwMDA3ODYxIDAwMDAwIG4gCjAwMDAwMTAwMjcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YzI5YzYwOWY1Mjg5Y2NiY2VkMzQ3ZDM4NGNhNGM1
-NjA+PGMyOWM2MDlmNTI4OWNjYmNlZDM0N2QzODRjYTRjNTYwPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5z
-b3VyY2UpCgovSW5mbyAxOCAwIFIKL1Jvb3QgMTcgMCBSCi9TaXplIDI0Cj4+CnN0YXJ0eHJlZgoxMTY4MQolJUVPRgo=`,
-"international-politics.pdf": `
-data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoK
-PDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNv
-ZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250
-IC9IZWx2ZXRpY2EtQm9sZE9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+
-PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlw
-ZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lF
-bmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAyMCAwIFIgL01lZGlh
-Qm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1Rl
-eHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8
-PAovQ29udGVudHMgMjEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQg
-MSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUg
-L1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvbnRlbnRzIDIyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE5
-IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUg
-MCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRw
-czovL25ld3MudW4ub3JnL2VuL3N0b3J5LzIwMjYvMTIvMTE2OTA0MikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyNDEuOTMgMzY3Ljg4OTggNDQ1
-LjM5IDM3OS44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rp
-b24gL1VSSSAoaHR0cHM6Ly9uZXdzLnVuLm9yZy9lbi9zdG9yeS8yMDI2LzEyLzExNjkwNjUpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMTg2LjM3
-IDM0OS44ODk4IDM4OS44MyAzNjEuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0EgPDwKL1MgL1VS
-SSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LmFsamF6ZWVyYS5jb20vbmV3cy8yMDI2LzEyLzIyL3VuLXNlY3VyaXR5LWNvdW5jaWwtcmVjb21t
-ZW5kcy1jYXRoZXJpbmUtcG9sbGFyZC1hcy1pbnRlcmltLWNoaWVmKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDEzMC44IDMzMS44ODk4IDUxMi41
-OSAzNDMuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9u
-IC9VUkkgKGh0dHBzOi8vd3d3LmFsamF6ZWVyYS5jb20vbmV3cy8yMDI2LzEyLzIyL3VuLXNlY3VyaXR5LWNvdW5jaWwtcmVjb21tZW5kcy1jYXRoZXJpbmUt
-cG9sbGFyZC1hcy1pbnRlcmltLWNoaWVmKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDc4IDMxOS44ODk4IDE4OC41NyAzMzEuODg5OCBdIC9TdWJ0
-eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTMgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3
-LnBicy5vcmcvbmV3c2hvdXIvd29ybGQvdW5pdGVkLW5hdGlvbnMtYXBwcm92ZXMtY2FyZXRha2VyLXNlY3JldGFyeS1nZW5lcmFsLWFmdGVyLWZhaWxpbmct
-dG8tcGljay1hLWxlYWRlci1mb3ItdGhlLWZpcnN0LXRpbWUtc2luY2UtMTk2MSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxMjUuMjUgMzAxLjg4
-OTggNTE0LjI3IDMxMy44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBl
-IC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cucGJzLm9yZy9uZXdzaG91ci93b3JsZC91bml0ZWQtbmF0aW9ucy1hcHByb3Zlcy1jYXJldGFrZXItc2VjcmV0
-YXJ5LWdlbmVyYWwtYWZ0ZXItZmFpbGluZy10by1waWNrLWEtbGVhZGVyLWZvci10aGUtZmlyc3QtdGltZS1zaW5jZS0xOTYxKQo+PiAvQm9yZGVyIFsgMCAw
-IDAgXSAvUmVjdCBbIDc4IDI4OS44ODk4IDMzNy40OSAzMDEuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTUgMCBvYmoK
-PDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vdGhlZGlwbG9tYXRpY2luc2lnaHQuY29tL25leHQtdW4tc2VjcmV0YXJ5LWdl
-bmVyYWwtc2V2ZW4tY2FuZGlkYXRlcy1yZW1haW4vKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDc4IDI1OS44ODk4IDQ1My4xMyAyNzEuODg5OCBd
-IC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTYgMCBvYmoKPDwKL0Fubm90cyBbIDkgMCBSIDEwIDAgUiAxMSAwIFIgMTIgMCBSIDEz
-IDAgUiAxNCAwIFIgMTUgMCBSIF0gL0NvbnRlbnRzIDIzIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE5IDAgUiAv
-UmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAKICAv
-VHJhbnMgPDwKCj4+IC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDE5IDAgUiAvVHlwZSAvQ2F0
-YWxvZwo+PgplbmRvYmoKMTggMCBvYmoKPDwKL0F1dGhvciAoWmVuQ2x1YiBUaGluayBUYW5rKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjI3MTAxMzE2KzAw
-JzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjI3MTAxMzE2KzAwJzAwJykgL1Byb2R1Y2Vy
-IChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChBIGNhcmV0YWtl
-ciBhdCB0aGUgVW5pdGVkIE5hdGlvbnMpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTkgMCBvYmoKPDwKL0NvdW50IDQgL0tpZHMgWyA2IDAgUiA3IDAg
-UiA4IDAgUiAxNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjIwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUg
-XSAvTGVuZ3RoIDE5NzAKPj4Kc3RyZWFtCkdhdTBDPnVUSzsnUmYuR2dkZXI+YyxOPnJhMV9dbWcyKjFhJGdEYkZMRFJwcUBrRy5NOGh0LFtyTFBOJC1EOyFu
-NlxjTyVPYVZCQFxgXUo1N0ZdNE4nUm4oK2RKOHQpXDtEXiJka1tiNWZIJkUyUlAncFNoYktwLmFtayYoQjJOay5SODM1VSg0J0UqWSMiUCllOnA+QCFob0gp
-b2c1VEAjPE1oWEVjSCp0amRfVllrKTU7LVNEaSgqSWwrJXVAWDM3KlFuQEtuKDouZlFyOThPQVM2dCgicTlBai5sNV9KVlVaSEVhYEJYLFhiYlRhXkMqcGha
-UDYiKWNjRDJPOyksSWhARF9UI3UxODMvN2BQUDUjbVxNNWdhXy1kTkJdV2VsJGZSQXVETzg5MCNPYWdGOy9jQj1mRi86cWwmWSRdKTlaS0MsbDBaTyRIViFu
-LVxbTzlqPEFcNE0lcUsmWzhCLF9mcG1fOmInQltqR21wUnRvSio+Qzk7QywxSTcvI2tuc3RHXTVLWVJDN1ZWPU9EVl5xbm5SIUtsJFJrW21nWEVjSjQ/aEVV
-MSZRLTgmSDUsLlVIM25rKi8wcVIrb2BrIkhuNDciLl9oZWY7c0BFR1BjMDhCbktjW2Q4aHVoPFxMTlc5RjJsWCNWVCk1c0JuJiZZJUNAbl9eQEtdVWwwZUVI
-XipFUF9sciQhMzNnISMuLW8/OU1Hb0pUWFQwX1RlTGo4VkUwR2FjbFlZJVJiRCI6aWBLTTc3cVttQzAqQmNqLFFtSWg2WD4jUVIhaGExRF1EVE5qXzpadEVS
-RCJuOGNPLHEuczJFQ1lnMF5NO1opW3NyTyNPK3M8WEJgWEc2cik+LmkhMlEqQ1tOblMsMSJBQlU2TkpQQFxeVllyY2w4U182NUQ3MERhRTFyZ0xcIztSRzRx
-KjMmUzhLZEJ0LjlrVmQsPE1QTz9DLzt0YUE8WHAoTllhZyY0Zi49KWstY2BIQThqKnBAL0BHOjcrKGVLKCo9R1hcV1I9LnJZb0xpMzJQNiZdSF0jQ0hhWDsv
-XiJyXGU/Pj0yakx1P0M3QjtBLU1RXV1edSNDJzdpL3EiMThyTSsoJztGc21zbjlZRkkxUGpga2NqPU43Qy84XFMucTtLbF8uKVU1XFRaVzQsXi1LY0FIRDFx
-LlRUKHRhTCU3UWtEPWBaVXUuUF9hUnE3SVZOVjw/ZzxhTzc3VkFrOy5jbTFEUS1bNyZAWzFrJ1BbT25BJztXSFVvRVQ0Tj8rUyEqVEYmQiQuZEszNjlIZFNt
-SD07Xk1LMCRaTUNCNThmUjQwL1xjUzRAO2goZz1TPiVjSWlnTm0iZWBYOGQ7RDNwUTUiPmhdbUpHYGE5NkQ5VTJmbDRrRjFVTCoiK2RrWUJaOXQqdClnOiI+
-cyU6OypPUTpkKGh0Jj45K1JIW0tVO1FLWXFvQXU4W2wiay5oNyZjQkRNNChXaDFRJi9kKSp0OUpePnEhVjdEQUxVcSlFcjtKQTZ0MWssITw8JV8zc1RMIihf
-aW4mb3Q2Nj1cMEAuXyM9VCVAKStJRGBLQGxxV0wlM28nVWJmP051ZXAoaGI0I24pODNPWTQoVy0vQXMuTGpDNWlQWT1YbyJgKUBlVFo+SmhNRFAiVEs4L2hu
-TSgsYFdPRExhKFtvKCJkVzNpaUUvNSxtdWVpL2dgKW0tdURDal1SIUhVaGpmV1Y8ZVVOLnUiSzZZLDptW0FCVF1gbzFIX0MhYF1Fb2EzVEtkamA6ajFIW0pH
-QSJUcT01dXM6ZyNRTy5bXm5HQGBYOylZYyQtczAvRElhb1hlUS0taGVkb0xIITw8NlRWKk9RVVBcV1U7T1BtSlxaIkkwciQ0SmlXVU8wN2ZGZGNCMGY9R1o1
-UyxcP0EmZiY5LGtaYW1aTEJqLCpLSDNFI0FbVFpcOUguQ3RXYzUoW0xtPy05YlBacT0kbnJZSlRxXiZUJ3FSbEQzYlRdV147KCRwRSJCT0hKSTM7NGcxJmZZ
-OC1lbEgoNWx1Iko7Uy1lIV5CWihVMnUrQk0kY11iSG83JDQkUFVmMyphZzgrQi9ATSpRJVpIWldJbmYrODdGdWtVI3JiMidaVHFhWkkzUWI5cmY3YmQuYTxg
-bCtRM0BaRU1qaltCSXVPVCxsWyUmbCsmPWQ4Pz4qU2orTzFlL15MPUMpLSdRZiUkOVAyQVRWLHE0Z0pyYDdvaURxZEhoXWUrbSk6P3E1Vmw2RTR1RiFuNkhW
-ZVhDPmJaU243Qy5KajdmIihpKGlwWj9KLDQyJl1MY2JoOVZHR2wjLTw0R2JdY01lUkosP1VJREY+YzchVUdwQipKSk5JdVIiciZrOW1kSyo0dC5sN2VqTUps
-RzNRWjImVj1hUEpWLFs6YztOQVdoQTBocmpBQzM0RTkwKjBgO0VKL2xgTF9vJyw7YCZIbkcuTl5uSjMoM08sUWI9UyNMLyIiMjdZXihtLm86K3VPPiQnUSVy
-KFc5bFdwaFNvWTosXV5yMSt1ZDBOW08tPjFTRmhZbW49cEdHVlonOkIrLSwnWTkmKlFVXmcjWF9LZjRsQFoqJTtnVzo3QSc4VUE1XzFgMTM/N24rYiNTYltm
-LWQ4SE9yckhjc2ZcdX4+ZW5kc3RyZWFtCmVuZG9iagoyMSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0
-aCAyMDI3Cj4+CnN0cmVhbQpHYXQ9KzlsbyZJJkFAc0JsblJuS1hzZEddZ2U1XC1nOWdacGRvci9FRWUyOlhNJE81ZCEwajVXcVMhK1o7Mko0cy1LQyR1TCNE
-Q1ltPGBiUSkzKzBNVjtIUGNvUiZxaHJLXjs9VGdfUStqaSZNdGhVJkhhWlteOStoOSJ0Qz51LmVicT49aWIydDE0RipyLCIvbXEuPm9QRGc4TysiTCFoWHNE
-SCVJJSkmYjwzJWxUVUMqbCMxVTZMXzktTDtCTnVJMkw+ZyU6WSldYF4vXTs8b0trKDlbTVpyS3NiKWJBWVZKITBnc01iZ19UT2UqOmspLTpxZE9sIjkkNmwu
-PW4odCNYSS44ZHBsJU47PTViI18yPkQoREY0YGg4dD8uMEh0YVlPUlkrP0w2XzNucGZXXTkpdXQtIil1ck5JZ1FuPXJURUdFW2hOVD8sTG5oQ2tJOU1FJ1Z1
-L3NvJHNebVpoYTc4S1w/LlRPTUIuLjxNJGEwKWJDOk0oczJAMkspVyE9aDk8a0ZSMFU0UCo5ay0/XGo0I1EhSXVbXDghLzNlVj1XcVZXSTlSLWE8KkQ5KjBv
-RVFeTFlNb1IxViVLW0s9Nl8xbGtPdWpKQ1RCXDY1UUZyJk0mNyZAcEI6Imw1SU05ZVRJN15UNDUvNS0tcXJTNmZLaGlpJlw1WC80JUBDZGRgKzsoTEVGZU5l
-XWFccHBhTC1dY14hPmRaJzVFUCZqOzRKVE0sUFRlQClVVDRQaj06M1A/VWVuIWRxZFIoc2xPTj1YVE0vNGhEWWNILTs/NGJkXTh0RURrNHJBK046JmImQCNY
-WFpAIXM+N0pYKUozVlkva11AJmArSC0rZ151OGwsTHFlM09VQkxlMkJCMCZbZDBHUDd0a2tIOWEiTCZLb2wwNUctQD9kKjplQzpeZlIlRkkrKlNfJVBDXWA6
-Rz9UVnRscj0hLlV0TCg7Y2E4bzhvRG9FKl1aZ2BwcSkyKGppIzQhZytgKXEkI21iRC0zUGw7Q1tYZSJEaFJfSzRCNjstKVJgS0hEZ0E8XS5yTCZPZllhYTw5
-WTs0akBTN2UsLm1HcUIzPXFuYi1MXE4kaF0pO0kqbG46RmRtK3JoYmovL05SSCYoQ3UqdFw9PnBaLSEuVCs7VyMqL050LG9scCE9Km82cFFlckM7Y2VrViQi
-NigxV0Y5Yl41XUooJV1QNSprO28qLScvYzgyT0U4WzAiNUlSU1RiYWc3LlkwTlFhN1FBZmdKTUZIISJFWGVdSVJBMDtEYnNFSiYtRTFZLiVGIzhoTnFeXEts
-WEIlQ1dGP2w5LjNda1lFXmBeKDNNVVleZDNPZTtgYnFbJiIsXSRHNj8jaShUSiZSYG1GZ15fWC1WcC89TWJbdDNCciZQYzR0WS9FUyttKmknSTswUjE9MyFW
-TTJTYGpAXk0lPEE5UWpiUWEqIzMzLWRiUE1zU2k4dC1OajhiPylLTiRKX0AtXG0qNVdlZk4xdDQ6O2YtU04tSVsjciQyI0BILlp0XHFXdFUlTUA9Wk05WUNR
-XiwoTlBKMmM5VVkqWTJMVldDNW0hQ251blYwN0drT0c0bDpyV1pyUnBgTicvWnRLW0JbRjY9XmVlX0MvcWlWWiYtb1k5VjZFTVEwS09pQCk0ImIqcFZKVlln
-QkJiSzctJDteZz03YlBTSUBFW29tVTJaJUI3Kj4sJU4xSCpPXiJJKy90UytqUGJeW0toUS1IVz8vX0tySDg3VGgjNWFgLGJ1cEQ+c2pyNl9sRDxyNXAjbGxD
-cFUmKC0idCd1WWJsRk06SlNtcEtzJC8qKT5ZVGZhSi0zZEhPQDhrXlU1LyZEZS1XaFR1RldIbS8zJ2g5RSowIz0vZ1U3Lm9wL0hnZCVBWDRvLj0pY1QwaEku
-ZToodE5gSF8mWkstMkBmXDRpQE5LRUNOMD1ibGZnUCNRRERRclYzYUdDPys4ZEFYWzp0Xl5UXCtkaVwwOWRNL2BqdSs/bkIwPGJaZHBnXiluMjNlZigwJSQx
-NV1FQUVxUVQiV14lJFRcUDNLamdGI2hhOGxaUWlVXGVIci4lMygsQiZHbXAjLGFvVmJbaSwlKjQ8ZDg/Mm9uSl00U1Nia2InaEFLUVUyNS0wcjpFJGBQRFly
-KSgobURSTz1zQCxyNG4kJ2BjPWpJc2gkZGNhP0s8VV9TZVRtaG5oZnI2TiVmQVdTNHE1RlNQIzMtWUo1RSldS09EOjQmYmR1XD9eY2ZJPi05LStqInEvcD5x
-cEc8U010QDxiNDsuJmVGZnJvKVVQSG1fMmNlQktuYEIzIzcoOC0kOF02VW8/R2dXbVA/ai51P0ZmMDUoX18hR2pkSXFfL2YpVHVTKnJTdS0lJVB0JjohN1ss
-Vj85aCI1Z2I7Q1xkJ0tCN3VlamIoLkJqXF47UF9pSWVtJF9yUDNPUzRcLkQ/WT1gWlsiYmcjJklSI21obykmJik/cSojdUNmJF51KTo7N21Vaj45ViZULnVE
-LFszTV5yWkNeQ2NrSzE5XF8zZ25ub11Ic0hXMkA+KE5eS1Y2QGdsN1x0PCVbIWs8Yl0rYCUrUnAiXStxJFUyXTIqSFhEbiZGcGlwKDY4clFCS0QsWzRgJT9z
-JDBxLCoyTVdGVVdQLmdlWmokQlRgUiE3U0c5bCNIL0c4Im1KVTZRcjBiI1ZcX15QSSJXPkskTz50IW1jbGd+PmVuZHN0cmVhbQplbmRvYmoKMjIgMCBvYmoK
-PDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjA4Nwo+PgpzdHJlYW0KR2F0PStiQVEnKiZBN2xqcVdNMzU+I1RU
-XEgjSEg+IkgsQiMpXzkhQDAxMyQ6Oi8mcWVvLlpyU2hzKUBSYWJFayQhWCI6dDdzQGFPPEhUZ2UxXTFoS2hrRD9BW0BvaEFBc0JFMjtjLl9DXVYqTFNIRiNY
-LUVLWCRsP0VOSldpb1Azb14wXWgvZ2MucWM+Xl8zSlpUMCIzbGsmRyU1dU9ZaCI/UUx1W0MvUTRqRDdXbisrTCcxR007c0kuSzcwQEsvQXBxWChUbWxCQSZY
-WDIubkFjQVAyU2xSNFdeRj9yLV4sazk8YDlSIVMpZ18sPXE3UjhkZm45bD0kMW07Mi5mSmxFWy0pc1xpYW5ARElMWWJUWFBocG0kZkNxc2dOVTM5M2svRXBI
-WSw3XitLZU0xKExHNF5iV1hyMk8hU2FDXGdZRVlhVHFGLCYhKSc/Qlk+KjFRZF1zajh1LE1zPzVGcTdQSShNWk5LPyonZ1RWSXFKUUVoOE1yLEdSQDlPSWln
-LEB1IiQjTGUpNTFxPmI9QGgvazFrak5UXE4zZzRTRmNXUVopJEpHZWMiWzswK186OXJBO3FUbnQ7T1Mybi0vSFNUW2ZWQDVPLiUsNm5KJkIxOSJQZUhpTzZk
-OlNTREAvMyhFQzoub2BEMGhXZl1ab1wvUSZNX1EnL0BbKHFXbkVES2hrLWRzNzs/YVFlQj86MkJeMS1ZSChFVWd1Rl5tUVIpTHJJWCxBREoxOCR0VGY6Pzls
-ZFFMbVdlRyI0bURZdVUsVyxDZ146S04jTlE4czgxTTxEIS8wZl9iNzlIMWpFUlAnOl83Ry9uJyE+W0BCODEtU2haLzoqbkpQdG1UIzBOMllkMk0iTWBMUz85
-LC9ISSlIUSklQUgwWz1jVkprbk5Zb1kjLmFnSG91NmNKWFpwM2VULkNUWiM/UVUvQGVCKC9jPWNrb2l0LGUoKVRTVDojOT5DOjNWQ0xYYE0mTEc8O0NFc2Z1
-YFs1cixqb18wYTxUaF8taTQhOSw0Nj1KbjMvdVE0Q2ZZJjgsWzNCWD1RLnUyT0UhYEdxJ1c9aFE+VkBpJUQ1JjBQY2E+JGFXWCVrWEJbQzJbTGVgQi0lXTo0
-QWNCOilbX25jc3BYMWAnbT1HPkNeaUlcYXUhKl4iQCVWX3FEKExdVTk5PExHSlYpdTM6YFknbFZmMmJOOChlWF85TzhbYj9YYEVNL2g6K3MyOXE5JTxdQStT
-NDcjNk1lTGZeITNiOFJsKkFYI04nVXMnals0NlsyImImNitpN2AsZic8ZEMmUCFzX2NCJSokcjY+PlRzaWo3dS43YWBQbW0kUXEtbC9uaCY+J0VpaEotXyQk
-UGtHZUVlQ3FfZF1hbEIzMGtYbC0kPEhOXF1yTl88VmJQKlFPIj91KmBNXXM1TkJlXFVoP3IyVGdQZWUhMmRtZU5uSi9NITxzLE9AW0c2N2pxUydnKDtlb0Al
-Xz5MRj0qJzlFKVtqPC4yVmglZGFMRilcP2ExYyF0VkJLam8ySjs1N2dXSTlqJEhoInFIIURtImMqRU5mNlU2XyZtQmtUYlAlMUE3dTZGWDE8OC9FNzNxbE5P
-VDMhSXFKJkVAcGpwYzY1S0ZEVmMyTSpYJWlscCtBSnIycTgyOEdMOjBIazRZJm0mQDtZRTlgPUpeZ1JCOkxJMjldO0JQaW9UUFpMaFg9Ml4lKT86SmU0VF9U
-MlEkLDxQZUdyNGVLMUg/b2wlQCxfOitoPW5qWT8sXV4sVD4vZmxhYFA4WGZhKD9wWU1dVUhSYmdgKjhZMidiPjhUKG07NUheYy1rbGgvMzVlOj5cXmJUY3Uv
-N2IuNUA5TSQ8JmAxNTQiZC5tJENMTUg4c09RL3NvWTwrYiJAaV9GVVBKLyE/IyRPQTNMPmJLXFhjPEgxJyJrK2FhMkEmM0NYVz0zYjwrImckY11lQS5vYF5O
-ckZsY1EqZFFXOSRkMC8qYzVGLU1ZNGhpZFo/OWJFc1wmX08jZEIyZWkwUVhmb0smI2tBMFtqJk5YMjRUazNdQU5HOFJeaCthWjQwXE1CaGdTbztVLz9dIz08
-IzxkMnRUPE44NVZAZnROaDN0JmM0bVpadTgiXV9Uay1CXTg7IWRyJVI8MHJnUTY0Jk05Slg2JUtPKl9JVGYjclhPQUs1cmk3dDQpY0ppcGhML0dZVGlrW2Bh
-SixZdTxoJVpMM10kPFA1TiotWEZRXy5kOD8mNDUjOk5VLyJGMWRePHQjYjVnVDpRcEVaclVhSzJpRGMxSUAsQE4/VVlSY2w9OjE9Sy1QNzpALCwtQ0woJTdW
-YzVkXUBHajsxYGpOY0dmZXFkalpGWys+ZzwnWzxsc2xaOjBlRmE1TmwzNT8xYV1FTkglaU0pOjtNVUtzP1NDVCVaNWRqbFtAY05caFwyI0hyX15dZyJeOFc6
-Lm5BTHNuQ1ZUVV9FYkpYZCZSRVpDLEIhWkchNG04VGVmb0pfZm5uWXMkXjRtUVhrKi0xRXUxK3JjNi9hLicwTUZXJTFnUjNUR2dzPDh1RGs+P2ZcZUw4WGVJ
-WzVwITRGciNrUkJyVnA4V2NbaSI5Wl9TT1Q3NURDOWA5Vz8nWUw7a0VIJCsmQk9BN2pNY2lGSVpqKjJfSTQoY24jaWteWWk0KyFrby4oYGI7RDVKcXI6MTJh
-ZUUqQVgkUEpxUiQhVz5VPiFsVyo+TlgyUVcqJ3UxQyFfO3RdJS8ocypRLFRPKidcJzE0cU9OdC0qW1k/cVZkR0ZmQWlcMUltYUI0LEsnaEY2fj5lbmRzdHJl
-YW0KZW5kb2JqCjIzIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE2NzIKPj4Kc3RyZWFtCkdhdFUy
-OWxvJkkmQUBzQm0qWTNmUFVPX1xTPT5daEQpdUMiTmczZyUmQGl0c0pILGUmQiUxMkZcIkdwVDlWVGBWaXUqaCYwJkY9dUlKXmczVllEW2lCQSFuXD9kW3E3
-NixlZGApXzEiR1M1c1Jsam0oamM3QnFvZD8uLy08LT04Q29ROGpGI2UrQ0gtKEg+Vj1pR2MiKWUyOUsoZTVDZkw/V1g8MUQ0RSEicGhZR1JlSF06Vi5OLzYl
-aGUtKTBZKURhXC5JTSlvNEo1clQ0SCNHOmVNJi5IQVIpYmwqUVtGclJpT3FRXVRyZGI+SD5pQGV1ayhgXDpHaDZQYD0tPDk2ZEtlY0tXMFE5SGJUNk9MIURm
-bFhkJ0w6P2dLPCYoSU9KVlR1ZyEiZzNCTUBZL3BhWk0tRUprXzg+Plc9OSQ+PEk0M3RucD1zMzRwNWNUaTcnZzY3cV9tKUVnRmhJUUVSNzxPNHIxTGduNjFr
-ZURebmIyUygsZTtMZ1FkY0tUNk0qVmI8JVh1U2xdO0ZmZEorOVAwcENebSZZXicvK2JVXUlHQmIkN2VfQGdQYTduL1JfTkFJJCk8SlMvN1YuRC1CZjgqSjUt
-OEgmIW4yQyRiRyhRWEI8Jk0mTyMlWCEhXltCIj1vZVUoXnIzaVBDIWRlIjouREhNMVhVZyVBNylcLHMhb2tVPkdAZzo4TW8yL11NMlVqYHM1V1NIYFZSXTVG
-SEdfMm4rUkMmTz9sU1RoL0pvX0BGRFpwOlcyUTdNY00qLm87TyxMVUwxJmtnPjRgKkFnaCU0P3E/dW08Iz0tSFU6bDUjMzxmNXMkOEhlYzJkTWRPTSd1bTVd
-VnA2RDw2PGJISVlbLk80MmNTaD1cKTdBYillTUlOUSlbOUMtLHM5b2ZFRWorRjFTOGhEV0FCJWY6L05EWlk8YE4wOitVVlpsMVhUTGB0PkguYjslO2Qma3Fl
-Ylg4LkZnMmxTQ09xXD9UWGF1KiU6XyJmc0NUKz0qa1hFVzg3TDlwZmw/TEItOWZZVXJPLFV1L249WWFCXkFOYEAsLHViUCQ1czlTWm4jPSRXVlM7PCs6V0Bh
-aWUpYWYpWDRNQWBzZTtLTz48VmFpNSpGLkMxKU1XWzg0LzNxa00kNFN1amFQIVZmdUFlVmNva1A4U19KVCdWXm49a1hcPVBFRXRVLj9hMzxOcS90SW9AZExz
-NFgmM2psbnNZQzxJN1VCXmVpaWo5UFozJG51IS9zXmtVI1hYdTRoYkxBXC1WOXUkLjQ/WydnNDowJlxhY1Qxb0tuVTVVZmdqUlgwOS1vTTJqalwlQ0QzU3Fk
-UUZUWDVUX0RLRlpiMCNVIjlsXiNqP0pVai5QNjQzVT5PVj5gUHIjLnAxKCFNL3AwXzVJTFJaVW8qL0MxZlZIPEJpRDRkJU5WRmpvPl5mIW1VUTBiO209JG1l
-MTlsXE8nZERyYSpKQV1BbC4oNUw/aChCZVMlWTVoV21xbDpuMGdfMUYsTURJPDlfXTw8ZidMMkkmOEtZZTgvRHQybERmNFNUbiZkViklMyojOy1Tb1tHNzQ1
-Y2JdQz9JKTs3TmU3OGwnTERaL0M8IWVhXFNnXDVUb3RnR1dDYyszX1JYakZwSyszKzpbbywvLlouVjNKXm9GJUtXI3B1SC90XlY1cCR0VWttZyVKQVAvQ0ds
-YFUrPy5jUzAhYC41KUhUSjM5YD0uYGREO0ZTWW5mXiNdOk9KKj5cTltmKS5fZyhAJDxSaSZkLENiaWlXKCVVNURjSVdgPFA3WDtCOWtNbC1AVChEczdCc0Bs
-Yz1eYy1jZ1E9S25XUUU7JCg/ZEFaU1tTWWRPYVBESC85TTo7dU9hdWM4WERjX2lRRD9APnJAVnBWY2dJRGA0KlcyQEtES1JdSUpWUFQ7K2NaO1FPOm9rNyNq
-Xjc8OzZORVwmNytbXkpDWyo/YF9vQic7R1pmTV5hcTxuJVw6JERUNGZjbiVOODBhNWVuRiM8YUtDYnMsRl5mKlIqREorKTAsXihdcDE+X2xtdT0rWSw8PTtS
-OVZzX0gwJiVkVlFgW1VYWjQ5J1tXPTFGPFBycyJMNlssaHFwKiImPVJabF0yMDAoUU4oPCtzPWgjKStJX3VQOUszU0EwVV5NMl02ZHRSZDRGJFQ2VUkhUTRZ
-JGZQJS5gcCNeKSE2UGZMYTstQUVTUic/MTFBJnBDRCdyXFQ2bDVrKkltOztBfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAyNAowMDAwMDAwMDAwIDY1NTM1
-IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzNDggMDAwMDAgbiAKMDAwMDAw
-MDQ2MCAwMDAwMCBuIAowMDAwMDAwNTc1IDAwMDAwIG4gCjAwMDAwMDA3ODAgMDAwMDAgbiAKMDAwMDAwMDk4NSAwMDAwMCBuIAowMDAwMDAxMTkwIDAwMDAw
-IG4gCjAwMDAwMDEzODIgMDAwMDAgbiAKMDAwMDAwMTU3NSAwMDAwMCBuIAowMDAwMDAxODMwIDAwMDAwIG4gCjAwMDAwMDIwODIgMDAwMDAgbiAKMDAwMDAw
-MjM3OCAwMDAwMCBuIAowMDAwMDAyNjcwIDAwMDAwIG4gCjAwMDAwMDI4OTggMDAwMDAgbiAKMDAwMDAwMzE2NCAwMDAwMCBuIAowMDAwMDAzMjM0IDAwMDAw
-IG4gCjAwMDAwMDM1NDAgMDAwMDAgbiAKMDAwMDAwMzYxOSAwMDAwMCBuIAowMDAwMDA1NjgxIDAwMDAwIG4gCjAwMDAwMDc4MDAgMDAwMDAgbiAKMDAwMDAw
-OTk3OSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw0NTE5OTZkNGQ3MTVjNWI5OGJjYzdlYzQ4ZmFmMWQ4Zj48NDUxOTk2ZDRkNzE1YzViOThiY2M3ZWM0
-OGZhZjFkOGY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDE4IDAgUgovUm9vdCAx
-NyAwIFIKL1NpemUgMjQKPj4Kc3RhcnR4cmVmCjExNzQzCiUlRU9GCg==`,
-"economics.pdf": `
-data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoK
-PDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNv
-ZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250
-IC9IZWx2ZXRpY2EtQm9sZE9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+
-PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlw
-ZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lF
-bmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxOSAwIFIgL01lZGlh
-Qm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxOCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1Rl
-eHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8
-PAovQ29udGVudHMgMjAgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTggMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQg
-MSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUg
-L1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvbnRlbnRzIDIxIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE4
-IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUg
-MCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRw
-czovL2ltZi5vcmcvZW4vUHVibGljYXRpb25zL1dFTy9Jc3N1ZXMvMjAyNi8xMC8xMy93b3JsZC1lY29ub21pYy1vdXRsb29rLW9jdG9iZXItMjAyNikKPj4g
-L0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA3OCAzNDMuODg5OCA0OTAuOTUgMzU1Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5k
-b2JqCjEwIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3d3dy5vZWNkLm9yZy9lbi9wdWJsaWNhdGlvbnMvMjAy
-Ni8xMi9vZWNkLWVjb25vbWljLW91dGxvb2stdm9sdW1lLTIwMjYtaXNzdWUtMl9hMDY2MmJlZi9mdWxsLXJlcG9ydC9pbmRpYV9mMTQ4MWYxNC5odG1sKQo+
-PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDE3Ni45MyAzMjUuODg5OCA1MTQuODUgMzM3Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QK
-Pj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3d3dy5vZWNkLm9yZy9lbi9wdWJsaWNhdGlv
-bnMvMjAyNi8xMi9vZWNkLWVjb25vbWljLW91dGxvb2stdm9sdW1lLTIwMjYtaXNzdWUtMl9hMDY2MmJlZi9mdWxsLXJlcG9ydC9pbmRpYV9mMTQ4MWYxNC5o
-dG1sKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDc4IDMxMy44ODk4IDMyNy4wMSAzMjUuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5v
-dAo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vc3RvY2thbmFseXNpcy5jb20vbmV3cy9v
-ZWNkLXJhaXNlcy1nbG9iYWwtZ3Jvd3RoLWZvcmVjYXN0LWRlY2VtYmVyLTIwMjYvKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDc4IDI4My44ODk4
-IDQ0OC4xMiAyOTUuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTMgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAv
-QWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LnRyaWJ1bmVpbmRpYS5jb20vbmV3cy9idXNpbmVzcy9naXRhLWdvcGluYXRoLWhpZ2hsaWdodHMtaW5kaWEtYW5k
-LWdlcm1hbnktZ3Jvd3RoLXVwZ3JhZGVzLWluLWxhdGVzdC1pbWYtd29ybGQtZWNvbm9taWMtb3V0bG9vay8pCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0
-IFsgMTg0LjE2IDI2NS44ODk4IDUxNC4yOCAyNzcuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTQgMCBvYmoKPDwKL0Eg
-PDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LnRyaWJ1bmVpbmRpYS5jb20vbmV3cy9idXNpbmVzcy9naXRhLWdvcGluYXRoLWhp
-Z2hsaWdodHMtaW5kaWEtYW5kLWdlcm1hbnktZ3Jvd3RoLXVwZ3JhZGVzLWluLWxhdGVzdC1pbWYtd29ybGQtZWNvbm9taWMtb3V0bG9vay8pCj4+IC9Cb3Jk
-ZXIgWyAwIDAgMCBdIC9SZWN0IFsgNzggMjUzLjg4OTggMzgxLjk2IDI2NS44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagox
-NSAwIG9iago8PAovQW5ub3RzIFsgOSAwIFIgMTAgMCBSIDExIDAgUiAxMiAwIFIgMTMgMCBSIDE0IDAgUiBdIC9Db250ZW50cyAyMiAwIFIgL01lZGlhQm94
-IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxOCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQg
-L0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTYgMCBvYmoKPDwK
-L1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjE3IDAgb2JqCjw8Ci9BdXRob3IgKFplbkNsdWIgVGhp
-bmsgVGFuaykgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyNzEwMTMxNiswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAv
-TW9kRGF0ZSAoRDoyMDI2MTIyNzEwMTMxNiswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9T
-dWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoVGhlIHdvcmxkIGVjb25vbXkgaGVhZGluZyBpbnRvIDIwMjcpIC9UcmFwcGVkIC9GYWxzZQo+Pgpl
-bmRvYmoKMTggMCBvYmoKPDwKL0NvdW50IDQgL0tpZHMgWyA2IDAgUiA3IDAgUiA4IDAgUiAxNSAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjE5IDAg
-b2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE4NDcKPj4Kc3RyZWFtCkdhdTBDZ01ZYjgmOk86U2JZJXJG
-RSovNzYyYyRcJy1VS0ZUJyw6UCpdV0IySlwxdFA7bG41LiJtbFJrTzg0ZW1oVmEpQj9PUzFHcjFNPiI3Nmcyb0ZvUkdtJmktIy1OZ2tRRzFZWGZvVyI5VmJS
-SkQmcklhJlVjXiopQnMpJSJsWjQzaFtNImRJUztoRlteTWxlZjVQVWFBYDpOY15UZ0VkLktXMDpObW9bXjRqUDxxNTx0a0dZTlwlN0FEVF1tTitQVEklOSlC
-Sl9TTkJnJjVpbnBeVzU+ZyRyR0EzSFE7TzAwMTMpY01KL0pmUWxQSyVuRkhUZzdRYWMsKF0mS0w5VCZQOkI0bixGS3BOLjczXjdoVWlJQko/OFVNLW5hYlcj
-YWRARDdrNW1DdSI9K28lKWlWJShVMSdbaClOTi1XOzQnPlwiR0JBaTBkOmM0STNXIyVZTkklMFEuPzZWaiNOYyVkazdUWlhqUTZUM3QpP1hoTUk8ZjRgNnRD
-IkhiazUzaCFNTlQ0NjpgLi51Nltvc1xtJjUmZWw6VDhqRSo1NylPOWElcjlvbXM0IVNrSGBEdWg/M2FdQGRJbnVKWCtWJUpsXGVyJiZLLiRKQFpNVEk2U1M4
-KDwzUG5kSWk6Smg0KjchPyZbRDYrRjtHKm4lVC5SQF5GKz9UPlA6MSosKHFbYDhPOXVBZFpkdCRdMjZmLlw1JnIxMT9sWC9ALzBRMWAoVkcuYU1dY1MuJ21V
-RzVLaj8vaiY+OldSYmBnSl1gUE5AJnBUX2BjOG5TZlpDT0M+P0ZvOTckOlhgQCEtJGlBNEBETSs0JGlJbE1vImtwVDRDImImYGg9ITxyb1Qncj1sQzhzVDRB
-JEw3dFJRVjteIzU4UnBjTj0mOmJrQiQjdE5vbV1mSSZWdWlSLWNvb0tDRW8oX3FyampJNDQ4WEBvUWRdSTRuTSwwQDtlQz1kdDZcI21tO3UmOERTJThNLGo5
-TCdmaVVsb0ctMVteaVlcJUFsZm8jaTBhIjBVKWREVV9PTU9HI3ArdFVDKEQ2ZD8oaVRgJmQtNERCNj0vR05PZDc6cWk+Y2hSYEtcJ2ZzMjptT006cV42XWJF
-JmtebGhvMjlGNTxgXmApNDhpJ0RCXi1VJXJlPmdgXG4kLUVGRmVlKGc7dDpuMjdjUElZQWdDUTJ0XWwvZylHYi1ZWiU7KU9KSXBZXTo8XkNFMyY2JWFLOSdB
-PDlvM2BgMWlDKlpHJ0JrIUtbbTMtKSMtVy1aZFR1OjU6MzUvZXJDVihfWz50OEVhXUZRS2pbVTNxOihqW2lTLllWMnBYQSgjaD02ZCdBcCdPN1VMXW1KMjRr
-XzpXOzg1dDJHcFZLOzA8PiRHJGwpLVRbV0BhUlg1YCQ8anRFWzg1OlxebGZCaCFaRWkrcFVyVmE/aGo9XiFfcCVMZSE1JmxAb0xXalhQbXEpbE5dRWpaOzNX
-TWoocklvK2FGS0dudS5wRjdccCsnTGBjWUBdLnQ5YV1JQSovSEhyLlVuQlJAXTpZbiI+VkFQRmAkZktdNHMkXCZZRVlOXip0M0AvX1o4aSUqUktmIU5oT0Mj
-VTAxRiQ2MERiMVB1UTYvXEZvNyJqSSkiY1woVz9CVko4OUBsXCsjalFwL1pxW0NyMj1GU28mI3FoNj8qJCFbLylvT1cnKTptVktaSTJoampBbzBRUS5BRFZT
-MS0lTWswZzVyWTFSSDYhWio1UStaU1tmXydwbENtSFFERkgnTGpXcCxSI0QyPD1CLyRFMjZTNDNea08nN2I1QzQ3RG4vS1AtLkYjOF1TRD9jPlxeXjlrLUdX
-OigmcypXb3U0L0dUIS8rPTtpYig+LXE+M11NKUwzOD1EUGc2RDUmbjBQaV45O3VoW1c5a0RubDJRdF0/N0NPISRVXEBHWT1pbi0lKTpJPVhOP2FeLmdUcyRb
-N0AzbzJGOldoMzRfW083bVE4YydtJ1BpPGNTMyQwPDFUUE5oZiE6W2pNQ10oRWlFTjo9dD9mNXIrZG5UYi5nZVM9dVJwJDkiXkhAVlNxOGNNRDxkQShxZyVE
-UlVpXTs8Qz5xcy5vRTlQMm9GKzJfcmMhKSZUTHEzZWQwMy9jRVtxUUJ1ZG4xOT4mQWZCIi45WVtNcUNtLGMoU25bTUVvSioqJyMpYlk9c2tJZ1QqbTBbcSQ8
-PU9ybVBIMzZBXSkqXyItNTBUSkYnSXUyOj9zPUdYaEdAcm0yMTUxVVZYclJDKjsvYEsuZTxLUExYVy0rWF8iOk43QVl0OS1KbyRzWHJTRElzKmhZUzJzUUkk
-YC5lXk0kaEpudVQ6UUdgWCwzXjdAOkEtJy0/N1cwa1k8WVBCaSZbIk5CdS5eRFheUEJWYiNQZy0tRm1CXkRaNiJcdC1gRmooTTZcSTkqWUhNUVNUcGNSLDYi
-ajNkbXIxOnEwb1ZXNV1BMDYkUytuW2pkVH4+ZW5kc3RyZWFtCmVuZG9iagoyMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVj
-b2RlIF0gL0xlbmd0aCAyMDM1Cj4+CnN0cmVhbQpHYXQ9KzsvYjJJJjpWcy9cPGQzT2krXUlWYCtlLF9YQDdjRGtkSUAsSF9JOiJgJ3RxTlAtWEVQcUwqUnBB
-W2dEbCs+QDNALCdlQ0ZxbkRNb0YxVC8iWTI8ZWRvXWkjc0lQW250SydtRUMwOGguNHMkajNcY1RbdUdwSClHOEZGPyMiREpsJydodWpmSkY8TkpSMyczYlZi
-cUo0JGhlLUc/MjBMUktUJiJdb0dJQzFVKk1vKGRTWlNvUGwqWkEpTjJybl8wb1NLKmhBcGNlOEFXcUheOEFBJ29dK2g+bEMsbzcnY0g7XS1RYWMzMGVxM0Jy
-JzoiS2tsKyh1ayYlJEkpQTxMKUNSXlVsWi9hM3RCRiknLTg/YHUiQCtyVDlMR1hXNDJxRmoiQSRFLCg7OV45OyVYV2RHaVhSU1xkXGJqXVYiP0NcUjRhaUdp
-PDJLUS9wVGtFWDFiLVdtV3UsS1JvSzczXyQ2RiFec3FAPTRZNU8yIU9mVnJON003JjElT0N1cFhuKUVhI2c6X15XIWErbj43RD4oc0dgLVg5amNdQkEzLHVg
-IjAuUU81KEtCcU1WbEYmLi1JOFtVUm9OPWwqZC8hPSpLZmYwL0lYYGshJSk+RG1lOV8saytxYTEmMEBVMS5ublNtQkxEWTwtKVRpLEMmOkpOKXBiL2dmVmZm
-R0A0T0NaP0hbK2ZDOGs8T1QmSTNIZzglZWZ1dChaaVpDK1VsNUMjJl0jYVI3VChbYllxLUhiNCFTLiNOOldBOmchWE1xZWchSC83OEhlMFpoPlI7WGQ3O0Ul
-O1xTUj4rXFQ+Kk4mbDxrPEpKMylVYVE0NltHLiRJMGo0LlRQa09rcFNeQEhTWWs4OmQoI3BramxLTktCLGMiPzVOX2IraXB0MnJISFRwLFVII0tZLGBzS2JB
-V2lgYm8kOVI1TTUhR1BJcGYmYSJsbXA9WHM6PiQ7VG1uMyQ3QjM0T2pobm4kKVhDV3EjM09LLDtXdU5FJTlLK0cvKz9fTFFfZG4jL0pPaldBclZPXylPLiZS
-dTUlN3FDRC9vYkxaTDdfbSEjbm1OSXFgInJzQmkmMWB0VkknNCxJRCNsZDJWdXU2KydhOD0qRDEhSEZaLG45Nl51L3R1IS4wJTdLTz9hPyY0KmdeYSpFMiVK
-LTI3USJMOmA9SkM6VCFfKVs1ciRbZSVvWGgidW5VbU85TypjLFtWKDpKJWplN0wvVlNcOTwhLDIoPGZsN25qRjBoNl1lbVl1bjlKbSJUX0kjTjRYXE9mVlEo
-UitmYUdHZEZHTDJqOFJMazo5YUhKNGBzJTJqK2AjJWwhY1BmakpmIzdnRGBkXEtQa1BCRyIoVVJZR2heKDhLZ2lDI3JRMiZqWD8mM2lBQGsmVS1DbEo1X0Qt
-Tk9eVmJWdFU0SkdyKGVsRj9LZmFcIUlBUUd0PTQoRCtbWWlhUW8wblxvJWkuZUVQOC5mX0ZJK1hIPSRLRFUhJFZpNUQhJSw5ZiUkcFlNdT07VV8+Rz5TLXVg
-R1QpOGpCLC8yViNkLDhWPStaTFVhKF1wcC85UUckVUE7aGVQb09sQG11N2U3bitVJCw/UUNnMUttNkQwVUQpTFp0IlJlLUhhK0g1NUBMVV88O1NAZyxQLDs4
-RC5KYzY6NGd0XUc4Q1w/Qyg6TSlXQUNlZzs8RUdOdW4hcihMWlc1WEEsc21PLSUmOllSMyI4S1xZK2ZAWmwwcyxILz5iIkpIJ1svcm1gUT1lZV1iRlg/a1Ql
-Ozs+KUVaYlZeMko+K1JxJEQ2QDtiZklfWU44XUpyTEZFN04yJDEqbnRSJS4vPXMkKCFvZ1RbXDUsZFZOT2NCLDcnJDY2NytIZ2QlbllNIzBIX2JbIUYnWCEx
-Jz11SiRHSnJLRmFoLiJQV0UoTVhDJW5UaTxmU1k4XWU3ZC9wMEF0P3RbTSwqLiNCZEkvaic6UWRgJzxmYSFoJ1hhIVxvY2EwLyttSzNjNj5PMEwkMlhNWDFp
-ZChyKzxnSiphJnQuSFooMz1iPzFqdVg9M0BcVE5APkkwUjlPXTItbm0jWWMwbUlDbkFnVVpLQjJfPFhjXG9jT1tURCw3Z0JvYD1kaVI1NCFgb210YlRETVwm
-WlIhQkVBYTBzK0libTdONz5EbmkqXnNnSUAvK0wtMlNGQVdJMWxjSlxvSjZLTzNvPVQ+Vk1VZnNeKjclVy9RRENKYF0jKGQ0NC4hYTszaUpNcVtmVXIsRVNv
-RC8hVVdxQENQI1A0PklrSzlJSm9iLyRDRDJaUUo4Z2RLZFNtVmFKNThXaG01U01wUiFrMU5MQ0UjXyoiSkFySV5EO2BDJ1E/W2pGbixBbER0ST41ZHBMcl5g
-RTxvbFcpPSk4Om1GKmQ4ZWwrXSlOaiZQIkgjKVFiLDxjSzgpWGNVNlplcDBGKitlM1UjZlZOXTFgSDNpaSI/KFpPIi5LTjM5ciosZ1s5SkhVLSNvTFkzZTtQ
-OzszNjpZbFZAV091UzJebi5fJzpqcnA8YFp0ISUhcWxENTEiZDJcaHIrIVErclVcTVI4PD1UK0cxK1ssLDVvKTFjIjE1WD1QKUFMLmwvQWVpKm1gWUorX21U
-MUtbMjN1TVxYb0Q0dTthWylObUtLN0pSWnMqZlxBWmhpbW5OK09CW3VfVGRUOmVKOFBDJiFCIionT1BUcSpFMDYyRmNxcVpfdCNwKCtjWlFLZX4+ZW5kc3Ry
-ZWFtCmVuZG9iagoyMSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyMDg1Cj4+CnN0cmVhbQpHYXQ9
-KzlsSmNVJkFANy5iYl1ob1cyXytJWiZHOkZBTWNbJFVrc1YuSDxIQ3VFRlgkVWZqLjUvXltJWHRNTmVjVSVMYVM1L1pyXHVoUnJTcFw+MDpXUUxZIWYrYVVc
-cWhlbmRmPmdeIVVqamo5ZFtYWl9wbUJcSWxRR15pMSU6Kjxua0Y5YEAjMmQ0Szc9PSQ6Y2ddY1AoaUhhV0QzSkVcQSQiaStsLCdGOCdKLUJMbGJ1WXElREMp
-P2MuTDsqPHIjIUJCK0xdMV9Ra1AhIjAhcCo3S28/YF0nY1ArQVZjPzVGcXNERy9hME9jNEJfRDdEKlFNQyhWOE5YU1o2RCVbLixzQ1FGTFhFZ0dgcFthVjxl
-UTpVUztdS0NCJWtHJ2JSdFdUaXUyPCFZSV1YY1pEMiU2Lys3Y3VyaUgka0YzU2BtOSZdKDY6aCZRJnJLWVNlNmZSNyxrIThHUShrMnAjYmhtZConREcwUS9K
-PTtFSCNkRSItTkJnJ28uNiEqW2w1Pj9lR08rOEYoSUg3SDpHPnE8Pi9rcTIwWm9fLiltampvWyhjMyptNE5IM2F1a1s3XCUqLTsrJTBqaV9rWD5fUWo1U2xm
-TmQqXkJRRmNEU2o+dTFgTTFTQDhIJj8zKGsiQWNFZ1lgJW5xTHAlSE5uVzVWdSVUMCdIJ2I1cClXRyRAY0UiT2JPTHNfbTU8Kkk9JjgyRFdtcEFMSV5ZUSVu
-MTxiU1F0KHA9O280UUlDJkJKT0czZmImXk4pLEpXTjw7Mj5EY3E5byk4aVtxcWUyai5RK0hrYEc4LUgyP2d1dG1BWlEnZFBTOzssKDNMZlxPWGsxVHMjO2Zu
-RUBzSDxiW01Ucl5FLyMiXi5GV3B1SFpobUJNVkRwTltITEpARispOGIxQCZsb25zdT82TDVYXWglcUdPbUhAX0ohJEVfdGAvSEZONT5VNThoW0djPUlKLHUu
-UC1mOz42RlRbWXRkXVBQVTlRNyMhT3EzLztuMEJkNUcjIT5uLFpvYjhCUFQnPlBhRjw+NSNgSFNvImZscjpwO0VCIyw+QFtoRHFUUGtJSW1AaVFsN1RdbWEy
-bCVyOk8oOGQsYmtXNDkwQSw6KV4maC9yO2xQJDs5V1c0M1hDRkE/QykiI3BbWyQqQSJNQidIYWhoXThYLS4zbHFbJTFNTXByPVwwUFBIdFlURzNKLF0kNj00
-ZVxlaFVeIj8lWiEyZlUpSFgxMyU5bSNAcE88YlRfX0I+TW9lcEglcmclJm4/VytuVXMia0VVVnJqMVg3b0FmLmxKNElXI3RMInBuPUhqZyFVMF9tZTlmNCdg
-aGFpUyhtbmZVOkNWOSUpb19ISGZtJGMqUkNIbDFuYSJSI0VETGBFcV9IUC1KPzQsJk9uRiJzRXVsRzNRVlpFYV40SixFNV1cQCs7UTc6bmxjXk4rPVswTlYk
-c2JRayc6MyxNMnJGUG10P1ZtQSIoSCtBQzA5RS1hOysjNWJ0YzxkODc7RU0pckJkTiktW1I9LTNZV0FwVV1YPmBTNyU/WXM2ITNvPlNnXWVGYEp0VkA3I0Es
-Uy4qbTVMUUhuXVNcSjswO0kpKVM4MzJdT11Ia0czKGc7I3A8I1BAJkAuc10sMD8rTlsmZWJbUzFUYW88KSw6cS0jXEkjJVQ0NkwpOiMwby4lKU9ONXQ9WGtU
-S2ZiZHVdWFkoZl1JQTAhQ086cWhiTSQoVig6LFViIzhMRlZ1O3M5KW5ccy9tLkVjZzFkRE9WRTlfSjdGWGZcZkh1YDAiUEhRUT1nVEwkVTMjLkZlYV9AT0Zk
-XTZfLlxGVjlDOUVUJS1BKlxeTSJgZTZeZVYsNlAxS0sxNC8kOyxLbFxiMHNXNTJNRk9xKF1dWCFgXENGMSJISW4zX1w4YyY5XHI7RipOSTNjJ1k1Uy0mJD9x
-RmIxS1FbK1gmbyw0ImhZLC4ocy4va0tAITQwLTRjcV9lT0labj9eUnA0dERvSyVuUGYzaCJDQFgrJEM1OVA5IUFwVy9nXW81KWRcLi1aMCNGPWtrKEg8WTRH
-Qy9zKjN0MmE3YzNIPjQ7SEtHal9OMlouVFVWMClMbjNqSms6MSczanU0SWE6TT8/O150TWNgOC5mYzxNbDUlWiMqX1VsZnMjLGYvVHA0TzdrZWlXbllaOGYo
-ZSg8KS5bQGhII0w7LyQoLiNSZDMlTXQrdGYiMWEuN15ZcU0+b2YwKk04QS8lJWFVMFBIZjFvRlolSFFXIWY8Ymk2MjY3a144KyxaYVM5VHNoNVkhNSVPc2sv
-ZkVEKFoqXEptS1pFb0hdX1Z0ZkhgUjVGSlhpMWlPSlFyQF5QKjJQL2JeXzJQOz4jLytXXWI2I2IyS08ySmxcTmRxYlhyOSRDc25qMFYpWCkrMXN1dT0vRSZz
-aUVxLEVqOzRnLkYyIUFSJCRfPlomSF5QOmAqdVgzYml1TTszLCxPa1VSU1xQZ2oqaio4cDdTWE0wMHNUa01YSC1hOj0iO3BHLSdfN1hUXUJXV1YoNy85K2Yo
-R1FHSjBEQSYnS2tqdDpbLE9aR3I5YTV1dENgZVQlWlNudGV0WzVqbUBWakc8ZjVebihIVlcvV0peJURKNk4yNz1jLkVnLlk5L3RhPE8qLFtiIS0rXDZmM1Fg
-Jz8sbm43XnRAT1VHZj9DNE5mK1lwYCpXblJXLFo+JGdVXzBURlpzXC4mN1xqPGoyVSMqJmNtYEhDO2BzSlExL3NtTSNobyVKZztxWWltJUU8Yl8rWD4yXkc7
-NnJyTFZzaV8wfj5lbmRzdHJlYW0KZW5kb2JqCjIyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE2
-NjAKPj4Kc3RyZWFtCkdhdD0qPyNTSVcmOkRnLWZaMmRgWjdJQHRncU5ILS44WltdQmI6R3EvOC9gRG5Ocj9mOFFrYCReS0pdJGtyIURpS2I1UThhUCEtO2Zk
-LiMwaSk/SD9aNlQzVTomNFs8TUMjQj8uXiVzZFsvTlU/bFxmWnRgST9xOU1KZDxMa0ghLyEnbUFOUywvKktqIm5pXiVcQ0UqNUc4IiM+WVxqVS5aSVs6WTNE
-Y1ZfQTVBYShPX1gnWUZbUCo8UjQ/RW9fa2szYFxLVVo2VWYoQGQpVURvbyU/bjVzbFtXQUIxVDEhInFTPzM5YyRsR1w1SUNFXC9qNjdtSTdXK1ckJyVJaWJF
-Y1ZcakcwPVBRTiQ5QSVGL0M5WGYxdT9YLmdfVDNRLXFwU0M/QVVLIXBadCxIYU0nO0ZMYDxKTFc5cGNzKipqPjcsMiFoQjRWMk4nMV5BSE9QYTJpJTk6ZSY4
-YHBOWnFbZlhsQmonZ1xXIzdxNlwmdS0wLENVaCFrT0E1bCotOU9MZT1QTEtkcjciNyMyXSQ9YiRvJUd0WC9TQmhHLlwvUWQ/RnAhLl1ubygjUTg9b0tLLF9k
-RGo5aVhmc2hVPjRZPnFpY2NLIXJGXD06WzxkUiw3OjtpNiswaVgtZThXbkY/USJPQy5BakNFQE09Rjw/VmNWMDZHJy5ZYS8hQDU8UWJLVENNYSk3VFY3dGte
-JTlzJ3Rmbz1acTt0SWRRNENyJTxARUw2Zyk+IS5VS2ssVkg9UFlnQGA6bCZfbj5vN1lpOThCUV9lYChNSS9CWmNcRFFFM00qUDpoc2lpRjhGc2ZrR08/O2Nu
-ZmhwPU9vRnROcmsiTmA/SkNQL1dJJ1ExcDBHWmxASTFnInVtSmlnWSsmUVIoU2VkbStpLjhiKDoqQThELChHakRmalZbSTwlPTNcamE5L1gsLTlEJVMqPSxI
-Rj4xV1FKK2Y3USFpYlBubEopVmJHJ0I2LU0xPGtWXyNQPEJUcUFmL2wzcjAtJCgucDtFOEZaVjEnKSVXL00uYVteIktlcj9NSG49RktSJ2sjPjZWOjglXTgs
-VSZFSldLNjMqKlhdJWYvT1dpLlRGXDlYX0FKO2YuX1tGRic7NTZPWEpbJzkyYHEkY2xSVS06THJiKE1zLlBuMyZVZz4yJyUiOTgiKzB0JEJbYCpqLjMzI1lS
-LmxCRDcjbWtXK0xcTUM3UyFMMm86KyYjJV9tLl0nLEBCLnBeYzwqKSUndF1pU247UDBcPGZwJC0rODUyUVA0UzFWdHNUJDM6L25KPjdbaW5xQ3RmKTlCX2hB
-RWA8IlFScDVmOmMjIWIlT20wUUZAUiZMQChmcitOYHNtM0Qra1UnMmQ2Z0wnM2pGRmlNNjJWcy9MQS8ralJRIkRxLTYuKk1BWU9dIkk8a1Y6MllMJ3MxM0Fb
-Tj9eMitMdCFKN1EkRVpmI1FNJSRpcHVHN0o2Y2ctaSNyanIxbUk7TkA0aTI5WlE6PiY3dUglXic+XGAjYiNlW20/QEFmTl1xRFNpcFhPb0Y9KDslZ0grZVUn
-ZVFuT3A2UWhFQW5Ra0QwNiJKOjspUTckNzJJcXAwXyVOKGxwdENPMFVuUUUjcllLMztMWjlNNjBRMyoxX1JRUyM9KUJlbTtGZTA6Ml1hSFRhVlBvXFdnQGxf
-aVoqOj1LQ3JwUD1sXF47YmdAa1gwYS9QazQqc28/ZD1kPVxHKic1PUBMbUI2N0tNTEQqM2BHNFhqPEBMOThURC5EcU1SbG87LjRhNFdeZyNlb11OS01bbWxC
-bSgzXT9gXjdYck1JSmFHV0puPmloXmBiQlAqW0YmVDxlOXNISFZIJ1c0OGI+Y3E+SFIrcjpvUy04RlQvaG5rMy1TVi4jQGRYMUBNPjVCL2RtLD9aPzlkQyZv
-OTw3LVZCZEIrZ1UzMltDRWJNRFJlIVhfM2lIUWZKSnBWTlZaZnBmO2VzW28vOmRTUy1JMGUwNUwlZypFckJDPEchJShIOTVobWYnP2A2MUYzTzo6JG0vTEBK
-OExJKGFdOXJfRlk8RUJnPzYuLVlBLVJPUHRyNmg0XyhLPV1WX1RSRlUkV2MhWU9mZ3UjOjY3cmRScixxNDxmWykhVSJAMm5jLDghUHM3OCsyKGk+VyojaUBg
-WnVQbHI3OlpiQWBtNVBoZEBpJXQsWjk7cT5QTVkmbEJjTWUoLVFzMWFgRGBQN2loWVJVfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAyMwowMDAwMDAwMDAw
-IDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzNDggMDAwMDAgbiAK
-MDAwMDAwMDQ2MCAwMDAwMCBuIAowMDAwMDAwNTc1IDAwMDAwIG4gCjAwMDAwMDA3ODAgMDAwMDAgbiAKMDAwMDAwMDk4NSAwMDAwMCBuIAowMDAwMDAxMTkw
-IDAwMDAwIG4gCjAwMDAwMDE0MjMgMDAwMDAgbiAKMDAwMDAwMTY5OSAwMDAwMCBuIAowMDAwMDAxOTcxIDAwMDAwIG4gCjAwMDAwMDIxOTYgMDAwMDAgbiAK
-MDAwMDAwMjQ4NCAwMDAwMCBuIAowMDAwMDAyNzY4IDAwMDAwIG4gCjAwMDAwMDMwMjcgMDAwMDAgbiAKMDAwMDAwMzA5NyAwMDAwMCBuIAowMDAwMDAzNDA1
-IDAwMDAwIG4gCjAwMDAwMDM0ODQgMDAwMDAgbiAKMDAwMDAwNTQyMyAwMDAwMCBuIAowMDAwMDA3NTUwIDAwMDAwIG4gCjAwMDAwMDk3MjcgMDAwMDAgbiAK
-dHJhaWxlcgo8PAovSUQgCls8MDE2NzQ4ODk1NTM0MjhmZjgyYWNmMGY4ZTYzZTg0NWQ+PDAxNjc0ODg5NTUzNDI4ZmY4MmFjZjBmOGU2M2U4NDVkPl0KJSBS
-ZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyAxNyAwIFIKL1Jvb3QgMTYgMCBSCi9TaXplIDIz
-Cj4+CnN0YXJ0eHJlZgoxMTQ3OQolJUVPRgo=`
-};
-document.querySelectorAll("a[download]").forEach(a => a.href = PDF[a.getAttribute("download")].replace(/\s/g, ""));
-</script>
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN PUBLIC RESEARCH WEBSITE (HOME + SUBJECT EXPLORER)        -->
+  <!-- ===================================================================== -->
+  <main id="homeView" class="flex-1">
+    <!-- Hero & Core Pillars Section -->
+    <section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2.5 mb-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-850 border border-gold-400/40 text-xs font-semibold text-gold-400 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            We complete your request at the cost of 0$
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-850 border border-emerald-700/40 text-xs font-medium text-cream-200">
+            ZenClub Think Tank
+          </div>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+          Rigorous, decision-ready research tailored to your exact question.
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-cream-200 leading-relaxed">
+          From comparative constitutional and legal developments to small-business impact assessments and maritime chokepoints, ZenClub Think Tank delivers primary-sourced briefs on demand. <strong class="text-white">We complete your request at the cost of 0$.</strong>
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <button onclick="openRequestModal()" class="px-6 py-3 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm shadow-md transition">
+            Commission a Brief (0$)
+          </button>
+          <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="px-5 py-3 rounded-full bg-forest-850 hover:bg-forest-800 text-gold-400 border border-gold-400/40 font-semibold text-sm transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            Email zenclubhub@gmail.com
+          </a>
+          <a href="#subject-explorer" class="px-5 py-3 rounded-full bg-forest-850 hover:bg-forest-800 text-white border border-emerald-700/50 font-medium text-sm transition">
+            Explore 17 Subjects
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured Practice Cards (Echoing the Top Cards from Screenshot) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1.5">Legal &amp; Institutional</p>
+          <p class="text-sm text-cream-100 leading-relaxed">Comparative constitutional and legal developments across global jurisdictions.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">Enterprise &amp; Trade</p>
+          <p class="text-sm text-cream-100 leading-relaxed">Small-business impact assessments, tariff modeling, and supply chain resilience.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Strategic &amp; Tech</p>
+          <p class="text-sm text-cream-100 leading-relaxed">AI governance, semiconductor diplomacy, and defense doctrine evaluations.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+          <p class="text-xs font-semibold uppercase tracking-wider text-purple-400 mb-1.5">Climate &amp; Society</p>
+          <p class="text-sm text-cream-100 leading-relaxed">Energy transition infrastructure, critical minerals, and demographic shifts.</p>
+        </div>
+      </div>
+
+      <hr class="border-emerald-800/40 mt-12" />
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE SUBJECT EXPLORER (ALL 17 TOPICS)                        -->
+    <!-- =================================================================== -->
+    <section id="subject-explorer" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Interactive Subject Explorer</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-cream-200 max-w-2xl">
+            Select any subject below to view sample research questions and start a request:
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs for Clean Mobile & Desktop Navigation -->
+        <div class="flex flex-wrap gap-1.5 bg-forest-950/70 p-1.5 rounded-2xl border border-emerald-800/40 self-start">
+          <button onclick="filterSubjects('all')" data-filter="all" class="filter-tab active px-3 py-1.5 rounded-xl text-xs font-semibold bg-forest-700 text-white transition">
+            All (17)
+          </button>
+          <button onclick="filterSubjects('core')" data-filter="core" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">
+            Core &amp; Humanities
+          </button>
+          <button onclick="filterSubjects('policy')" data-filter="policy" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">
+            Law, Policy &amp; Society
+          </button>
+          <button onclick="filterSubjects('tech')" data-filter="tech" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">
+            Tech, Security &amp; Trade
+          </button>
+        </div>
+      </div>
+
+      <!-- Subject Pills Container -->
+      <div id="subjectPillsGrid" class="flex flex-wrap gap-2.5 sm:gap-3 mb-7">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+
+      <!-- Active Subject Detail Card (Matches the Teal Highlight Card in Screenshot) -->
+      <div id="activeSubjectCard" class="rounded-3xl bg-forest-700/85 border border-emerald-500/30 p-6 sm:p-9 shadow-xl transition-all duration-300">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span id="activeSubjectBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-forest-900/70 text-gold-400 border border-gold-400/20">
+                Core Discipline
+              </span>
+              <span id="activeSubjectTurnaround" class="text-xs text-cream-200">
+                Typical turnaround: 48–72 hours
+              </span>
+            </div>
+
+            <h3 id="activeSubjectTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Geopolitics research
+            </h3>
+
+            <p id="activeSubjectDesc" class="mt-3 text-base sm:text-lg text-cream-100 leading-relaxed">
+              How location, power and resources drive relations between countries.
+            </p>
+
+            <div class="mt-5 p-4 rounded-2xl bg-forest-900/55 border border-emerald-400/15">
+              <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Sample Research Question</p>
+              <p id="activeSubjectExample" class="text-base sm:text-lg text-white font-serif italic">
+                For example: Why do narrow sea routes matter so much to world trade?
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+            <button id="requestSubjectBtn" onclick="requestCurrentSubject()" class="px-7 py-3.5 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.99] transition text-center">
+              Request this research
+            </button>
+            <button onclick="askBotAboutCurrentSubject()" class="px-5 py-2.5 rounded-full bg-forest-900/70 hover:bg-forest-900 text-cream-100 border border-emerald-400/25 text-xs font-medium transition text-center">
+              Ask AI Assistant about this topic
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / Methodology Section -->
+    <section id="methodology" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="rounded-3xl bg-forest-850/70 border border-emerald-800/40 p-6 sm:p-10">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Client Workflow</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">From Research Question to Verified Brief</h2>
+          <p class="text-sm sm:text-base text-cream-200 mt-2">Every commission is assigned an Order ID for real-time milestone tracking and delivered straight to your Client Portal.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-forest-900/80 border border-emerald-800/40">
+            <div class="w-8 h-8 rounded-full bg-forest-700 text-gold-400 font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="font-semibold text-white text-base">Scope &amp; Brief Submission</h3>
+            <p class="text-sm text-cream-300 mt-2 leading-relaxed">Select any of our 17 subjects, outline your policy or market question, and receive an instant Order Tracking ID.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-forest-900/80 border border-emerald-800/40">
+            <div class="w-8 h-8 rounded-full bg-forest-700 text-emerald-300 font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="font-semibold text-white text-base">Primary Source &amp; Data Synthesis</h3>
+            <p class="text-sm text-cream-300 mt-2 leading-relaxed">Analysts audit statutory records, trade datasets, historical archives, and regional reporting with full citations.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-forest-900/80 border border-emerald-800/40">
+            <div class="w-8 h-8 rounded-full bg-forest-700 text-sky-300 font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="font-semibold text-white text-base">Client Portal Delivery</h3>
+            <p class="text-sm text-cream-300 mt-2 leading-relaxed">Log into your Client Portal anytime to inspect progress stages, read formatted executive reports, and export briefs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: CLIENT LOGIN, ORDER TRACKING & REPORTS PORTAL                 -->
+  <!-- ===================================================================== -->
+  <section id="portalView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Top Portal Breadcrumb & Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-emerald-800/40">
+      <div class="flex items-center gap-3">
+        <button onclick="navigateToView('home')" class="inline-flex items-center gap-1.5 text-xs font-medium text-cream-300 hover:text-white bg-forest-850 px-3.5 py-2 rounded-full border border-emerald-800/50 transition">
+          &larr; Back to Subject Explorer
+        </button>
+        <span class="text-cream-300/40">/</span>
+        <span class="text-sm font-semibold text-gold-400">Client Workspace</span>
+      </div>
+
+      <div id="portalLoggedInControls" class="hidden flex items-center gap-3">
+        <span id="loggedInUserBadge" class="text-xs text-cream-200 bg-forest-850 px-3.5 py-1.5 rounded-full border border-emerald-700/40">
+          Signed in as client@zenclub.org
+        </span>
+        <button onclick="logoutClient()" class="text-xs font-semibold text-rose-300 hover:text-rose-200 px-3.5 py-1.5 rounded-full bg-rose-950/50 border border-rose-800/40 transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- SUB-PANEL A: LOGIN & QUICK PUBLIC ORDER LOOKUP (Shown when logged out) -->
+    <div id="clientAuthScreen" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Client Login Card -->
+      <div class="lg:col-span-7 rounded-3xl bg-forest-850 border border-emerald-700/40 p-6 sm:p-9 shadow-xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-semibold mb-4">
+          ZenClub Think Tank &bull; Secure Client Portal
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Sign in to read reports &amp; track orders</h2>
+        <p class="text-sm text-cream-200 mt-2">
+          Access your commissioned research library, download executive summaries, and monitor analyst progress in real time.
+        </p>
+
+        <!-- Auth Mode Switcher -->
+        <div class="flex gap-2 mt-6 p-1 rounded-2xl bg-forest-950/70 border border-emerald-800/40 w-fit">
+          <button id="tabSignIn" onclick="switchAuthMode('signin')" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-forest-700 text-white transition">Client Sign In</button>
+          <button id="tabRegister" onclick="switchAuthMode('register')" class="px-4 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">Create Client Account</button>
+        </div>
+
+        <form id="clientLoginForm" onsubmit="handleClientLogin(event)" class="mt-6 space-y-4">
+          <div id="registerNameField" class="hidden">
+            <label class="block text-xs font-medium text-cream-200 mb-1.5">Full Name or Organization</label>
+            <input type="text" id="authNameInput" placeholder="e.g., Elena Vance — Meridian Advisory" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-cream-200 mb-1.5">Client Email Address</label>
+            <input type="email" id="authEmailInput" required value="client@zenclub-thinktank.com" placeholder="you@organization.com" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-medium text-cream-200">Password / Access Key</label>
+              <span class="text-[11px] text-cream-300/70">Demo credentials pre-filled</span>
+            </div>
+            <input type="password" id="authPasswordInput" required value="ZenClub2026!" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div id="authMessage" class="hidden text-xs p-3 rounded-xl bg-rose-950/70 border border-rose-700/50 text-rose-200"></div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="submit" id="authSubmitBtn" class="flex-1 px-6 py-3.5 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm shadow-md transition">
+              Sign In to Client Portal
+            </button>
+            <button type="button" onclick="instantDemoLogin()" class="px-5 py-3.5 rounded-full bg-forest-700 hover:bg-forest-600 text-white border border-emerald-400/30 font-medium text-xs sm:text-sm transition">
+              One-Click Demo Access
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Quick Guest Order Tracker Card -->
+      <div class="lg:col-span-5 rounded-3xl bg-forest-850/70 border border-emerald-800/40 p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 text-gold-400 mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span class="text-xs font-semibold uppercase tracking-wider">Quick Order Lookup</span>
+        </div>
+        <h3 class="text-xl font-bold text-white">Track an Order Without Signing In</h3>
+        <p class="text-xs sm:text-sm text-cream-300 mt-1.5 leading-relaxed">
+          Enter your ZenClub Order ID (try <code class="text-gold-400 bg-forest-950 px-1.5 py-0.5 rounded">ZEN-2026-841</code> or <code class="text-gold-400 bg-forest-950 px-1.5 py-0.5 rounded">ZEN-2026-859</code>) to inspect live research status.
+        </p>
+
+        <form onsubmit="lookupGuestOrder(event)" class="mt-5 space-y-3">
+          <input type="text" id="guestOrderIdInput" placeholder="e.g., ZEN-2026-859" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm uppercase tracking-wider placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
+          <button type="submit" class="w-full py-3 rounded-full bg-forest-700 hover:bg-forest-600 text-white font-semibold text-xs sm:text-sm border border-emerald-500/30 transition">
+            Check Order Progress
+          </button>
+        </form>
+
+        <!-- Guest Lookup Result Box -->
+        <div id="guestOrderResult" class="hidden mt-5 p-4 rounded-2xl bg-forest-900 border border-emerald-600/40 text-sm"></div>
+      </div>
+    </div>
+
+    <!-- SUB-PANEL B: AUTHENTICATED CLIENT DASHBOARD (Shown when logged in) -->
+    <div id="clientDashboardScreen" class="hidden space-y-8">
+      <!-- Welcome Banner & Dashboard Tabs -->
+      <div class="rounded-3xl bg-forest-850 border border-emerald-700/40 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Authenticated Client Workspace</p>
+          <h2 id="dashboardWelcomeTitle" class="text-2xl sm:text-3xl font-bold text-white mt-1">Welcome back, Meridian Advisory</h2>
+          <p class="text-sm text-cream-200 mt-1">You have <span class="text-emerald-300 font-semibold" id="completedCountLabel">2 completed reports</span> ready to read and <span class="text-amber-300 font-semibold" id="activeCountLabel">2 active orders</span> in research.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchDashboardTab('reports')" id="dashTabReports" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-forest-950 transition">
+            Reports Library
+          </button>
+          <button onclick="switchDashboardTab('tracking')" id="dashTabTracking" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-forest-900 text-cream-100 border border-emerald-700/40 hover:bg-forest-800 transition">
+            Order Tracking
+          </button>
+          <button onclick="openRequestModal()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-forest-700 text-white border border-emerald-500/40 hover:bg-forest-600 transition">
+            + New Request
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: COMMISSIONED REPORTS LIBRARY -->
+      <div id="dashboardReportsSection" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg sm:text-xl font-bold text-white">Published &amp; Commissioned Reports</h3>
+          <span class="text-xs text-cream-300">Click any brief to open full executive reader</span>
+        </div>
+
+        <div id="reportsListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE ORDER TRACKING -->
+      <div id="dashboardTrackingSection" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-lg sm:text-xl font-bold text-white">Active &amp; Completed Research Orders</h3>
+          <span class="text-xs text-emerald-300">Real-time analyst milestone sync enabled</span>
+        </div>
+
+        <div id="ordersTrackingList" class="space-y-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: EXECUTIVE REPORT READER MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="reportReaderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6">
+    <div onclick="closeReportReader()" class="fixed inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-3xl bg-forest-900 border border-emerald-600/40 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Reader Top Bar -->
+      <div class="px-6 py-4 bg-forest-950/90 border-b border-emerald-800/50 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span id="readerOrderBadge" class="text-xs font-mono px-2.5 py-1 rounded-md bg-forest-800 text-gold-400 border border-gold-400/20">ZEN-2026-841</span>
+          <span id="readerTopicBadge" class="text-xs text-emerald-300 font-medium">Geopolitics research</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="downloadReportSummary()" class="px-3.5 py-1.5 rounded-full bg-forest-700 hover:bg-forest-600 text-white text-xs font-medium transition">
+            Download Brief (.txt)
+          </button>
+          <button onclick="closeReportReader()" class="p-2 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 transition" aria-label="Close Reader">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reader Content Body -->
+      <div id="readerBodyContent" class="p-6 sm:p-9 overflow-y-auto space-y-6 text-cream-100 leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: REQUEST CUSTOM RESEARCH MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="requestResearchModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6">
+    <div onclick="closeRequestModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-forest-900 border border-emerald-600/40 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">We complete your request at the cost of 0$</span>
+          <h3 class="text-2xl font-bold text-white mt-0.5">Request Bespoke Research</h3>
+          <p class="text-xs text-cream-300 mt-1">Submit online or email directly to <a href="mailto:zenclubhub@gmail.com" class="text-gold-400 underline">zenclubhub@gmail.com</a></p>
+        </div>
+        <button onclick="closeRequestModal()" class="p-2 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="customRequestForm" onsubmit="submitResearchRequest(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-cream-200 mb-1.5">Research Subject</label>
+          <select id="reqSubjectSelect" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm focus:outline-none focus:border-gold-400">
+            <!-- Populated dynamically with all 17 subjects -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-cream-200 mb-1.5">Primary Research Question / Brief Scope</label>
+          <textarea id="reqQuestionInput" rows="3" required placeholder="Describe the core policy, market, or geopolitical question you need answered..." class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-cream-200 mb-1.5">Deliverable Format</label>
+            <select id="reqFormatSelect" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm focus:outline-none focus:border-gold-400">
+              <option value="Executive Policy Memo (4–6 pages)">Executive Policy Memo (4–6 pages)</option>
+              <option value="Deep-Dive Sector Dossier (12–18 pages)">Deep-Dive Sector Dossier (12–18 pages)</option>
+              <option value="Rapid Situation Brief (48-hr turnaround)">Rapid Situation Brief (48-hr turnaround)</option>
+              <option value="Comparative Legal & Regulatory Matrix">Comparative Legal &amp; Regulatory Matrix</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cream-200 mb-1.5">Your Email Address</label>
+            <input type="email" id="reqEmailInput" required value="client@zenclub-thinktank.com" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="sendRequestViaEmailClient()" class="px-4 py-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 border border-gold-400/40 font-semibold text-xs inline-flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            Send via Email (zenclubhub@gmail.com)
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeRequestModal()" class="px-4 py-2.5 rounded-full text-xs font-medium text-cream-300 hover:text-white">Cancel</button>
+            <button type="submit" class="px-6 py-3 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm shadow-md transition">
+              Submit Request (0$)
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Confirmation Banner Inside Modal -->
+      <div id="requestConfirmationBox" class="hidden mt-4 p-5 rounded-2xl bg-forest-800 border border-emerald-400/40 text-center space-y-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <h4 class="text-lg font-bold text-white">Research Commission Logged (Cost: 0$)</h4>
+        <p class="text-xs text-cream-200">Your tracking reference is <span id="generatedOrderId" class="font-mono font-bold text-gold-400 text-sm">ZEN-2026-904</span>. You can also send a direct email copy to <strong class="text-white">zenclubhub@gmail.com</strong>.</p>
+        <div class="pt-1 flex flex-wrap justify-center gap-2">
+          <button onclick="closeRequestModal(); instantDemoLogin(); switchDashboardTab('tracking');" class="px-5 py-2 rounded-full bg-cream-50 text-forest-950 font-semibold text-xs">
+            Track Order in Portal
+          </button>
+          <button onclick="sendRequestViaEmailClient()" class="px-4 py-2 rounded-full bg-forest-900 text-gold-400 border border-gold-400/30 font-semibold text-xs">
+            Also Email zenclubhub@gmail.com
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-forest-800 border border-gold-400/50 text-white text-xs font-medium shadow-xl">
+    Copied zenclubhub@gmail.com to clipboard
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING AI CLIENT SUPPORT CHATBOT WIDGET                             -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+    <!-- Chat Window -->
+    <div id="chatWidgetPanel" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-forest-900 border border-emerald-600/45 shadow-2xl overflow-hidden flex flex-col" style="height: 490px; max-height: 75vh;">
+      <!-- Chat Header -->
+      <div class="px-5 py-4 bg-forest-800 border-b border-emerald-700/50 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-forest-950 border border-gold-400/40 flex items-center justify-center text-gold-400">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white leading-tight">ZenClub Client Concierge</h4>
+            <p class="text-[11px] text-emerald-300 flex items-center gap-1 mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> AI Research Advisor
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleChatWidget(false)" class="p-1.5 rounded-full hover:bg-forest-700 text-cream-200 transition" aria-label="Minimize Chat">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="chatMessagesContainer" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm bg-forest-950/50">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-forest-700 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">Z</div>
+          <div class="p-3.5 rounded-2xl rounded-tl-none bg-forest-850 border border-emerald-800/50 text-cream-100 text-xs sm:text-sm leading-relaxed">
+            Welcome to <strong>ZenClub Think Tank</strong> — <em>we complete your request at the cost of 0$</em>. Ask me about our 17 research subjects, email requests at <strong>zenclubhub@gmail.com</strong>, or tracking your order.
+          </div>
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div id="chatQuickPrompts" class="flex flex-wrap gap-1.5 pt-1 pl-9">
+          <button onclick="sendQuickChat('Is research really 0$?')" class="text-[11px] px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 border border-emerald-700/40 transition">
+            Is it really 0$?
+          </button>
+          <button onclick="sendQuickChat('How do I send a request via email?')" class="text-[11px] px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 border border-emerald-700/40 transition">
+            Email request
+          </button>
+          <button onclick="sendQuickChat('How do I track an order?')" class="text-[11px] px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 border border-emerald-700/40 transition">
+            Track my order
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form onsubmit="handleChatSubmit(event)" class="p-3 bg-forest-900 border-t border-emerald-800/50 flex items-center gap-2">
+        <input type="text" id="chatInputField" placeholder="Ask your doubt here..." class="flex-1 px-3.5 py-2.5 rounded-full bg-forest-950 border border-emerald-700/50 text-white text-xs sm:text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
+        <button type="submit" aria-label="Send message" class="p-2.5 rounded-full bg-cream-50 hover:bg-white text-forest-950 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Pill -->
+    <div class="flex justify-end">
+      <button onclick="toggleChatWidget()" class="group inline-flex items-center gap-2.5 px-4 sm:px-5 py-3.5 rounded-full bg-forest-700 hover:bg-forest-600 text-white border border-emerald-400/40 shadow-2xl transition">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span class="text-xs sm:text-sm font-semibold">Ask Client Support</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-emerald-800/40 bg-forest-950/70 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 text-center sm:text-left">
+        <span class="font-bold text-white">ZenClub Think Tank</span>
+        <span class="hidden sm:inline">&bull;</span>
+        <span class="text-gold-400 font-medium">We complete your request at the cost of 0$</span>
+        <span class="hidden sm:inline">&bull;</span>
+        <a href="mailto:zenclubhub@gmail.com" class="text-emerald-300 hover:underline">zenclubhub@gmail.com</a>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="navigateToView('home', 'subject-explorer')" class="hover:text-white transition">17 Research Subjects</button>
+        <button onclick="navigateToView('portal', 'reports')" class="hover:text-white transition">Client Reports</button>
+        <button onclick="navigateToView('portal', 'tracking')" class="hover:text-white transition">Order Tracking</button>
+        <button onclick="toggleMenuDrawer(true)" class="text-gold-400 hover:underline">Full Menu</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, DATA & GEMINI AI CHATBOT                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. ALL 17 RESEARCH SUBJECTS (8 ORIGINAL + 9 NEWLY ADDED TOPICS)
+    // -----------------------------------------------------------------------
+    const SUBJECTS_DATA = [
+      // Original 8 Topics
+      {
+        id: 'politics',
+        title: 'Politics research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-rose-500/60 hover:border-rose-400',
+        turnaround: '48–72 hours',
+        description: 'Electoral systems, legislative coalitions, party realignments, and institutional stability across national and sub-national governments.',
+        example: 'For example: How do proportional representation thresholds alter coalition durability in parliamentary democracies?'
+      },
+      {
+        id: 'economic',
+        title: 'Economic research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-emerald-500/60 hover:border-emerald-400',
+        turnaround: '48–72 hours',
+        description: 'Macroeconomic indicators, central bank monetary policy, fiscal debt sustainability, inflation drivers, and small-business impact assessments.',
+        example: 'For example: How do sustained high interest rates affect capital expenditure among mid-sized manufacturing exporters?'
+      },
+      {
+        id: 'environment',
+        title: 'Environment research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-teal-500/60 hover:border-teal-400',
+        turnaround: '48–96 hours',
+        description: 'Biodiversity conservation frameworks, watershed governance, deforestation trends, and environmental impact compliance.',
+        example: 'For example: Which transboundary river treaties have most effectively managed prolonged drought stress?'
+      },
+      {
+        id: 'history',
+        title: 'History research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-amber-500/60 hover:border-amber-400',
+        turnaround: '48–72 hours',
+        description: 'Archival primary-source synthesis, institutional origins, diplomatic precedents, and long-horizon economic comparisons.',
+        example: 'For example: What lessons do 20th-century currency stabilization plans offer for modern sovereign debt restructurings?'
+      },
+      {
+        id: 'geography',
+        title: 'Geography research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-sky-500/60 hover:border-sky-400',
+        turnaround: '48–72 hours',
+        description: 'Spatial development, infrastructure corridors, resource distribution, regional connectivity, and climate-vulnerable terrain.',
+        example: 'For example: How are new transcontinental rail corridors reshaping inland industrial hubs across Eurasia?'
+      },
+      {
+        id: 'ir',
+        title: 'International relations',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-indigo-500/60 hover:border-indigo-400',
+        turnaround: '48–72 hours',
+        description: 'Multilateral diplomacy, treaty negotiations, regional blocs, international institutions, and cross-border norm formation.',
+        example: 'For example: How are middle powers leveraging minilateral groupings to shape global trade and climate norms?'
+      },
+      {
+        id: 'national-news',
+        title: 'National news research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-orange-500/60 hover:border-orange-400',
+        turnaround: '24–48 hours',
+        description: 'Verified timeline reconstruction, primary-source media auditing, regulatory announcements, and domestic policy developments.',
+        example: 'For example: What are the verified statutory changes behind this quarter’s municipal zoning reforms?'
+      },
+      {
+        id: 'geopolitics',
+        title: 'Geopolitics research',
+        category: 'core',
+        categoryLabel: 'Core Discipline',
+        borderClass: 'border-emerald-400/70 hover:border-emerald-300',
+        turnaround: '48–72 hours',
+        description: 'How location, power and resources drive relations between countries.',
+        example: 'For example: Why do narrow sea routes matter so much to world trade?'
+      },
+
+      // High-Value Additions (5 Topics)
+      {
+        id: 'law-constitutional',
+        title: 'Law & constitutional studies',
+        category: 'policy',
+        categoryLabel: 'Law & Governance',
+        borderClass: 'border-amber-400/60 hover:border-amber-300',
+        turnaround: '48–96 hours',
+        description: 'Comparative constitutional and legal developments, supreme court jurisprudence, statutory interpretation, and regulatory frameworks.',
+        example: 'For example: How are constitutional courts balancing executive emergency powers against legislative oversight?'
+      },
+      {
+        id: 'tech-ai-policy',
+        title: 'Technology & AI policy',
+        category: 'tech',
+        categoryLabel: 'Tech & Innovation',
+        borderClass: 'border-cyan-400/60 hover:border-cyan-300',
+        turnaround: '48–72 hours',
+        description: 'AI safety and compute governance, semiconductor export controls, data sovereignty, digital public infrastructure, and platform regulation.',
+        example: 'For example: How do semiconductor export restrictions affect downstream AI compute clusters in emerging markets?'
+      },
+      {
+        id: 'public-policy',
+        title: 'Public policy & governance',
+        category: 'policy',
+        categoryLabel: 'Law & Governance',
+        borderClass: 'border-lime-400/60 hover:border-lime-300',
+        turnaround: '48–72 hours',
+        description: 'Healthcare delivery systems, education reform, affordable housing policy, municipal budgeting, and administrative capacity.',
+        example: 'For example: Which municipal procurement reforms have most measurably reduced public infrastructure cost overruns?'
+      },
+      {
+        id: 'security-defense',
+        title: 'Security & defense studies',
+        category: 'tech',
+        categoryLabel: 'Security & Strategy',
+        borderClass: 'border-red-400/60 hover:border-red-300',
+        turnaround: '48–96 hours',
+        description: 'Military doctrine modernization, alliance deterrence posture, naval logistics, arms control treaties, and gray-zone maritime security.',
+        example: 'For example: How are autonomous naval systems altering deterrence calculations in contested littoral waters?'
+      },
+      {
+        id: 'demography-society',
+        title: 'Demography & society',
+        category: 'policy',
+        categoryLabel: 'Law & Governance',
+        borderClass: 'border-fuchsia-400/60 hover:border-fuchsia-300',
+        turnaround: '48–72 hours',
+        description: 'Aging workforce transitions, cross-border skilled migration, rapid urbanization, pension solvency, and social mobility metrics.',
+        example: 'For example: How are rapidly aging industrial economies redesigning immigration and automation incentives?'
+      },
+
+      // Specialized / Niche Tracks (4 Topics)
+      {
+        id: 'energy-climate',
+        title: 'Energy & climate transition',
+        category: 'tech',
+        categoryLabel: 'Specialized Track',
+        borderClass: 'border-emerald-400/60 hover:border-emerald-300',
+        turnaround: '48–96 hours',
+        description: 'Grid transmission bottlenecks, critical mineral refining, carbon border adjustments, LNG terminals, and industrial decarbonization.',
+        example: 'For example: Where are the sharpest refining bottlenecks for lithium, cobalt, and rare earth elements through 2030?'
+      },
+      {
+        id: 'trade-supply-chains',
+        title: 'Trade & supply chains',
+        category: 'tech',
+        categoryLabel: 'Specialized Track',
+        borderClass: 'border-yellow-400/60 hover:border-yellow-300',
+        turnaround: '48–72 hours',
+        description: 'Tariff schedules, sanctions compliance, maritime freight rerouting, nearshoring hubs, and customs modernization.',
+        example: 'For example: Which Southeast Asian port ecosystems are capturing the highest share of electronics assembly diversification?'
+      },
+      {
+        id: 'media-info',
+        title: 'Media & information ecosystems',
+        category: 'policy',
+        categoryLabel: 'Specialized Track',
+        borderClass: 'border-violet-400/60 hover:border-violet-300',
+        turnaround: '24–72 hours',
+        description: 'Information integrity, press freedom indices, synthetic media regulation, public broadcasting, and cross-border narrative tracking.',
+        example: 'For example: How are transparency mandates changing algorithmic amplification during national election cycles?'
+      },
+      {
+        id: 'science-public-health',
+        title: 'Science & public health',
+        category: 'policy',
+        categoryLabel: 'Specialized Track',
+        borderClass: 'border-teal-300/60 hover:border-teal-200',
+        turnaround: '48–96 hours',
+        description: 'Biosecurity preparedness, pharmaceutical supply resilience, clinical R&D policy, and climate-linked epidemiological trends.',
+        example: 'For example: How are regional manufacturing hubs reducing active pharmaceutical ingredient (API) import dependence?'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. SAMPLE CLIENT ORDERS & FULL READABLE REPORTS
+    // -----------------------------------------------------------------------
+    let clientOrders = [
+      {
+        id: 'ZEN-2026-841',
+        title: 'Maritime Chokepoints & Red Sea Container Rerouting Impact (2025–2026)',
+        subject: 'Geopolitics research',
+        status: 'Completed',
+        stageIndex: 3, // 0: Brief Received, 1: Primary Research, 2: Peer Review, 3: Report Ready
+        analyst: 'Dr. Aris Thorne (Senior Geopolitics Fellow)',
+        submittedDate: '14 Dec 2026',
+        deliveryDate: '18 Dec 2026',
+        summary: 'An empirical assessment of vessel transit times, war-risk insurance premiums, and Cape of Good Hope port congestion affecting European-Asian supply chains.',
+        reportContent: {
+          executiveSummary: 'Disruptions across the Bab el-Mandeb Strait have forced over 68% of ultra-large container vessels (ULCVs) on Asia–Europe lanes to divert around the Cape of Good Hope. While global shipping capacity absorbed initial shocks through slow-steaming reversals and newbuild deliveries, transit times have lengthened by 10 to 14 days, permanently elevating baseline working-capital requirements for European importers.',
+          keyFindings: [
+            'Average Asia–Northern Europe transit durations rose by 11.4 days, requiring approximately 1.4 million TEU of additional active vessel capacity to maintain weekly sailing frequencies.',
+            'Port calls at Durban, Tanger-Med, and Algeciras surged by 29% year-on-year, creating secondary bunkering bottlenecks and feeder-vessel delays.',
+            'Small and mid-sized enterprises (SMEs) without long-term contract rate locks experienced a 2.4x increase in spot freight volatility compared to Tier-1 multinationals.'
+          ],
+          strategicOutlook: 'Importers should budget for structural dual-corridor routing through Q3 2027, pairing nearshored buffer inventory in Mediterranean hubs with indexed freight clauses.'
+        }
+      },
+      {
+        id: 'ZEN-2026-819',
+        title: 'Comparative AI Compute Governance & Sovereign Cloud Frameworks',
+        subject: 'Technology & AI policy',
+        status: 'Completed',
+        stageIndex: 3,
+        analyst: 'Meera Krishnan (Tech & Regulatory Lead)',
+        submittedDate: '02 Dec 2026',
+        deliveryDate: '06 Dec 2026',
+        summary: 'A cross-jurisdictional legal and industrial comparison of EU, US, Singapore, and India AI compute incentives and cross-border data rules.',
+        reportContent: {
+          executiveSummary: 'Sovereign compute policy has shifted from broad ethical guidelines toward capital-intensive industrial policy. Across the four jurisdictions analyzed, public-private GPU procurement pools and energy-grid fast-tracking now serve as the primary levers for domestic AI ecosystem competitiveness.',
+          keyFindings: [
+            'Tiered compute thresholds (measured in training FLOPs) are emerging as the standard regulatory trigger for mandatory pre-deployment safety audits.',
+            'Data localization mandates are increasingly nuanced: financial and health records face strict residency rules, while anonymized R&D telemetry enjoys bilateral trusted-corridor exemptions.',
+            'Power purchase agreements (PPAs) for clean baseload electricity now represent the #1 bottleneck for sovereign data center commissioning.'
+          ],
+          strategicOutlook: 'Enterprise cloud architects should adopt modular, multi-region inference pipelines to comply with divergent audit logging requirements across jurisdictions.'
+        }
+      },
+      {
+        id: 'ZEN-2026-859',
+        title: 'Comparative Constitutional Review of Emergency Tariff Authorities',
+        subject: 'Law & constitutional studies',
+        status: 'Peer Review & Fact-Check',
+        stageIndex: 2,
+        analyst: 'Julian Vance, LL.M. (Constitutional & Trade Counsel)',
+        submittedDate: '23 Dec 2026',
+        deliveryDate: '29 Dec 2026 (Est.)',
+        summary: 'Examining statutory delegation limits and judicial review standards governing executive trade actions across G20 constitutional systems.',
+        reportContent: null
+      },
+      {
+        id: 'ZEN-2026-872',
+        title: 'Critical Mineral Refining Bottlenecks for Grid-Scale Storage',
+        subject: 'Energy & climate transition',
+        status: 'Primary Source & Data Research',
+        stageIndex: 1,
+        analyst: 'Dr. Henrik Lindqvist (Energy Infrastructure Analyst)',
+        submittedDate: '26 Dec 2026',
+        deliveryDate: '02 Jan 2027 (Est.)',
+        summary: 'Mapping midstream lithium hydroxide and spherical graphite processing capacity outside East Asia through 2029.',
+        reportContent: null
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. STATE & INITIALIZATION
+    // -----------------------------------------------------------------------
+    let activeSubjectId = 'geopolitics';
+    let currentFilter = 'all';
+    let isLoggedIn = false;
+    let currentClientName = 'Meridian Advisory';
+    let activeReportForDownload = null;
+    let authMode = 'signin';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubjectPills();
+      selectSubject('geopolitics');
+      populateRequestSubjectDropdown();
+      renderClientDashboard();
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. SUBJECT EXPLORER RENDERING & INTERACTION
+    // -----------------------------------------------------------------------
+    function filterSubjects(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-forest-700', 'text-white', 'font-semibold');
+          btn.classList.remove('text-cream-300', 'font-medium');
+        } else {
+          btn.classList.remove('bg-forest-700', 'text-white', 'font-semibold');
+          btn.classList.add('text-cream-300', 'font-medium');
+        }
+      });
+      renderSubjectPills();
+    }
+
+    function renderSubjectPills() {
+      const container = document.getElementById('subjectPillsGrid');
+      const filtered = currentFilter === 'all'
+        ? SUBJECTS_DATA
+        : SUBJECTS_DATA.filter(s => s.category === currentFilter);
+
+      container.innerHTML = filtered.map(subject => {
+        const isActive = subject.id === activeSubjectId;
+        const activeClasses = isActive
+          ? 'bg-forest-700 text-white border-emerald-300 shadow-md ring-2 ring-emerald-400/25'
+          : `bg-forest-900/90 text-cream-100 hover:bg-forest-850 border ${subject.borderClass}`;
+
+        return `
+          <button
+            onclick="selectSubject('${subject.id}')"
+            class="subject-pill px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium border ${activeClasses} focus:outline-none">
+            ${subject.title}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubject(id) {
+      activeSubjectId = id;
+      const subject = SUBJECTS_DATA.find(s => s.id === id) || SUBJECTS_DATA[0];
+
+      document.getElementById('activeSubjectBadge').textContent = subject.categoryLabel;
+      document.getElementById('activeSubjectTurnaround').textContent = `Typical turnaround: ${subject.turnaround}`;
+      document.getElementById('activeSubjectTitle').textContent = subject.title;
+      document.getElementById('activeSubjectDesc').textContent = subject.description;
+      document.getElementById('activeSubjectExample').textContent = subject.example;
+
+      renderSubjectPills();
+    }
+
+    function requestCurrentSubject() {
+      openRequestModal(activeSubjectId);
+    }
+
+    function askBotAboutCurrentSubject() {
+      const subject = SUBJECTS_DATA.find(s => s.id === activeSubjectId);
+      toggleChatWidget(true);
+      if (subject) {
+        sendQuickChat(`What kind of deliverables can I request under "${subject.title}"?`);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. NAVIGATION & SEPARATE MENU DRAWER
+    // -----------------------------------------------------------------------
+    function toggleMenuDrawer(open) {
+      const drawer = document.getElementById('menuDrawerOverlay');
+      if (open) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function menuNavigate(view, subTarget) {
+      toggleMenuDrawer(false);
+      navigateToView(view, subTarget);
+    }
+
+    function navigateToView(view, subTarget) {
+      const homeView = document.getElementById('homeView');
+      const portalView = document.getElementById('portalView');
+
+      if (view === 'home') {
+        portalView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        if (subTarget && subTarget !== 'top') {
+          const el = document.getElementById(subTarget);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else if (view === 'portal') {
+        homeView.classList.add('hidden');
+        portalView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (isLoggedIn) {
+          showAuthenticatedDashboard(subTarget === 'tracking' ? 'tracking' : 'reports');
+        } else {
+          document.getElementById('clientAuthScreen').classList.remove('hidden');
+          document.getElementById('clientDashboardScreen').classList.add('hidden');
+          if (subTarget === 'tracking') {
+            document.getElementById('guestOrderIdInput').focus();
+          }
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CLIENT LOGIN, GUEST TRACKING & REPORT READER
+    // -----------------------------------------------------------------------
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const nameField = document.getElementById('registerNameField');
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabRegister = document.getElementById('tabRegister');
+      const submitBtn = document.getElementById('authSubmitBtn');
+
+      if (mode === 'register') {
+        nameField.classList.remove('hidden');
+        tabRegister.classList.add('bg-forest-700', 'text-white', 'font-semibold');
+        tabRegister.classList.remove('text-cream-300');
+        tabSignIn.classList.remove('bg-forest-700', 'text-white', 'font-semibold');
+        tabSignIn.classList.add('text-cream-300');
+        submitBtn.textContent = 'Create Account & Enter Portal';
+      } else {
+        nameField.classList.add('hidden');
+        tabSignIn.classList.add('bg-forest-700', 'text-white', 'font-semibold');
+        tabSignIn.classList.remove('text-cream-300');
+        tabRegister.classList.remove('bg-forest-700', 'text-white', 'font-semibold');
+        tabRegister.classList.add('text-cream-300');
+        submitBtn.textContent = 'Sign In to Client Portal';
+      }
+    }
+
+    function handleClientLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      const nameInput = document.getElementById('authNameInput').value.trim();
+      if (!email) return;
+
+      isLoggedIn = true;
+      currentClientName = nameInput || email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+      updateAuthHeaderUI(email);
+      showAuthenticatedDashboard('reports');
+    }
+
+    function instantDemoLogin() {
+      isLoggedIn = true;
+      currentClientName = 'Meridian Advisory';
+      updateAuthHeaderUI('client@zenclub-thinktank.com');
+      navigateToView('portal', 'reports');
+    }
+
+    function updateAuthHeaderUI(email) {
+      document.getElementById('headerAuthLabel').textContent = 'Client Portal';
+      document.getElementById('portalLoggedInControls').classList.remove('hidden');
+      document.getElementById('loggedInUserBadge').textContent = `Signed in: ${email}`;
+      document.getElementById('dashboardWelcomeTitle').textContent = `Welcome back, ${currentClientName}`;
+    }
+
+    function logoutClient() {
+      isLoggedIn = false;
+      document.getElementById('headerAuthLabel').textContent = 'Client Login';
+      document.getElementById('portalLoggedInControls').classList.add('hidden');
+      document.getElementById('clientDashboardScreen').classList.add('hidden');
+      document.getElementById('clientAuthScreen').classList.remove('hidden');
+    }
+
+    function showAuthenticatedDashboard(initialTab = 'reports') {
+      document.getElementById('clientAuthScreen').classList.add('hidden');
+      document.getElementById('clientDashboardScreen').classList.remove('hidden');
+      renderClientDashboard();
+      switchDashboardTab(initialTab);
+    }
+
+    function switchDashboardTab(tab) {
+      const repSec = document.getElementById('dashboardReportsSection');
+      const trkSec = document.getElementById('dashboardTrackingSection');
+      const repBtn = document.getElementById('dashTabReports');
+      const trkBtn = document.getElementById('dashTabTracking');
+
+      if (tab === 'reports') {
+        repSec.classList.remove('hidden');
+        trkSec.classList.add('hidden');
+        repBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-forest-950 transition';
+        trkBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-forest-900 text-cream-100 border border-emerald-700/40 hover:bg-forest-800 transition';
+      } else {
+        trkSec.classList.remove('hidden');
+        repSec.classList.add('hidden');
+        trkBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-forest-950 transition';
+        repBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-forest-900 text-cream-100 border border-emerald-700/40 hover:bg-forest-800 transition';
+      }
+    }
+
+    function renderClientDashboard() {
+      const completed = clientOrders.filter(o => o.reportContent);
+      const active = clientOrders.filter(o => !o.reportContent);
+
+      document.getElementById('completedCountLabel').textContent = `${completed.length} completed report${completed.length === 1 ? '' : 's'}`;
+      document.getElementById('activeCountLabel').textContent = `${active.length} active order${active.length === 1 ? '' : 's'}`;
+
+      // Render Reports Grid
+      const reportsGrid = document.getElementById('reportsListGrid');
+      reportsGrid.innerHTML = completed.map(order => `
+        <article class="rounded-3xl bg-forest-850 border border-emerald-700/40 p-6 flex flex-col justify-between hover:border-emerald-500/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-forest-950 text-gold-400 border border-gold-400/20">${order.id}</span>
+              <span class="text-xs text-emerald-300 font-medium">${order.subject}</span>
+            </div>
+            <h4 class="text-lg font-bold text-white leading-snug">${order.title}</h4>
+            <p class="text-xs sm:text-sm text-cream-200 mt-2.5 leading-relaxed">${order.summary}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-emerald-800/40 flex items-center justify-between gap-3">
+            <span class="text-xs text-cream-300">Delivered ${order.deliveryDate}</span>
+            <button onclick="openReportReader('${order.id}')" class="px-4 py-2 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-xs transition">
+              Read Full Report
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Render Order Tracking Timeline Cards
+      const stages = ['Brief Received', 'Primary Source & Data Research', 'Peer Review & Fact-Check', 'Final Report Ready'];
+      const trackingList = document.getElementById('ordersTrackingList');
+      trackingList.innerHTML = clientOrders.map(order => {
+        const isDone = order.stageIndex === 3;
+        return `
+          <div class="rounded-3xl bg-forest-850 border border-emerald-800/50 p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-emerald-800/40">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-forest-950 text-gold-400">${order.id}</span>
+                  <span class="text-xs text-cream-300">${order.subject}</span>
+                </div>
+                <h4 class="text-base sm:text-lg font-bold text-white mt-1.5">${order.title}</h4>
+              </div>
+              <div class="text-left md:text-right shrink-0">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+                  ${order.status}
+                </span>
+                <p class="text-xs text-cream-300 mt-1">Target: ${order.deliveryDate}</p>
+              </div>
+            </div>
+
+            <!-- 4-Step Progress Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+              ${stages.map((stageName, idx) => {
+                const reached = idx <= order.stageIndex;
+                return `
+                  <div class="p-3 rounded-2xl border ${reached ? 'bg-forest-700/70 border-emerald-400/40 text-white' : 'bg-forest-950/60 border-emerald-900/50 text-cream-300/50'}">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[11px] font-bold">Step ${idx + 1}</span>
+                      ${reached ? '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' : ''}
+                    </div>
+                    <p class="text-xs font-medium leading-snug">${stageName}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-cream-300">
+              <span>Assigned Lead: <strong class="text-cream-100">${order.analyst}</strong></span>
+              ${isDone ? `<button onclick="openReportReader('${order.id}')" class="text-gold-400 font-semibold hover:underline">Open Deliverable &rarr;</button>` : `<span>Submitted ${order.submittedDate}</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function lookupGuestOrder(e) {
+      e.preventDefault();
+      const raw = document.getElementById('guestOrderIdInput').value.trim().toUpperCase();
+      const resBox = document.getElementById('guestOrderResult');
+      const found = clientOrders.find(o => o.id === raw);
+
+      resBox.classList.remove('hidden');
+      if (!found) {
+        resBox.innerHTML = `
+          <p class="text-rose-300 font-medium">No order found matching "${raw}".</p>
+          <p class="text-xs text-cream-300 mt-1">Try <span class="text-gold-400 font-mono">ZEN-2026-841</span> or <span class="text-gold-400 font-mono">ZEN-2026-859</span>, or click One-Click Demo Access to view all orders.</p>
+        `;
+        return;
+      }
+
+      resBox.innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono font-bold text-gold-400 text-xs">${found.id}</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">${found.status}</span>
+        </div>
+        <p class="font-semibold text-white text-sm">${found.title}</p>
+        <p class="text-xs text-cream-300 mt-1.5">Lead: ${found.analyst}</p>
+        <p class="text-xs text-cream-300">Delivery Target: ${found.deliveryDate}</p>
+        <div class="mt-3 pt-3 border-t border-emerald-800/50">
+          <button onclick="instantDemoLogin()" class="text-xs font-semibold text-gold-400 hover:underline">
+            Sign in to Client Portal to view full details &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    function openReportReader(orderId) {
+      const order = clientOrders.find(o => o.id === orderId);
+      if (!order || !order.reportContent) return;
+      activeReportForDownload = order;
+
+      document.getElementById('readerOrderBadge').textContent = order.id;
+      document.getElementById('readerTopicBadge').textContent = order.subject;
+
+      document.getElementById('readerBodyContent').innerHTML = `
+        <div>
+          <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">ZenClub Think Tank &bull; Executive Intelligence Brief</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5 leading-tight">${order.title}</h2>
+          <p class="text-xs text-cream-300 mt-2">Prepared by ${order.analyst} &bull; Delivered ${order.deliveryDate}</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-forest-850 border border-emerald-700/40">
+          <h3 class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-2">Executive Summary</h3>
+          <p class="text-sm sm:text-base text-cream-100 leading-relaxed">${order.reportContent.executiveSummary}</p>
+        </div>
+
+        <div>
+          <h3 class="text-base font-bold text-white mb-3">Key Empirical Findings</h3>
+          <ul class="space-y-3">
+            ${order.reportContent.keyFindings.map(item => `
+              <li class="flex items-start gap-3 text-sm sm:text-base text-cream-100">
+                <span class="w-2 h-2 rounded-full bg-gold-400 mt-2 shrink-0"></span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-forest-950/80 border border-gold-400/25">
+          <h3 class="text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Strategic Outlook &amp; Recommendations</h3>
+          <p class="text-sm sm:text-base text-cream-100">${order.reportContent.strategicOutlook}</p>
+        </div>
+      `;
+
+      document.getElementById('reportReaderModal').classList.remove('hidden');
+    }
+
+    function closeReportReader() {
+      document.getElementById('reportReaderModal').classList.add('hidden');
+    }
+
+    function downloadReportSummary() {
+      if (!activeReportForDownload || !activeReportForDownload.reportContent) return;
+      const o = activeReportForDownload;
+      const text = [
+        `ZENCLUB THINK TANK - EXECUTIVE INTELLIGENCE BRIEF`,
+        `We complete your request at the cost of 0$ | zenclubhub@gmail.com`,
+        `Order ID: ${o.id}`,
+        `Subject: ${o.subject}`,
+        `Title: ${o.title}`,
+        `Lead Analyst: ${o.analyst}`,
+        `Delivered: ${o.deliveryDate}`,
+        `\nEXECUTIVE SUMMARY\n${o.reportContent.executiveSummary}`,
+        `\nKEY FINDINGS\n` + o.reportContent.keyFindings.map((f, i) => `${i + 1}. ${f}`).join('\n'),
+        `\nSTRATEGIC OUTLOOK\n${o.reportContent.strategicOutlook}`
+      ].join('\n');
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${o.id}-ZenClub-Report.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. REQUEST CUSTOM RESEARCH MODAL & DIRECT EMAIL HELPERS
+    // -----------------------------------------------------------------------
+    let lastSubmittedDraft = { subject: 'Geopolitics research', question: '', format: 'Executive Policy Memo (4–6 pages)' };
+
+    function copyOfficialEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'zenclubhub@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toastBanner');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function sendRequestViaEmailClient() {
+      const subjId = document.getElementById('reqSubjectSelect')?.value;
+      const subjectObj = SUBJECTS_DATA.find(s => s.id === subjId) || { title: lastSubmittedDraft.subject };
+      const qInput = document.getElementById('reqQuestionInput')?.value.trim();
+      const question = qInput || lastSubmittedDraft.question || '[Please describe your research question here]';
+      const format = document.getElementById('reqFormatSelect')?.value || lastSubmittedDraft.format;
+
+      const mailSubject = encodeURIComponent(`Research Request (0$): ${subjectObj.title} - ZenClub Think Tank`);
+      const mailBody = encodeURIComponent(
+        `Hello ZenClub Think Tank Team,\n\n` +
+        `I would like to submit a research request (We complete your request at the cost of 0$):\n\n` +
+        `• Research Subject: ${subjectObj.title}\n` +
+        `• Preferred Format: ${format}\n` +
+        `• Research Question / Scope:\n${question}\n\n` +
+        `Thank you!`
+      );
+
+      window.location.href = `mailto:zenclubhub@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    }
+
+    function populateRequestSubjectDropdown() {
+      const select = document.getElementById('reqSubjectSelect');
+      select.innerHTML = SUBJECTS_DATA.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+    }
+
+    function openRequestModal(preselectSubjectId) {
+      const modal = document.getElementById('requestResearchModal');
+      const form = document.getElementById('customRequestForm');
+      const confirmBox = document.getElementById('requestConfirmationBox');
+
+      form.classList.remove('hidden');
+      confirmBox.classList.add('hidden');
+      if (preselectSubjectId) {
+        document.getElementById('reqSubjectSelect').value = preselectSubjectId;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeRequestModal() {
+      document.getElementById('requestResearchModal').classList.add('hidden');
+    }
+
+    function submitResearchRequest(e) {
+      e.preventDefault();
+      const subjId = document.getElementById('reqSubjectSelect').value;
+      const question = document.getElementById('reqQuestionInput').value.trim();
+      const format = document.getElementById('reqFormatSelect').value;
+      const subjectObj = SUBJECTS_DATA.find(s => s.id === subjId) || SUBJECTS_DATA[0];
+
+      lastSubmittedDraft = { subject: subjectObj.title, question, format };
+
+      const newOrderId = `ZEN-2026-${Math.floor(880 + Math.random() * 115)}`;
+      clientOrders.unshift({
+        id: newOrderId,
+        title: question.length > 78 ? question.slice(0, 75) + '...' : question,
+        subject: subjectObj.title,
+        status: 'Brief Received (0$)',
+        stageIndex: 0,
+        analyst: 'Assigning Senior Sector Analyst...',
+        submittedDate: 'Just now',
+        deliveryDate: subjectObj.turnaround,
+        summary: `Format: ${format}. Full question: ${question}`,
+        reportContent: null
+      });
+
+      renderClientDashboard();
+      document.getElementById('generatedOrderId').textContent = newOrderId;
+      document.getElementById('customRequestForm').classList.add('hidden');
+      document.getElementById('requestConfirmationBox').classList.remove('hidden');
+      document.getElementById('reqQuestionInput').value = '';
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. AI CLIENT SUPPORT CHATBOT (GEMINI API + SMART FALLBACK)
+    // -----------------------------------------------------------------------
+    const chatHistory = [];
+
+    function toggleChatWidget(forceState) {
+      const panel = document.getElementById('chatWidgetPanel');
+      if (typeof forceState === 'boolean') {
+        panel.classList.toggle('hidden', !forceState);
+      } else {
+        panel.classList.toggle('hidden');
+      }
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('chatInputField').focus();
+      }
+    }
+
+    function sendQuickChat(text) {
+      const input = document.getElementById('chatInputField');
+      input.value = text;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInputField');
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      input.value = '';
+      appendChatMessage('user', userText);
+      const typingId = appendTypingIndicator();
+
+      try {
+        const reply = await fetchGeminiConciergeReply(userText);
+        removeTypingIndicator(typingId);
+        appendChatMessage('bot', reply);
+      } catch (err) {
+        removeTypingIndicator(typingId);
+        appendChatMessage('bot', generateLocalConciergeFallback(userText));
+      }
+    }
+
+    function appendChatMessage(sender, text) {
+      const container = document.getElementById('chatMessagesContainer');
+      const wrapper = document.createElement('div');
+      const escaped = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br/>');
+
+      if (sender === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+          <div class="max-w-[82%] p-3.5 rounded-2xl rounded-tr-none bg-cream-50 text-forest-950 font-medium text-xs sm:text-sm leading-relaxed shadow-sm">
+            ${escaped}
+          </div>
+        `;
+      } else {
+        wrapper.className = 'flex items-start gap-2.5';
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-forest-700 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">Z</div>
+          <div class="max-w-[84%] p-3.5 rounded-2xl rounded-tl-none bg-forest-850 border border-emerald-800/50 text-cream-100 text-xs sm:text-sm leading-relaxed">
+            ${escaped}
+          </div>
+        `;
+      }
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendTypingIndicator() {
+      const container = document.getElementById('chatMessagesContainer');
+      const id = 'typing-' + Date.now();
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = 'flex items-start gap-2.5';
+      div.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-forest-700 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0">Z</div>
+        <div class="px-4 py-3 rounded-2xl rounded-tl-none bg-forest-850 border border-emerald-800/50 flex items-center gap-1.5">
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function removeTypingIndicator(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    async function fetchGeminiConciergeReply(userQuery) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const subjectNames = SUBJECTS_DATA.map(s => s.title).join(', ');
+      const systemPrompt = `You are the ZenClub Think Tank Client Support & Research Concierge.
+Be concise, authoritative, helpful, and executive in tone (max 3-4 short sentences).
+ZenClub Think Tank slogan: "We complete your request at the cost of 0$". All research briefs are completed at 0$ cost.
+Official contact email for sending requests directly: zenclubhub@gmail.com.
+ZenClub Think Tank offers bespoke research across 17 subjects: ${subjectNames}.
+Turnaround times: 24-48 hours for Rapid Situation Briefs and National news research; 48-96 hours for Deep-Dive Sector Dossiers and Legal/Technical briefs.
+Clients can click "Client Login" (or One-Click Demo Access) to read completed reports and track live orders using Order IDs like ZEN-2026-841 or ZEN-2026-859.`;
+
+      chatHistory.push({ role: 'user', parts: [{ text: userQuery }] });
+
+      const payload = {
+        contents: chatHistory,
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            chatHistory.push({ role: 'model', parts: [{ text }] });
+            return text;
+          }
+        }
+        await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+      }
+      throw new Error('Fallback triggered');
+    }
+
+    function generateLocalConciergeFallback(q) {
+      const lower = q.toLowerCase();
+      if (lower.includes('0$') || lower.includes('cost') || lower.includes('price') || lower.includes('free')) {
+        return 'At **ZenClub Think Tank**, our core promise is simple: **We complete your request at the cost of 0$**. You can submit a brief directly on the site or email **zenclubhub@gmail.com**.';
+      }
+      if (lower.includes('email') || lower.includes('gmail') || lower.includes('send')) {
+        return 'You can send your research request directly to **zenclubhub@gmail.com** or click **Request this research** on any topic to auto-fill an email draft with your question.';
+      }
+      if (lower.includes('ai') || lower.includes('chip') || lower.includes('tech')) {
+        return 'Our **Technology & AI policy** track covers semiconductor export controls, compute governance, and data sovereignty, typically delivered within **48–72 hours** at **0$** cost.';
+      }
+      if (lower.includes('track') || lower.includes('order') || lower.includes('login') || lower.includes('report')) {
+        return 'Click **Client Login** in the top bar (or open **Menu → Live Order Tracking**) to inspect milestone progress by Order ID (such as **ZEN-2026-859**) and read completed reports.';
+      }
+      return 'Welcome to **ZenClub Think Tank** — *We complete your request at the cost of 0$*. Explore our 17 subjects or send your research question directly to **zenclubhub@gmail.com**.';
+    }
+  </script>
 </body>
 </html>
+```
