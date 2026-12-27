@@ -7,33 +7,25 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Newsreader', 'Georgia', 'serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
           },
           colors: {
-            forest: {
-              950: '#081512',
-              900: '#0c1f1b',
-              850: '#102722',
-              800: '#15322b',
-              700: '#1c443b',
-              600: '#24584c',
-            },
-            cream: {
-              50: '#f7f9f8',
-              100: '#e9efed',
-              200: '#cedad6',
-              300: '#a3b8b2',
-            },
-            gold: {
-              400: '#e4b963',
-              500: '#d4a345',
+            zen: {
+              bg: '#0d1a14',
+              surface: '#13251d',
+              elevated: '#1a3328',
+              border: '#244738',
+              gold: '#d4af37',
+              goldLight: '#e6c65c',
+              text: '#e8f0ec',
+              muted: '#9bb3a7',
             }
           }
         }
@@ -42,40 +34,31 @@
   </script>
   <style>
     body {
-      background-color: #0c1f1b;
-      color: #f7f9f8;
+      background-color: #0d1a14;
+      color: #e8f0ec;
       font-family: 'Inter', system-ui, sans-serif;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #081512;
+      background: #0d1a14;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1c443b;
+      background: #244738;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #24584c;
+      background: #d4af37;
     }
 
-    /* Pill transitions */
     .subject-pill {
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .subject-pill:hover {
       transform: translateY(-1px);
-    }
-
-    /* Drawer backdrop blur */
-    .glass-panel {
-      background: rgba(16, 39, 34, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
 
     @keyframes pulseDot {
@@ -87,65 +70,72 @@
     .typing-dot:nth-child(3) { animation: pulseDot 1.2s infinite 0.4s; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#d4af37]/30 selection:text-white">
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 border-b border-emerald-800/40 bg-forest-900/95 backdrop-blur-md">
-    <!-- Top Contact & Slogan Ribbon -->
-    <div class="bg-forest-950/90 border-b border-emerald-800/30 px-4 sm:px-6 py-1.5">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
-        <span class="text-gold-400 font-semibold tracking-wide">
-          We complete your request at the cost of 0$
+  <!-- ===================================================================== -->
+  <!-- 1. TOP ANNOUNCEMENT BANNER                                            -->
+  <!-- ===================================================================== -->
+  <div class="bg-[#09130f] border-b border-zen-border px-4 sm:px-6 py-2 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 text-zen-gold font-semibold">
+        <span class="w-1.5 h-1.5 rounded-full bg-zen-gold inline-block"></span>
+        <span>We complete your request at the cost of 0$</span>
+        <span class="hidden sm:inline text-zen-muted font-normal">&bull;</span>
+        <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="text-zen-text hover:text-zen-gold underline decoration-zen-border underline-offset-2 transition">
+          Direct Requests: zenclubhub@gmail.com
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="backendStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zen-surface border border-zen-border text-[11px] text-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Cloud Sync Ready
         </span>
-        <div class="flex items-center gap-3 text-cream-200">
-          <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="hover:text-white underline underline-offset-2 decoration-emerald-600 transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span>zenclubhub@gmail.com</span>
-          </a>
-          <button onclick="copyOfficialEmail()" class="px-2 py-0.5 rounded-md bg-forest-800 hover:bg-forest-700 text-cream-100 border border-emerald-700/40 text-[10px] font-medium transition">
-            Copy Email
-          </button>
-        </div>
+        <button id="copyTopEmailBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zen-elevated hover:bg-zen-border text-zen-text border border-zen-border text-[11px] font-medium transition cursor-pointer">
+          Copy Email
+        </button>
       </div>
     </div>
+  </div>
 
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY HEADER (z-30)                                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 border-b border-zen-border bg-[#0d1a14]/95 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <a href="#home" onclick="navigateToView('home')" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-forest-700 border border-emerald-500/30 flex items-center justify-center shadow-inner group-hover:border-gold-400/60 transition">
-          <svg class="w-5 h-5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <!-- Brand Mark -->
+      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-zen-elevated border border-zen-gold/40 flex items-center justify-center shadow-inner group-hover:border-zen-gold transition">
+          <svg class="w-5 h-5 text-zen-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
           </svg>
         </div>
         <div>
-          <span class="font-bold text-base sm:text-lg tracking-tight text-white block leading-none">ZenClub Think Tank</span>
-          <span class="text-[11px] uppercase tracking-widest text-cream-300/80 hidden sm:block mt-1">Intelligence &amp; Research</span>
+          <span class="font-serif font-bold text-base sm:text-lg tracking-tight text-zen-text block leading-none">ZenClub Think Tank</span>
+          <span class="text-[11px] uppercase tracking-widest text-zen-muted hidden sm:block mt-1">Policy, Geopolitics &amp; Intelligence</span>
         </div>
       </a>
 
-      <!-- Right Action Controls -->
+      <!-- Right Header Controls -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Quick Order Track Button -->
-        <button onclick="navigateToView('portal', 'tracking')" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium text-cream-100 bg-forest-850 hover:bg-forest-800 border border-emerald-700/40 transition">
-          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Quick Track Order Shortcut -->
+        <button id="headerTrackOrderBtn" type="button" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium text-zen-text bg-zen-surface hover:bg-zen-elevated border border-zen-border transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-zen-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
           </svg>
-          Track Order
+          <span>Track Order</span>
         </button>
 
-        <!-- Client Login / Dashboard Button -->
-        <button id="headerAuthBtn" onclick="navigateToView('portal')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-forest-950 hover:bg-white shadow-sm transition">
-          <svg class="w-4 h-4 text-forest-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Client Login / Active User Pill Button -->
+        <button id="headerClientLoginBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-zen-text text-zen-bg hover:bg-white shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4 text-zen-bg shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
-          <span id="headerAuthLabel">Client Login</span>
+          <span id="headerClientLoginLabel" class="truncate max-w-[140px] sm:max-w-[200px]">Client Login</span>
         </button>
 
-        <!-- Dedicated Separate Menu Button -->
-        <button onclick="toggleMenuDrawer(true)" aria-label="Open All Website Options Menu" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-forest-700 hover:bg-forest-600 border border-emerald-500/40 shadow-sm transition">
-          <svg class="w-4 h-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <!-- Separate Menu Button -->
+        <button id="headerMenuBtn" type="button" aria-label="Open All Website Options Menu" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-zen-text bg-zen-elevated hover:bg-zen-border border border-zen-gold/40 shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4 text-zen-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
           </svg>
           <span>Menu</span>
@@ -154,16 +144,18 @@
     </div>
   </header>
 
-  <!-- Separate Slide-Out Directory Menu Drawer (All Options Available in Website) -->
-  <div id="menuDrawerOverlay" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleMenuDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"></div>
-    <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-forest-900 border-l border-emerald-700/40 shadow-2xl flex flex-col z-10 overflow-y-auto">
-      <div class="p-6 border-b border-emerald-800/50 flex items-center justify-between">
+  <!-- ===================================================================== -->
+  <!-- 3. SLIDE-OUT NAVIGATION MENU DRAWER (z-40)                            -->
+  <!-- ===================================================================== -->
+  <div id="menuDrawerOverlay" class="fixed inset-0 z-40 hidden" aria-hidden="true">
+    <div id="menuDrawerBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity cursor-pointer"></div>
+    <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-zen-surface border-l border-zen-border shadow-2xl flex flex-col z-10 overflow-y-auto">
+      <div class="p-6 border-b border-zen-border flex items-center justify-between">
         <div>
-          <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Platform Directory</p>
-          <h2 class="text-xl font-bold text-white mt-0.5">All Website Options</h2>
+          <p class="text-xs uppercase tracking-widest text-zen-gold font-semibold">Navigation Directory</p>
+          <h2 class="text-xl font-serif font-bold text-zen-text mt-0.5">All Website Options</h2>
         </div>
-        <button onclick="toggleMenuDrawer(false)" class="p-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 transition" aria-label="Close Menu">
+        <button id="closeMenuDrawerBtn" type="button" class="p-2.5 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text transition cursor-pointer" aria-label="Close Menu">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -171,211 +163,204 @@
       </div>
 
       <div class="p-6 space-y-6 flex-1">
-        <!-- Section 1: Research & Discovery -->
+        <!-- Directory Group 1 -->
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-cream-300/70 mb-3">Research &amp; Discovery</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zen-muted mb-3">Research &amp; Discovery</h3>
           <div class="space-y-2">
-            <button onclick="menuNavigate('home', 'top')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
-              <div class="p-2 rounded-xl bg-forest-700 text-gold-400 group-hover:scale-105 transition">
+            <button type="button" data-menu-action="home-top" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-zen-gold shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Home &amp; Practice Overview</div>
-                <div class="text-xs text-cream-300 mt-0.5">Capabilities, constitutional &amp; market impact briefs</div>
+                <div class="font-semibold text-zen-text text-sm">Practice Overview</div>
+                <div class="text-xs text-zen-muted mt-0.5">Mission, capabilities, and $0 research model</div>
               </div>
             </button>
 
-            <button onclick="menuNavigate('home', 'subject-explorer')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
-              <div class="p-2 rounded-xl bg-forest-700 text-emerald-300 group-hover:scale-105 transition">
+            <button type="button" data-menu-action="home-explorer" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-emerald-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm flex items-center gap-2">
-                  Interactive Subject Explorer
+                <div class="font-semibold text-zen-text text-sm flex items-center gap-2">
+                  17-Topic Interactive Subject Explorer
                   <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">17 Topics</span>
                 </div>
-                <div class="text-xs text-cream-300 mt-0.5">Explore sample research questions across 17 domains</div>
+                <div class="text-xs text-zen-muted mt-0.5">Explore sample questions across 17 specialized domains</div>
               </div>
             </button>
 
-            <button onclick="menuNavigate('home', 'methodology')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
-              <div class="p-2 rounded-xl bg-forest-700 text-sky-300 group-hover:scale-105 transition">
+            <button type="button" data-menu-action="home-standards" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-sky-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Research Standards &amp; Turnaround</div>
-                <div class="text-xs text-cream-300 mt-0.5">How our analysts verify primary sources and data</div>
+                <div class="font-semibold text-zen-text text-sm">Research Standards &amp; Workflow</div>
+                <div class="text-xs text-zen-muted mt-0.5">Primary-source verification &amp; turnaround timelines</div>
               </div>
             </button>
           </div>
         </div>
 
-        <!-- Section 2: Client Workspace & Orders -->
+        <!-- Directory Group 2 -->
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-cream-300/70 mb-3">Client Workspace &amp; Reports</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zen-muted mb-3">Client Workspace &amp; Reports</h3>
           <div class="space-y-2">
-            <button onclick="menuNavigate('portal', 'login')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
-              <div class="p-2 rounded-xl bg-forest-700 text-gold-400 group-hover:scale-105 transition">
+            <button type="button" data-menu-action="portal-auth" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-zen-gold shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Client Sign In / Account Portal</div>
-                <div class="text-xs text-cream-300 mt-0.5">Access your dedicated client workspace</div>
+                <div class="font-semibold text-zen-text text-sm">Client Portal &amp; Sign In</div>
+                <div class="text-xs text-zen-muted mt-0.5">Sign in, create an account, or use One-Click Demo</div>
               </div>
             </button>
 
-            <button onclick="menuNavigate('portal', 'reports')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
-              <div class="p-2 rounded-xl bg-forest-700 text-purple-300 group-hover:scale-105 transition">
+            <button type="button" data-menu-action="portal-reports" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-purple-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Read Commissioned Reports</div>
-                <div class="text-xs text-cream-300 mt-0.5">Open completed intelligence briefs &amp; executive memos</div>
+                <div class="font-semibold text-zen-text text-sm">Commissioned Reports Library</div>
+                <div class="text-xs text-zen-muted mt-0.5">Read and download completed executive briefs</div>
               </div>
             </button>
 
-            <button onclick="menuNavigate('portal', 'tracking')" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition group">
-              <div class="p-2 rounded-xl bg-forest-700 text-amber-300 group-hover:scale-105 transition">
+            <button type="button" data-menu-action="portal-orders" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-amber-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Live Order Tracking</div>
-                <div class="text-xs text-cream-300 mt-0.5">Check real-time research milestones by Order ID</div>
+                <div class="font-semibold text-zen-text text-sm">Live Order Tracking</div>
+                <div class="text-xs text-zen-muted mt-0.5">Track progress stages by Order Reference ID</div>
               </div>
             </button>
           </div>
         </div>
 
-        <!-- Section 3: Direct Actions -->
+        <!-- Directory Group 3 -->
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-cream-300/70 mb-3">Commission &amp; Support</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zen-muted mb-3">Direct Commission &amp; Concierge</h3>
           <div class="space-y-2">
-            <button onclick="toggleMenuDrawer(false); openRequestModal();" class="w-full text-left p-3.5 rounded-2xl bg-forest-700/80 hover:bg-forest-700 border border-emerald-500/40 flex items-start gap-3.5 transition">
-              <div class="p-2 rounded-xl bg-cream-50 text-forest-950">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+            <button type="button" data-menu-action="email-composer" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-elevated hover:bg-zen-border border border-zen-gold/40 flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-text text-zen-bg shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Request Custom Research (0$)</div>
-                <div class="text-xs text-cream-100 mt-0.5">We complete your request at the cost of 0$</div>
+                <div class="font-semibold text-zen-text text-sm">Direct Email Request Composer (0$)</div>
+                <div class="text-xs text-zen-gold mt-0.5">Send directly to zenclubhub@gmail.com</div>
               </div>
             </button>
 
-            <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition">
-              <div class="p-2 rounded-xl bg-forest-700 text-gold-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-              </div>
-              <div>
-                <div class="font-semibold text-white text-sm">Send Request via Email</div>
-                <div class="text-xs text-gold-400 mt-0.5">zenclubhub@gmail.com</div>
-              </div>
-            </a>
-
-            <button onclick="toggleMenuDrawer(false); toggleChatWidget(true);" class="w-full text-left p-3.5 rounded-2xl bg-forest-850 hover:bg-forest-800 border border-emerald-800/40 flex items-start gap-3.5 transition">
-              <div class="p-2 rounded-xl bg-forest-700 text-emerald-300">
+            <button type="button" data-menu-action="open-chatbot" class="menu-nav-btn w-full text-left p-3.5 rounded-2xl bg-zen-bg/60 hover:bg-zen-elevated border border-zen-border flex items-start gap-3.5 transition cursor-pointer">
+              <div class="p-2 rounded-xl bg-zen-elevated text-emerald-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
               </div>
               <div>
-                <div class="font-semibold text-white text-sm">Ask Client Support Chatbot</div>
-                <div class="text-xs text-cream-300 mt-0.5">Get instant answers on scope, citations, and process</div>
+                <div class="font-semibold text-zen-text text-sm">AI Client Support Concierge</div>
+                <div class="text-xs text-zen-muted mt-0.5">Ask questions about pricing, topics, or order status</div>
               </div>
             </button>
           </div>
         </div>
       </div>
 
-      <div class="p-5 border-t border-emerald-800/40 bg-forest-950/60 text-xs text-cream-300 flex items-center justify-between">
+      <div class="p-5 border-t border-zen-border bg-zen-bg/80 text-xs text-zen-muted flex items-center justify-between">
         <span>ZenClub Think Tank</span>
-        <span class="text-emerald-400 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Analysts Online
-        </span>
+        <span class="text-zen-gold font-medium">Cost: 0$</span>
       </div>
     </aside>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: MAIN PUBLIC RESEARCH WEBSITE (HOME + SUBJECT EXPLORER)        -->
+  <!-- MAIN PUBLIC CONTENT                                                   -->
   <!-- ===================================================================== -->
-  <main id="homeView" class="flex-1">
-    <!-- Hero & Core Pillars Section -->
+  <main class="flex-1">
+    <!-- 4. HERO SECTION -->
     <section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10">
       <div class="max-w-3xl">
         <div class="flex flex-wrap items-center gap-2.5 mb-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-850 border border-gold-400/40 text-xs font-semibold text-gold-400 shadow-sm">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zen-surface border border-zen-gold/50 text-xs font-semibold text-zen-gold shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-zen-gold"></span>
             We complete your request at the cost of 0$
-          </div>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-850 border border-emerald-700/40 text-xs font-medium text-cream-200">
+          </span>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zen-surface border border-zen-border text-xs font-medium text-zen-muted">
             ZenClub Think Tank
-          </div>
+          </span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-zen-text leading-[1.18]">
           Rigorous, decision-ready research tailored to your exact question.
         </h1>
-        <p class="mt-4 text-base sm:text-lg text-cream-200 leading-relaxed">
-          From comparative constitutional and legal developments to small-business impact assessments and maritime chokepoints, ZenClub Think Tank delivers primary-sourced briefs on demand. <strong class="text-white">We complete your request at the cost of 0$.</strong>
+
+        <p class="mt-4 text-base sm:text-lg text-zen-muted leading-relaxed">
+          From comparative constitutional developments to maritime trade chokepoints and AI governance, ZenClub Think Tank delivers primary-sourced briefs on demand. <strong class="text-zen-text">We complete your request at the cost of 0$.</strong>
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3">
-          <button onclick="openRequestModal()" class="px-6 py-3 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm shadow-md transition">
-            Commission a Brief (0$)
+          <button id="heroEmailRequestBtn" type="button" class="px-6 py-3.5 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-sm shadow-lg transition inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Email Request to zenclubhub@gmail.com</span>
           </button>
-          <a href="mailto:zenclubhub@gmail.com?subject=Research%20Request%20-%20ZenClub%20Think%20Tank" class="px-5 py-3 rounded-full bg-forest-850 hover:bg-forest-800 text-gold-400 border border-gold-400/40 font-semibold text-sm transition inline-flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            Email zenclubhub@gmail.com
-          </a>
-          <a href="#subject-explorer" class="px-5 py-3 rounded-full bg-forest-850 hover:bg-forest-800 text-white border border-emerald-700/50 font-medium text-sm transition">
-            Explore 17 Subjects
-          </a>
+
+          <button id="heroClientPortalBtn" type="button" class="px-6 py-3.5 rounded-full bg-zen-surface hover:bg-zen-elevated text-zen-text border border-zen-border font-semibold text-sm transition inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-zen-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Open Client Portal &amp; Reports</span>
+          </button>
         </div>
       </div>
 
-      <!-- Featured Practice Cards (Echoing the Top Cards from Screenshot) -->
+      <!-- Practice Overview Pillars -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
-          <p class="text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1.5">Legal &amp; Institutional</p>
-          <p class="text-sm text-cream-100 leading-relaxed">Comparative constitutional and legal developments across global jurisdictions.</p>
+        <div class="p-5 rounded-2xl bg-zen-surface border border-zen-border hover:border-zen-gold/40 transition">
+          <p class="text-xs font-semibold uppercase tracking-wider text-zen-gold mb-1.5">Legal &amp; Constitutional</p>
+          <p class="text-sm text-zen-text leading-relaxed">Comparative constitutional and legal developments across global jurisdictions.</p>
         </div>
-        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+        <div class="p-5 rounded-2xl bg-zen-surface border border-zen-border hover:border-zen-gold/40 transition">
           <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">Enterprise &amp; Trade</p>
-          <p class="text-sm text-cream-100 leading-relaxed">Small-business impact assessments, tariff modeling, and supply chain resilience.</p>
+          <p class="text-sm text-zen-text leading-relaxed">Small-business impact assessments, tariff modeling, and supply chain resilience.</p>
         </div>
-        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+        <div class="p-5 rounded-2xl bg-zen-surface border border-zen-border hover:border-zen-gold/40 transition">
           <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Strategic &amp; Tech</p>
-          <p class="text-sm text-cream-100 leading-relaxed">AI governance, semiconductor diplomacy, and defense doctrine evaluations.</p>
+          <p class="text-sm text-zen-text leading-relaxed">AI governance, semiconductor diplomacy, and defense doctrine evaluations.</p>
         </div>
-        <div class="p-5 rounded-2xl bg-forest-850/90 border border-emerald-800/40 hover:border-emerald-600/50 transition">
+        <div class="p-5 rounded-2xl bg-zen-surface border border-zen-border hover:border-zen-gold/40 transition">
           <p class="text-xs font-semibold uppercase tracking-wider text-purple-400 mb-1.5">Climate &amp; Society</p>
-          <p class="text-sm text-cream-100 leading-relaxed">Energy transition infrastructure, critical minerals, and demographic shifts.</p>
+          <p class="text-sm text-zen-text leading-relaxed">Energy transition infrastructure, critical minerals, and demographic shifts.</p>
         </div>
       </div>
 
-      <hr class="border-emerald-800/40 mt-12" />
+      <hr class="border-zen-border mt-12" />
     </section>
 
     <!-- =================================================================== -->
-    <!-- INTERACTIVE SUBJECT EXPLORER (ALL 17 TOPICS)                        -->
+    <!-- 5. INTERACTIVE SUBJECT EXPLORER (17 TOPICS + CATEGORY FILTERS)      -->
     <!-- =================================================================== -->
     <section id="subject-explorer" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Interactive Subject Explorer</h2>
-          <p class="mt-2.5 text-sm sm:text-base text-cream-200 max-w-2xl">
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-zen-text">Interactive Subject Explorer</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-zen-muted max-w-2xl">
             Select any subject below to view sample research questions and start a request:
           </p>
         </div>
 
-        <!-- Category Filter Tabs for Clean Mobile & Desktop Navigation -->
-        <div class="flex flex-wrap gap-1.5 bg-forest-950/70 p-1.5 rounded-2xl border border-emerald-800/40 self-start">
-          <button onclick="filterSubjects('all')" data-filter="all" class="filter-tab active px-3 py-1.5 rounded-xl text-xs font-semibold bg-forest-700 text-white transition">
+        <!-- Category Filter Tabs -->
+        <div id="categoryFilterBar" class="flex flex-wrap gap-1.5 bg-zen-surface p-1.5 rounded-2xl border border-zen-border self-start">
+          <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-zen-elevated text-zen-gold border border-zen-gold/30 transition cursor-pointer">
             All (17)
           </button>
-          <button onclick="filterSubjects('core')" data-filter="core" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">
+          <button type="button" data-filter="core" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer">
             Core &amp; Humanities
           </button>
-          <button onclick="filterSubjects('policy')" data-filter="policy" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">
+          <button type="button" data-filter="policy" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer">
             Law, Policy &amp; Society
           </button>
-          <button onclick="filterSubjects('tech')" data-filter="tech" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">
+          <button type="button" data-filter="tech" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer">
             Tech, Security &amp; Trade
           </button>
         </div>
@@ -383,43 +368,43 @@
 
       <!-- Subject Pills Container -->
       <div id="subjectPillsGrid" class="flex flex-wrap gap-2.5 sm:gap-3 mb-7">
-        <!-- Populated dynamically by JavaScript -->
+        <!-- Populated dynamically via JS -->
       </div>
 
-      <!-- Active Subject Detail Card (Matches the Teal Highlight Card in Screenshot) -->
-      <div id="activeSubjectCard" class="rounded-3xl bg-forest-700/85 border border-emerald-500/30 p-6 sm:p-9 shadow-xl transition-all duration-300">
+      <!-- Active Subject Highlight Panel -->
+      <div id="activeSubjectCard" class="rounded-3xl bg-zen-elevated border border-zen-gold/30 p-6 sm:p-9 shadow-xl transition-all duration-300">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-3xl">
             <div class="flex flex-wrap items-center gap-2.5 mb-3">
-              <span id="activeSubjectBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-forest-900/70 text-gold-400 border border-gold-400/20">
-                Core Discipline
+              <span id="activeSubjectBadge" class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-zen-bg/80 text-zen-gold border border-zen-gold/30">
+                Core &amp; Humanities
               </span>
-              <span id="activeSubjectTurnaround" class="text-xs text-cream-200">
-                Typical turnaround: 48–72 hours
+              <span id="activeSubjectTurnaround" class="text-xs text-zen-muted">
+                Typical turnaround: 48–72 hours &bull; Cost: 0$
               </span>
             </div>
 
-            <h3 id="activeSubjectTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h3 id="activeSubjectTitle" class="font-serif text-2xl sm:text-3xl font-bold text-zen-text tracking-tight">
               Geopolitics research
             </h3>
 
-            <p id="activeSubjectDesc" class="mt-3 text-base sm:text-lg text-cream-100 leading-relaxed">
+            <p id="activeSubjectDesc" class="mt-3 text-base sm:text-lg text-zen-text/90 leading-relaxed">
               How location, power and resources drive relations between countries.
             </p>
 
-            <div class="mt-5 p-4 rounded-2xl bg-forest-900/55 border border-emerald-400/15">
-              <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Sample Research Question</p>
-              <p id="activeSubjectExample" class="text-base sm:text-lg text-white font-serif italic">
+            <div class="mt-5 p-4 rounded-2xl bg-zen-bg/70 border border-zen-border">
+              <p class="text-xs uppercase tracking-wider text-zen-gold font-semibold mb-1">Sample Research Question</p>
+              <p id="activeSubjectExample" class="text-base sm:text-lg text-zen-text font-serif italic">
                 For example: Why do narrow sea routes matter so much to world trade?
               </p>
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
-            <button id="requestSubjectBtn" onclick="requestCurrentSubject()" class="px-7 py-3.5 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.99] transition text-center">
+            <button id="requestThisResearchBtn" type="button" class="px-7 py-3.5 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-sm sm:text-base shadow-lg hover:scale-[1.01] active:scale-[0.99] transition text-center cursor-pointer">
               Request this research
             </button>
-            <button onclick="askBotAboutCurrentSubject()" class="px-5 py-2.5 rounded-full bg-forest-900/70 hover:bg-forest-900 text-cream-100 border border-emerald-400/25 text-xs font-medium transition text-center">
+            <button id="askAiAboutTopicBtn" type="button" class="px-5 py-2.5 rounded-full bg-zen-surface hover:bg-zen-bg text-zen-text border border-zen-border text-xs font-medium transition text-center cursor-pointer">
               Ask AI Assistant about this topic
             </button>
           </div>
@@ -427,32 +412,34 @@
       </div>
     </section>
 
-    <!-- How It Works / Methodology Section -->
-    <section id="methodology" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-      <div class="rounded-3xl bg-forest-850/70 border border-emerald-800/40 p-6 sm:p-10">
+    <!-- Research Standards & Workflow Section -->
+    <section id="standards" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="rounded-3xl bg-zen-surface border border-zen-border p-6 sm:p-10">
         <div class="max-w-2xl mb-8">
-          <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Client Workflow</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">From Research Question to Verified Brief</h2>
-          <p class="text-sm sm:text-base text-cream-200 mt-2">Every commission is assigned an Order ID for real-time milestone tracking and delivered straight to your Client Portal.</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-zen-gold">Research Standards &amp; Client Workflow</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-zen-text mt-1">From Email Question to Verified Executive Brief</h2>
+          <p class="text-sm sm:text-base text-zen-muted mt-2">
+            Every request is completed at <strong class="text-zen-text">0$ cost</strong>, assigned a unique Reference ID, and published to your Client Portal upon completion.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-5 rounded-2xl bg-forest-900/80 border border-emerald-800/40">
-            <div class="w-8 h-8 rounded-full bg-forest-700 text-gold-400 font-bold text-sm flex items-center justify-center mb-4">1</div>
-            <h3 class="font-semibold text-white text-base">Direct Email Brief Submission</h3>
-            <p class="text-sm text-cream-300 mt-2 leading-relaxed">Select any of our 17 subjects, compose your research question, and send it directly to <strong class="text-gold-400">zenclubhub@gmail.com</strong> at 0$ cost.</p>
+          <div class="p-5 rounded-2xl bg-zen-bg/70 border border-zen-border">
+            <div class="w-8 h-8 rounded-full bg-zen-elevated text-zen-gold border border-zen-gold/40 font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="font-semibold text-zen-text text-base">Direct Email Request</h3>
+            <p class="text-sm text-zen-muted mt-2 leading-relaxed">Select any of our 17 subjects, pre-fill your research question, and send it directly to <strong class="text-zen-gold">zenclubhub@gmail.com</strong>.</p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-forest-900/80 border border-emerald-800/40">
-            <div class="w-8 h-8 rounded-full bg-forest-700 text-emerald-300 font-bold text-sm flex items-center justify-center mb-4">2</div>
-            <h3 class="font-semibold text-white text-base">Primary Source &amp; Data Synthesis</h3>
-            <p class="text-sm text-cream-300 mt-2 leading-relaxed">Analysts audit statutory records, trade datasets, historical archives, and regional reporting with full citations.</p>
+          <div class="p-5 rounded-2xl bg-zen-bg/70 border border-zen-border">
+            <div class="w-8 h-8 rounded-full bg-zen-elevated text-emerald-300 border border-emerald-500/30 font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="font-semibold text-zen-text text-base">Primary-Source Synthesis</h3>
+            <p class="text-sm text-zen-muted mt-2 leading-relaxed">Analysts cross-verify legislative records, trade datasets, historical archives, and regional intelligence with full citations.</p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-forest-900/80 border border-emerald-800/40">
-            <div class="w-8 h-8 rounded-full bg-forest-700 text-sky-300 font-bold text-sm flex items-center justify-center mb-4">3</div>
-            <h3 class="font-semibold text-white text-base">Client Portal Delivery</h3>
-            <p class="text-sm text-cream-300 mt-2 leading-relaxed">Log into your Client Portal anytime to inspect progress stages, read formatted executive reports, and export briefs.</p>
+          <div class="p-5 rounded-2xl bg-zen-bg/70 border border-zen-border">
+            <div class="w-8 h-8 rounded-full bg-zen-elevated text-sky-300 border border-sky-500/30 font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="font-semibold text-zen-text text-base">Client Portal Delivery</h3>
+            <p class="text-sm text-zen-muted mt-2 leading-relaxed">Sign into the Client Portal to track 4-stage research progress and read or download your published executive report.</p>
           </div>
         </div>
       </div>
@@ -460,187 +447,42 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: CLIENT LOGIN, ORDER TRACKING & REPORTS PORTAL                 -->
+  <!-- 6. DIRECT EMAIL REQUEST COMPOSER MODAL (z-50, EMAIL-ONLY)             -->
   <!-- ===================================================================== -->
-  <section id="portalView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <!-- Top Portal Breadcrumb & Switcher -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-emerald-800/40">
-      <div class="flex items-center gap-3">
-        <button onclick="navigateToView('home')" class="inline-flex items-center gap-1.5 text-xs font-medium text-cream-300 hover:text-white bg-forest-850 px-3.5 py-2 rounded-full border border-emerald-800/50 transition">
-          &larr; Back to Subject Explorer
-        </button>
-        <span class="text-cream-300/40">/</span>
-        <span class="text-sm font-semibold text-gold-400">Client Workspace</span>
-      </div>
-
-      <div id="portalLoggedInControls" class="hidden flex items-center gap-3">
-        <span id="loggedInUserBadge" class="text-xs text-cream-200 bg-forest-850 px-3.5 py-1.5 rounded-full border border-emerald-700/40">
-          Signed in as client@zenclub.org
-        </span>
-        <button onclick="logoutClient()" class="text-xs font-semibold text-rose-300 hover:text-rose-200 px-3.5 py-1.5 rounded-full bg-rose-950/50 border border-rose-800/40 transition">
-          Sign Out
-        </button>
-      </div>
-    </div>
-
-    <!-- SUB-PANEL A: LOGIN & QUICK PUBLIC ORDER LOOKUP (Shown when logged out) -->
-    <div id="clientAuthScreen" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <!-- Left: Client Login Card -->
-      <div class="lg:col-span-7 rounded-3xl bg-forest-850 border border-emerald-700/40 p-6 sm:p-9 shadow-xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-semibold mb-4">
-          ZenClub Think Tank &bull; Secure Client Portal
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Sign in to read reports &amp; track orders</h2>
-        <p class="text-sm text-cream-200 mt-2">
-          Access your commissioned research library, download executive summaries, and monitor analyst progress in real time.
-        </p>
-
-        <!-- Auth Mode Switcher -->
-        <div class="flex gap-2 mt-6 p-1 rounded-2xl bg-forest-950/70 border border-emerald-800/40 w-fit">
-          <button id="tabSignIn" onclick="switchAuthMode('signin')" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-forest-700 text-white transition">Client Sign In</button>
-          <button id="tabRegister" onclick="switchAuthMode('register')" class="px-4 py-1.5 rounded-xl text-xs font-medium text-cream-300 hover:text-white transition">Create Client Account</button>
-        </div>
-
-        <form id="clientLoginForm" onsubmit="handleClientLogin(event)" class="mt-6 space-y-4">
-          <div id="registerNameField" class="hidden">
-            <label class="block text-xs font-medium text-cream-200 mb-1.5">Full Name or Organization</label>
-            <input type="text" id="authNameInput" placeholder="e.g., Elena Vance — Meridian Advisory" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-cream-200 mb-1.5">Client Email Address</label>
-            <input type="email" id="authEmailInput" required value="client@zenclub-thinktank.com" placeholder="you@organization.com" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="block text-xs font-medium text-cream-200">Password / Access Key</label>
-              <span class="text-[11px] text-cream-300/70">Demo credentials pre-filled</span>
-            </div>
-            <input type="password" id="authPasswordInput" required value="ZenClub2026!" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
-          </div>
-
-          <div id="authMessage" class="hidden text-xs p-3 rounded-xl bg-rose-950/70 border border-rose-700/50 text-rose-200"></div>
-
-          <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <button type="submit" id="authSubmitBtn" class="flex-1 px-6 py-3.5 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-sm shadow-md transition">
-              Sign In to Client Portal
-            </button>
-            <button type="button" onclick="instantDemoLogin()" class="px-5 py-3.5 rounded-full bg-forest-700 hover:bg-forest-600 text-white border border-emerald-400/30 font-medium text-xs sm:text-sm transition">
-              One-Click Demo Access
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Right: Quick Guest Order Tracker Card -->
-      <div class="lg:col-span-5 rounded-3xl bg-forest-850/70 border border-emerald-800/40 p-6 sm:p-8">
-        <div class="flex items-center gap-2.5 text-gold-400 mb-3">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <span class="text-xs font-semibold uppercase tracking-wider">Quick Order Lookup</span>
-        </div>
-        <h3 class="text-xl font-bold text-white">Track an Order Without Signing In</h3>
-        <p class="text-xs sm:text-sm text-cream-300 mt-1.5 leading-relaxed">
-          Enter your ZenClub Order ID (try <code class="text-gold-400 bg-forest-950 px-1.5 py-0.5 rounded">ZEN-2026-841</code> or <code class="text-gold-400 bg-forest-950 px-1.5 py-0.5 rounded">ZEN-2026-859</code>) to inspect live research status.
-        </p>
-
-        <form onsubmit="lookupGuestOrder(event)" class="mt-5 space-y-3">
-          <input type="text" id="guestOrderIdInput" placeholder="e.g., ZEN-2026-859" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm uppercase tracking-wider placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
-          <button type="submit" class="w-full py-3 rounded-full bg-forest-700 hover:bg-forest-600 text-white font-semibold text-xs sm:text-sm border border-emerald-500/30 transition">
-            Check Order Progress
-          </button>
-        </form>
-
-        <!-- Guest Lookup Result Box -->
-        <div id="guestOrderResult" class="hidden mt-5 p-4 rounded-2xl bg-forest-900 border border-emerald-600/40 text-sm"></div>
-      </div>
-    </div>
-
-    <!-- SUB-PANEL B: AUTHENTICATED CLIENT DASHBOARD (Shown when logged in) -->
-    <div id="clientDashboardScreen" class="hidden space-y-8">
-      <!-- Welcome Banner & Dashboard Tabs -->
-      <div class="rounded-3xl bg-forest-850 border border-emerald-700/40 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Authenticated Client Workspace</p>
-          <h2 id="dashboardWelcomeTitle" class="text-2xl sm:text-3xl font-bold text-white mt-1">Welcome back, Meridian Advisory</h2>
-          <p class="text-sm text-cream-200 mt-1">You have <span class="text-emerald-300 font-semibold" id="completedCountLabel">2 completed reports</span> ready to read and <span class="text-amber-300 font-semibold" id="activeCountLabel">2 active orders</span> in research.</p>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button onclick="switchDashboardTab('reports')" id="dashTabReports" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-forest-950 transition">
-            Reports Library
-          </button>
-          <button onclick="switchDashboardTab('tracking')" id="dashTabTracking" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-forest-900 text-cream-100 border border-emerald-700/40 hover:bg-forest-800 transition">
-            Order Tracking
-          </button>
-          <button onclick="openRequestModal()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-forest-700 text-white border border-emerald-500/40 hover:bg-forest-600 transition">
-            + Email New Request
-          </button>
-        </div>
-      </div>
-
-      <!-- TAB 1: COMMISSIONED REPORTS LIBRARY -->
-      <div id="dashboardReportsSection" class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg sm:text-xl font-bold text-white">Published &amp; Commissioned Reports</h3>
-          <span class="text-xs text-cream-300">Click any brief to open full executive reader</span>
-        </div>
-
-        <div id="reportsListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- TAB 2: LIVE ORDER TRACKING -->
-      <div id="dashboardTrackingSection" class="hidden space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="text-lg sm:text-xl font-bold text-white">Active &amp; Completed Research Orders</h3>
-          <span class="text-xs text-emerald-300">Real-time analyst milestone sync enabled</span>
-        </div>
-
-        <div id="ordersTrackingList" class="space-y-4">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: DIRECT EMAIL REQUEST COMPOSER MODAL                          -->
-  <!-- ===================================================================== -->
-  <div id="requestResearchModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6">
-    <div onclick="closeRequestModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-forest-900 border border-emerald-600/40 p-6 sm:p-8 shadow-2xl">
+  <div id="emailRequestModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6" aria-hidden="true">
+    <div id="emailRequestBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-zen-surface border border-zen-gold/40 p-6 sm:p-8 shadow-2xl">
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">We complete your request at the cost of 0$</span>
-          <h3 class="text-2xl font-bold text-white mt-0.5">Email Your Research Request</h3>
-          <p class="text-xs text-cream-300 mt-1">All requests are sent directly to our official inbox: <a href="mailto:zenclubhub@gmail.com" class="text-gold-400 font-semibold underline">zenclubhub@gmail.com</a></p>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zen-gold">We complete your request at the cost of 0$</span>
+          <h3 class="font-serif text-2xl font-bold text-zen-text mt-0.5">Email Your Research Request</h3>
+          <p class="text-xs text-zen-muted mt-1">
+            Requests are sent directly to our official desk:
+            <a href="mailto:zenclubhub@gmail.com" class="text-zen-gold font-semibold underline">zenclubhub@gmail.com</a>
+          </p>
         </div>
-        <button onclick="closeRequestModal()" class="p-2 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 transition">
+        <button id="closeEmailModalBtn" type="button" class="p-2 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text transition cursor-pointer" aria-label="Close Email Composer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
-      <form id="customRequestForm" onsubmit="handleDirectEmailRequest(event)" class="space-y-4">
+      <form id="directEmailForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-cream-200 mb-1.5">Research Subject</label>
-          <select id="reqSubjectSelect" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm focus:outline-none focus:border-gold-400">
+          <label for="reqSubjectSelect" class="block text-xs font-medium text-zen-text mb-1.5">Research Topic (17 Disciplines)</label>
+          <select id="reqSubjectSelect" class="w-full px-4 py-3 rounded-xl bg-zen-bg border border-zen-border text-zen-text text-sm focus:outline-none focus:border-zen-gold">
             <!-- Populated dynamically with all 17 subjects -->
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-cream-200 mb-1.5">Primary Research Question / Brief Scope</label>
-          <textarea id="reqQuestionInput" rows="3" required placeholder="Describe the core policy, market, or geopolitical question you need answered..." class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400"></textarea>
+          <label for="reqQuestionInput" class="block text-xs font-medium text-zen-text mb-1.5">Research Question / Brief Scope</label>
+          <textarea id="reqQuestionInput" rows="3" required placeholder="Describe the core policy, market, or geopolitical question you need answered..." class="w-full px-4 py-3 rounded-xl bg-zen-bg border border-zen-border text-zen-text text-sm placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-medium text-cream-200 mb-1.5">Deliverable Format</label>
-            <select id="reqFormatSelect" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm focus:outline-none focus:border-gold-400">
+            <label for="reqFormatSelect" class="block text-xs font-medium text-zen-text mb-1.5">Deliverable Format</label>
+            <select id="reqFormatSelect" class="w-full px-4 py-3 rounded-xl bg-zen-bg border border-zen-border text-zen-text text-sm focus:outline-none focus:border-zen-gold">
               <option value="Executive Policy Memo (4–6 pages)">Executive Policy Memo (4–6 pages)</option>
               <option value="Deep-Dive Sector Dossier (12–18 pages)">Deep-Dive Sector Dossier (12–18 pages)</option>
               <option value="Rapid Situation Brief (48-hr turnaround)">Rapid Situation Brief (48-hr turnaround)</option>
@@ -648,87 +490,336 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-cream-200 mb-1.5">Your Name / Organization (Optional)</label>
-            <input type="text" id="reqSenderNameInput" placeholder="e.g., Alex Morgan — Horizon Research" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-emerald-700/50 text-white text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
+            <label for="reqSenderNameInput" class="block text-xs font-medium text-zen-text mb-1.5">Your Name / Organization (Optional)</label>
+            <input type="text" id="reqSenderNameInput" placeholder="e.g., Elena Vance — Meridian" class="w-full px-4 py-3 rounded-xl bg-zen-bg border border-zen-border text-zen-text text-sm placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold" />
           </div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-forest-950/70 border border-emerald-800/40 text-xs text-cream-300 leading-relaxed">
-          Clicking <strong class="text-white">Send Request to zenclubhub@gmail.com</strong> opens your email app with your formatted brief ready to send. Using Gmail in a browser? Use <strong class="text-gold-400">Copy Email Draft &amp; Address</strong> to paste it directly.
+        <div class="p-3.5 rounded-2xl bg-zen-bg/80 border border-zen-border text-xs text-zen-muted leading-relaxed">
+          Clicking <strong class="text-zen-text">Send via Email (zenclubhub@gmail.com)</strong> opens your email client pre-filled with your brief. If you use Gmail in a web browser, click <strong class="text-zen-gold">Copy Email Draft &amp; Address</strong> to paste it directly.
         </div>
 
         <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
-          <button type="button" onclick="copyEmailDraftAndAddress()" class="px-4 py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 border border-gold-400/40 font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition">
+          <button id="copyEmailDraftBtn" type="button" class="px-4 py-3 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-gold border border-zen-gold/40 font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
-            Copy Email Draft &amp; Address
+            <span>Copy Email Draft &amp; Address</span>
           </button>
-          <button type="submit" class="px-6 py-3 rounded-full bg-cream-50 hover:bg-white text-forest-950 font-semibold text-xs sm:text-sm shadow-md inline-flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4 text-forest-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            Send Request to zenclubhub@gmail.com
+
+          <button type="submit" class="px-6 py-3 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-xs sm:text-sm shadow-md inline-flex items-center justify-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            <span>Send via Email (zenclubhub@gmail.com)</span>
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toastBanner" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-forest-800 border border-gold-400/50 text-white text-xs font-medium shadow-xl text-center max-w-[90vw]">
-    Copied zenclubhub@gmail.com to clipboard
+  <!-- ===================================================================== -->
+  <!-- 7. CLIENT PORTAL MODAL (z-50: AUTH + ORDER TRACKER + REPORTS + ADMIN) -->
+  <!-- ===================================================================== -->
+  <div id="clientPortalModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-5" aria-hidden="true">
+    <div id="clientPortalBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-zen-surface border border-zen-border shadow-2xl flex flex-col">
+      <!-- Portal Top Bar -->
+      <div class="sticky top-0 z-20 px-5 sm:px-8 py-4 bg-zen-surface/95 backdrop-blur-md border-b border-zen-border flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-zen-elevated border border-zen-gold/40 flex items-center justify-center text-zen-gold font-serif font-bold text-sm">Z</div>
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-zen-text leading-tight">ZenClub Client Portal</h2>
+            <p class="text-[11px] text-zen-muted">Persistent Cloud Workspace &bull; Cost of all briefs: 0$</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="portalUserControls" class="hidden flex items-center gap-2">
+            <span id="portalUserEmailChip" class="text-xs text-zen-text bg-zen-bg px-3 py-1.5 rounded-full border border-zen-border truncate max-w-[180px]"></span>
+            <button id="portalSignOutBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-800/50 transition cursor-pointer">
+              Sign Out
+            </button>
+          </div>
+          <button id="closeClientPortalBtn" type="button" class="p-2 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text transition cursor-pointer" aria-label="Close Client Portal">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Portal Body -->
+      <div class="p-5 sm:p-8 flex-1">
+        <!-- A. LOGGED-OUT VIEW: FIREBASE AUTH + GUEST QUICK ORDER LOOKUP -->
+        <div id="portalAuthSection" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Left: Firebase Email/Password Login & Register -->
+          <div class="lg:col-span-7 rounded-2xl bg-zen-bg/70 border border-zen-border p-5 sm:p-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zen-elevated text-zen-gold text-xs font-semibold mb-3">
+              Firebase Client Authentication
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-zen-text">Sign in to read reports &amp; track orders</h3>
+            <p class="text-xs sm:text-sm text-zen-muted mt-1.5">
+              Access your commissioned research orders, read published executive briefs, or try the workspace instantly with One-Click Demo Access.
+            </p>
+
+            <!-- Sign In / Create Account Switcher -->
+            <div class="flex gap-2 mt-5 p-1 rounded-xl bg-zen-surface border border-zen-border w-fit">
+              <button id="authTabSignIn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-zen-elevated text-zen-gold transition cursor-pointer">
+                Sign In
+              </button>
+              <button id="authTabRegister" type="button" class="px-4 py-1.5 rounded-lg text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer">
+                Create Account
+              </button>
+            </div>
+
+            <form id="firebaseAuthForm" class="mt-5 space-y-4">
+              <div id="authRegisterNameGroup" class="hidden">
+                <label for="authFullNameInput" class="block text-xs font-medium text-zen-text mb-1">Full Name or Organization</label>
+                <input type="text" id="authFullNameInput" placeholder="e.g., Meridian Policy Group" class="w-full px-4 py-3 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-sm placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold" />
+              </div>
+
+              <div>
+                <label for="authEmailInput" class="block text-xs font-medium text-zen-text mb-1">Email Address</label>
+                <input type="email" id="authEmailInput" required placeholder="client@organization.com" class="w-full px-4 py-3 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-sm placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold" />
+              </div>
+
+              <div>
+                <label for="authPasswordInput" class="block text-xs font-medium text-zen-text mb-1">Password (min. 6 characters)</label>
+                <input type="password" id="authPasswordInput" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-sm placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold" />
+              </div>
+
+              <div id="authFeedbackBox" class="hidden text-xs p-3 rounded-xl bg-rose-950/70 border border-rose-700/60 text-rose-200"></div>
+
+              <div class="pt-1 flex flex-col sm:flex-row gap-3">
+                <button id="authSubmitBtn" type="submit" class="flex-1 px-6 py-3 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+                  Sign In to Client Portal
+                </button>
+                <button id="oneClickDemoBtn" type="button" class="px-5 py-3 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text border border-zen-gold/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                  One-Click Demo Client Login
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Public Quick Order Status Lookup -->
+          <div class="lg:col-span-5 rounded-2xl bg-zen-bg/70 border border-zen-border p-5 sm:p-7">
+            <div class="flex items-center gap-2 text-zen-gold mb-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span class="text-xs font-semibold uppercase tracking-wider">Quick Order Status Lookup</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-zen-text">Track Order by Reference ID</h3>
+            <p class="text-xs text-zen-muted mt-1.5 leading-relaxed">
+              Enter your ZenClub Order ID (e.g., <code class="text-zen-gold bg-zen-surface px-1.5 py-0.5 rounded">ZEN-2026-841</code> or <code class="text-zen-gold bg-zen-surface px-1.5 py-0.5 rounded">ZEN-2026-859</code>) to view live progress stages.
+            </p>
+
+            <form id="guestOrderLookupForm" class="mt-4 space-y-3">
+              <input type="text" id="guestOrderInput" placeholder="e.g., ZEN-2026-859" class="w-full px-4 py-3 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-sm uppercase tracking-wider placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold" />
+              <button type="submit" class="w-full py-2.5 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text font-semibold text-xs border border-zen-border transition cursor-pointer">
+                Check Order Status
+              </button>
+            </form>
+
+            <div id="guestOrderResultBox" class="hidden mt-4 p-4 rounded-xl bg-zen-surface border border-zen-gold/30 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- B. LOGGED-IN VIEW: AUTHENTICATED DASHBOARD -->
+        <div id="portalDashboardSection" class="hidden space-y-6">
+          <!-- Client Header Banner -->
+          <div class="rounded-2xl bg-zen-bg/80 border border-zen-border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs uppercase tracking-widest text-zen-gold font-semibold">Authenticated Client Account</span>
+                <span id="adminRoleBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-zen-gold/20 text-zen-gold border border-zen-gold/40 font-bold">
+                  RESEARCHER ADMIN
+                </span>
+              </div>
+              <h3 id="dashboardGreeting" class="font-serif text-xl sm:text-2xl font-bold text-zen-text mt-1">Welcome back</h3>
+              <p id="dashboardSummaryCounts" class="text-xs sm:text-sm text-zen-muted mt-0.5">Loading your cloud research orders and reports...</p>
+            </div>
+
+            <!-- Dashboard Navigation Tabs -->
+            <div class="flex flex-wrap gap-2">
+              <button id="dashTabOrders" type="button" class="px-4 py-2 rounded-full text-xs font-bold bg-zen-gold text-zen-bg transition cursor-pointer">
+                My Orders (Tracker)
+              </button>
+              <button id="dashTabReports" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-zen-elevated text-zen-text border border-zen-border hover:border-zen-gold/40 transition cursor-pointer">
+                My Executive Reports
+              </button>
+              <button id="dashTabAdmin" type="button" class="hidden px-4 py-2 rounded-full text-xs font-semibold bg-zen-elevated text-zen-gold border border-zen-gold/40 hover:bg-zen-border transition cursor-pointer">
+                Admin Order &amp; Report Manager
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 1: MY ORDERS (4-STAGE PROGRESS TRACKER) -->
+          <div id="dashOrdersPanel" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-serif text-lg font-bold text-zen-text">Commissioned Research Orders (Cost: $0)</h4>
+              <button id="dashNewEmailRequestBtn" type="button" class="px-4 py-1.5 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-gold border border-zen-gold/30 text-xs font-semibold transition cursor-pointer">
+                + Email New Request
+              </button>
+            </div>
+            <div id="clientOrdersListContainer" class="space-y-4">
+              <!-- Populated from Firestore -->
+            </div>
+          </div>
+
+          <!-- TAB 2: MY EXECUTIVE REPORTS -->
+          <div id="dashReportsPanel" class="hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-lg font-bold text-zen-text">Published Executive Reports</h4>
+              <span class="text-xs text-zen-muted">Click any report to open the full-screen reader</span>
+            </div>
+            <div id="clientReportsGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated from Firestore -->
+            </div>
+          </div>
+
+          <!-- TAB 3: RESEARCHER ADMIN MANAGER (Visible for zenclubhub@gmail.com) -->
+          <div id="dashAdminPanel" class="hidden space-y-6">
+            <div class="rounded-2xl bg-zen-bg/80 border border-zen-gold/40 p-5 sm:p-6">
+              <h4 class="font-serif text-lg font-bold text-zen-gold">Researcher Admin Console (zenclubhub@gmail.com)</h4>
+              <p class="text-xs text-zen-muted mt-1">Create new client orders, update 4-stage research progress, or publish completed executive reports directly to any client account in Firestore.</p>
+
+              <form id="adminCreateOrderForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-zen-text mb-1">Client Email Address</label>
+                  <input type="email" id="adminTargetClientEmail" required placeholder="client@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs focus:outline-none focus:border-zen-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zen-text mb-1">Order Reference ID</label>
+                  <input type="text" id="adminOrderIdInput" required placeholder="e.g., ZEN-2026-910" class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs uppercase focus:outline-none focus:border-zen-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zen-text mb-1">Research Topic</label>
+                  <select id="adminTopicSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs focus:outline-none focus:border-zen-gold"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zen-text mb-1">Progress Stage (1–4)</label>
+                  <select id="adminStageSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs focus:outline-none focus:border-zen-gold">
+                    <option value="1">Stage 1: Received via Email</option>
+                    <option value="2">Stage 2: Source Synthesis</option>
+                    <option value="3">Stage 3: Peer Review &amp; Drafting</option>
+                    <option value="4">Stage 4: Completed &amp; Published</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-zen-text mb-1">Report / Brief Title</label>
+                  <input type="text" id="adminBriefTitleInput" required placeholder="e.g., Strait of Hormuz Maritime Transit Risk Assessment" class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs focus:outline-none focus:border-zen-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zen-text mb-1">Estimated Delivery</label>
+                  <input type="text" id="adminEstDeliveryInput" value="48 hours" class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs focus:outline-none focus:border-zen-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zen-text mb-1">Cost</label>
+                  <input type="text" value="$0 (Complimentary)" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface/60 border border-zen-border text-zen-gold font-semibold text-xs" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-zen-text mb-1">Full Executive Report Text (Published when Stage 4 is selected or anytime)</label>
+                  <textarea id="adminReportBodyInput" rows="4" placeholder="Write or paste the executive summary, key findings, and citations..." class="w-full px-3.5 py-2.5 rounded-xl bg-zen-surface border border-zen-border text-zen-text text-xs focus:outline-none focus:border-zen-gold"></textarea>
+                </div>
+                <div class="sm:col-span-2 flex justify-end">
+                  <button type="submit" class="px-6 py-2.5 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-xs shadow-md transition cursor-pointer">
+                    Save Order &amp; Publish to Firestore
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- All Global Orders List for Admin Stage Updates -->
+            <div class="space-y-3">
+              <h5 class="text-sm font-bold text-zen-text">All Tracked Orders (Quick Stage Updater)</h5>
+              <div id="adminAllOrdersList" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- FLOATING AI CLIENT SUPPORT CHATBOT WIDGET                             -->
+  <!-- 8. EXECUTIVE REPORT READER MODAL (z-60)                               -->
   <!-- ===================================================================== -->
-  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
-    <!-- Chat Window -->
-    <div id="chatWidgetPanel" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-forest-900 border border-emerald-600/45 shadow-2xl overflow-hidden flex flex-col" style="height: 490px; max-height: 75vh;">
-      <!-- Chat Header -->
-      <div class="px-5 py-4 bg-forest-800 border-b border-emerald-700/50 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-forest-950 border border-gold-400/40 flex items-center justify-center text-gold-400">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+  <div id="reportReaderModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-2 sm:p-6" aria-hidden="true">
+    <div id="reportReaderBackdrop" class="fixed inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-zen-surface border border-zen-gold/40 p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-zen-border">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="readerOrderIdBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zen-elevated text-zen-gold border border-zen-gold/30">ZEN-2026-841</span>
+            <span id="readerTopicBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zen-bg text-zen-muted border border-zen-border">Geopolitics research</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Cost: $0</span>
           </div>
+          <h3 id="readerReportTitle" class="font-serif text-xl sm:text-3xl font-bold text-zen-text leading-snug">Executive Report Title</h3>
+          <p id="readerReportMeta" class="text-xs text-zen-muted mt-1.5">ZenClub Think Tank &bull; Primary-Sourced Policy Brief</p>
+        </div>
+        <button id="closeReportReaderBtn" type="button" class="p-2.5 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text transition cursor-pointer" aria-label="Close Report Reader">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <article id="readerReportContent" class="py-6 space-y-4 text-sm sm:text-base text-zen-text/95 leading-relaxed whitespace-pre-line font-sans">
+        <!-- Full report body -->
+      </article>
+
+      <div class="pt-5 border-t border-zen-border flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-zen-muted">ZenClub Think Tank &bull; We complete your request at the cost of 0$</span>
+        <div class="flex items-center gap-2.5">
+          <button id="downloadReportTxtBtn" type="button" class="px-5 py-2.5 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-xs shadow-md inline-flex items-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <span>Download Report (.txt)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FLOATING AI CLIENT SUPPORT CHATBOT (z-45)                          -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[45]">
+    <div id="chatbotWindow" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-zen-surface border border-zen-gold/40 shadow-2xl overflow-hidden flex flex-col" style="height: 470px; max-height: 75vh;">
+      <!-- Chat Header -->
+      <div class="px-5 py-3.5 bg-zen-elevated border-b border-zen-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-zen-bg border border-zen-gold/50 flex items-center justify-center text-zen-gold font-serif font-bold text-xs">Z</div>
           <div>
-            <h4 class="text-sm font-bold text-white leading-tight">ZenClub Client Concierge</h4>
+            <h4 class="text-sm font-bold text-zen-text leading-tight">ZenClub Client Support</h4>
             <p class="text-[11px] text-emerald-300 flex items-center gap-1 mt-0.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> AI Research Advisor
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online &bull; 0$ Research Desk
             </p>
           </div>
         </div>
-        <button onclick="toggleChatWidget(false)" class="p-1.5 rounded-full hover:bg-forest-700 text-cream-200 transition" aria-label="Minimize Chat">
+        <button id="closeChatbotBtn" type="button" class="p-1.5 rounded-full hover:bg-zen-border text-zen-text transition cursor-pointer" aria-label="Minimize Chat">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
         </button>
       </div>
 
-      <!-- Messages Stream -->
-      <div id="chatMessagesContainer" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm bg-forest-950/50">
+      <!-- Chat Messages -->
+      <div id="chatMessagesStream" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs sm:text-sm bg-zen-bg/60">
         <div class="flex items-start gap-2.5">
-          <div class="w-7 h-7 rounded-full bg-forest-700 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">Z</div>
-          <div class="p-3.5 rounded-2xl rounded-tl-none bg-forest-850 border border-emerald-800/50 text-cream-100 text-xs sm:text-sm leading-relaxed">
-            Welcome to <strong>ZenClub Think Tank</strong> — <em>we complete your request at the cost of 0$</em>. Ask me about our 17 research subjects, email requests at <strong>zenclubhub@gmail.com</strong>, or tracking your order.
+          <div class="w-7 h-7 rounded-full bg-zen-elevated text-zen-gold border border-zen-gold/30 flex items-center justify-center text-xs font-bold shrink-0">Z</div>
+          <div class="p-3.5 rounded-2xl rounded-tl-none bg-zen-surface border border-zen-border text-zen-text leading-relaxed">
+            Welcome to <strong>ZenClub Think Tank</strong> — <em>we complete your request at the cost of 0$</em>. Ask me anything about our 17 research domains, emailing requests to <strong>zenclubhub@gmail.com</strong>, turnaround times, or tracking your order.
           </div>
         </div>
 
-        <!-- Quick Prompt Chips -->
-        <div id="chatQuickPrompts" class="flex flex-wrap gap-1.5 pt-1 pl-9">
-          <button onclick="sendQuickChat('Is research really 0$?')" class="text-[11px] px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 border border-emerald-700/40 transition">
-            Is it really 0$?
+        <div class="flex flex-wrap gap-1.5 pl-9">
+          <button type="button" data-quick-chat="Why is the research cost 0$?" class="quick-chat-chip text-[11px] px-2.5 py-1 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text border border-zen-border transition cursor-pointer">
+            Why is it 0$?
           </button>
-          <button onclick="sendQuickChat('How do I send a request via email?')" class="text-[11px] px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 border border-emerald-700/40 transition">
-            Email request
+          <button type="button" data-quick-chat="How do I email a research request?" class="quick-chat-chip text-[11px] px-2.5 py-1 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text border border-zen-border transition cursor-pointer">
+            How to request
           </button>
-          <button onclick="sendQuickChat('How do I track an order?')" class="text-[11px] px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-cream-200 border border-emerald-700/40 transition">
-            Track my order
+          <button type="button" data-quick-chat="How do I track my order ID?" class="quick-chat-chip text-[11px] px-2.5 py-1 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text border border-zen-border transition cursor-pointer">
+            Track order
           </button>
         </div>
       </div>
 
-      <!-- Chat Input Form -->
-      <form onsubmit="handleChatSubmit(event)" class="p-3 bg-forest-900 border-t border-emerald-800/50 flex items-center gap-2">
-        <input type="text" id="chatInputField" placeholder="Ask your doubt here..." class="flex-1 px-3.5 py-2.5 rounded-full bg-forest-950 border border-emerald-700/50 text-white text-xs sm:text-sm placeholder-cream-300/40 focus:outline-none focus:border-gold-400" />
-        <button type="submit" aria-label="Send message" class="p-2.5 rounded-full bg-cream-50 hover:bg-white text-forest-950 transition shrink-0">
+      <!-- Chat Form -->
+      <form id="chatbotForm" class="p-3 bg-zen-surface border-t border-zen-border flex items-center gap-2">
+        <input type="text" id="chatbotInput" placeholder="Ask your doubt here..." class="flex-1 px-3.5 py-2.5 rounded-full bg-zen-bg border border-zen-border text-zen-text text-xs sm:text-sm placeholder-zen-muted/50 focus:outline-none focus:border-zen-gold" />
+        <button type="submit" aria-label="Send Message" class="p-2.5 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg transition shrink-0 cursor-pointer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
           </svg>
@@ -736,9 +827,9 @@
       </form>
     </div>
 
-    <!-- Floating Toggle Pill -->
+    <!-- Floating Chat Launcher Button -->
     <div class="flex justify-end">
-      <button onclick="toggleChatWidget()" class="group inline-flex items-center gap-2.5 px-4 sm:px-5 py-3.5 rounded-full bg-forest-700 hover:bg-forest-600 text-white border border-emerald-400/40 shadow-2xl transition">
+      <button id="toggleChatbotBtn" type="button" class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-3.5 rounded-full bg-zen-elevated hover:bg-zen-border text-zen-text border border-zen-gold/50 shadow-2xl transition cursor-pointer">
         <span class="relative flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
@@ -748,295 +839,1215 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- 10. TOAST NOTIFICATION (z-70)                                         -->
+  <!-- ===================================================================== -->
+  <div id="toastNotification" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full bg-zen-elevated border border-zen-gold text-zen-text text-xs font-semibold shadow-2xl text-center max-w-[92vw]">
+    Notification
+  </div>
+
   <!-- Footer -->
-  <footer class="border-t border-emerald-800/40 bg-forest-950/70 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 text-center sm:text-left">
-        <span class="font-bold text-white">ZenClub Think Tank</span>
-        <span class="hidden sm:inline">&bull;</span>
-        <span class="text-gold-400 font-medium">We complete your request at the cost of 0$</span>
-        <span class="hidden sm:inline">&bull;</span>
+  <footer class="border-t border-zen-border bg-[#09130f] mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zen-muted">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
+        <span class="font-serif font-bold text-zen-text">ZenClub Think Tank</span>
+        <span>&bull;</span>
+        <span class="text-zen-gold font-semibold">We complete your request at the cost of 0$</span>
+        <span>&bull;</span>
         <a href="mailto:zenclubhub@gmail.com" class="text-emerald-300 hover:underline">zenclubhub@gmail.com</a>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <button onclick="navigateToView('home', 'subject-explorer')" class="hover:text-white transition">17 Research Subjects</button>
-        <button onclick="navigateToView('portal', 'reports')" class="hover:text-white transition">Client Reports</button>
-        <button onclick="navigateToView('portal', 'tracking')" class="hover:text-white transition">Order Tracking</button>
-        <button onclick="toggleMenuDrawer(true)" class="text-gold-400 hover:underline">Full Menu</button>
+        <a href="#subject-explorer" class="hover:text-zen-text transition">17 Subjects</a>
+        <button id="footerPortalBtn" type="button" class="hover:text-zen-text transition cursor-pointer">Client Portal</button>
+        <button id="footerMenuBtn" type="button" class="text-zen-gold hover:underline cursor-pointer">Full Menu</button>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC, DATA & GEMINI AI CHATBOT                           -->
+  <!-- APPLICATION SCRIPT (FIREBASE AUTH + FIRESTORE + INTERACTIVE UI)       -->
   <!-- ===================================================================== -->
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      collection,
+      onSnapshot,
+      updateDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     // -----------------------------------------------------------------------
-    // 7. DIRECT EMAIL REQUEST COMPOSER & CLIPBOARD HELPERS
+    // 1. ALL 17 RESEARCH SUBJECTS DATA
     // -----------------------------------------------------------------------
-    function showToast(message) {
-      const toast = document.getElementById('toastBanner');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 3200);
+    const SUBJECTS_DATA = [
+      // Core & Humanities (8)
+      {
+        id: 'politics',
+        title: 'Politics research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–72 hours',
+        desc: 'Electoral systems, legislative coalitions, political institutions, and comparative governance trends.',
+        example: 'For example: How do proportional representation systems reshape coalition durability in parliamentary democracies?'
+      },
+      {
+        id: 'economic',
+        title: 'Economic research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–96 hours',
+        desc: 'Macroeconomic policy, inflation dynamics, fiscal budgets, industrial strategy, and small-business impact assessments.',
+        example: 'For example: How do central bank rate cycles affect credit access for mid-sized manufacturing exporters?'
+      },
+      {
+        id: 'environment',
+        title: 'Environment research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–72 hours',
+        desc: 'Ecosystem resilience, biodiversity treaties, watershed governance, and environmental regulatory compliance.',
+        example: 'For example: What measurable impacts have regional river-basin treaties achieved in reducing agricultural runoff?'
+      },
+      {
+        id: 'history',
+        title: 'History research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–72 hours',
+        desc: 'Archival synthesis, historical precedents for modern policy crises, diplomatic history, and institutional evolution.',
+        example: 'For example: What lessons do 20th-century currency stabilization agreements offer for modern sovereign debt restructuring?'
+      },
+      {
+        id: 'geography',
+        title: 'Geography research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–72 hours',
+        desc: 'Spatial demographics, regional infrastructure corridors, resource distribution, and climate-vulnerable coastlines.',
+        example: 'For example: How is rapid coastal urbanization reshaping port infrastructure needs across the Bay of Bengal?'
+      },
+      {
+        id: 'ir',
+        title: 'International relations',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–72 hours',
+        desc: 'Multilateral diplomacy, treaty frameworks, regional blocs, foreign aid strategy, and international law.',
+        example: 'For example: How are middle-power diplomatic coalitions influencing reform agendas inside multilateral development banks?'
+      },
+      {
+        id: 'national-news',
+        title: 'National news research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '24–48 hours',
+        desc: 'Fact-checked background dossiers, legislative timelines, and verified context behind fast-moving domestic developments.',
+        example: 'For example: What are the core statutory provisions and stakeholder positions behind the newly tabled national infrastructure bill?'
+      },
+      {
+        id: 'geopolitics',
+        title: 'Geopolitics research',
+        category: 'core',
+        categoryLabel: 'Core & Humanities',
+        turnaround: '48–72 hours',
+        desc: 'How location, power and resources drive relations between countries.',
+        example: 'For example: Why do narrow sea routes matter so much to world trade?'
+      },
+
+      // Law, Policy & Society (4)
+      {
+        id: 'law-constitutional',
+        title: 'Law & constitutional studies',
+        category: 'policy',
+        categoryLabel: 'Law, Policy & Society',
+        turnaround: '72–96 hours',
+        desc: 'Comparative constitutional and legal developments, judicial review, fundamental rights, and regulatory frameworks.',
+        example: 'For example: How have supreme courts across federal democracies balanced emergency executive powers with constitutional rights?'
+      },
+      {
+        id: 'public-policy',
+        title: 'Public policy & governance',
+        category: 'policy',
+        categoryLabel: 'Law, Policy & Society',
+        turnaround: '48–72 hours',
+        desc: 'Healthcare delivery, education reform, housing affordability, welfare design, and municipal budget efficiency.',
+        example: 'For example: Which municipal zoning reforms have demonstrably increased transit-oriented housing supply within five years?'
+      },
+      {
+        id: 'demography-society',
+        title: 'Demography & society',
+        category: 'policy',
+        categoryLabel: 'Law, Policy & Society',
+        turnaround: '48–72 hours',
+        desc: 'Migration corridors, aging workforces, urbanization patterns, labor market transitions, and public opinion shifts.',
+        example: 'For example: How are aging industrial economies redesigning skilled-migration pathways to offset workforce contraction?'
+      },
+      {
+        id: 'science-health',
+        title: 'Science & public health',
+        category: 'policy',
+        categoryLabel: 'Law, Policy & Society',
+        turnaround: '48–72 hours',
+        desc: 'Epidemic preparedness, biotech governance, national R&D funding policy, and climate-related health outcomes.',
+        example: 'For example: What regulatory models accelerate clinical trial approvals while maintaining rigorous biosafety oversight?'
+      },
+
+      // Tech, Security & Trade (5)
+      {
+        id: 'tech-ai',
+        title: 'Technology & AI policy',
+        category: 'tech',
+        categoryLabel: 'Tech, Security & Trade',
+        turnaround: '48–72 hours',
+        desc: 'Semiconductor supply chains, frontier AI safety regulation, data sovereignty, and digital platform governance.',
+        example: 'For example: How do emerging AI liability frameworks in the EU, US, and Asia differ for enterprise model deployers?'
+      },
+      {
+        id: 'security-defense',
+        title: 'Security & defense studies',
+        category: 'tech',
+        categoryLabel: 'Tech, Security & Trade',
+        turnaround: '72–96 hours',
+        desc: 'Military doctrine, alliance deterrence, maritime security, space & cyber defense, and non-state risk analysis.',
+        example: 'For example: How are unmanned maritime systems altering naval deterrence strategies in contested archipelagic waters?'
+      },
+      {
+        id: 'energy-climate',
+        title: 'Energy & climate transition',
+        category: 'tech',
+        categoryLabel: 'Tech, Security & Trade',
+        turnaround: '48–72 hours',
+        desc: 'Grid modernization, critical mineral refining, carbon border mechanisms, nuclear revival, and energy security.',
+        example: 'For example: Where are the primary processing bottlenecks for lithium, cobalt, and rare earths in clean-energy supply chains?'
+      },
+      {
+        id: 'trade-supply',
+        title: 'Trade & supply chains',
+        category: 'tech',
+        categoryLabel: 'Tech, Security & Trade',
+        turnaround: '48–72 hours',
+        desc: 'Tariff regimes, sanctions compliance, maritime chokepoints, friend-shoring, and industrial resilience.',
+        example: 'For example: How do Red Sea and Panama Canal shipping disruptions propagate into European and Asian manufacturing lead times?'
+      },
+      {
+        id: 'media-info',
+        title: 'Media & information ecosystems',
+        category: 'tech',
+        categoryLabel: 'Tech, Security & Trade',
+        turnaround: '48–72 hours',
+        desc: 'Information integrity, press freedom indices, strategic narratives, and platform transparency standards.',
+        example: 'For example: What regulatory approaches have proven most effective at protecting election integrity without infringing free expression?'
+      }
+    ];
+
+    const STAGE_LABELS = [
+      '1: Received via Email',
+      '2: Source Synthesis',
+      '3: Peer Review & Drafting',
+      '4: Completed & Published'
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. SAMPLE SEED ORDERS & EXECUTIVE REPORTS
+    // -----------------------------------------------------------------------
+    const SEED_ORDERS = [
+      {
+        id: 'ZEN-2026-841',
+        clientEmail: 'demo.client@zenclub.org',
+        topic: 'Geopolitics research',
+        title: 'Maritime Chokepoints & World Trade: Strait of Malacca, Bab el-Mandeb, and Hormuz',
+        stage: 4,
+        estimatedDelivery: 'Delivered',
+        cost: '$0',
+        updatedAt: 'Dec 26, 2026',
+        reportBody:
+`ZENCLUB THINK TANK — EXECUTIVE INTELLIGENCE BRIEF
+Reference ID: ZEN-2026-841 | Topic: Geopolitics research | Cost: $0
+
+1. EXECUTIVE SUMMARY
+Over 80% of global merchandise trade by volume moves by sea, and roughly half of global seaborne energy and containerized freight transits through fewer than seven narrow maritime chokepoints. Vulnerability at any single strait creates immediate cascading freight-rate shocks, insurance surcharges, and inventory delays across importing economies.
+
+2. KEY CHOKEPOINT METRICS
+• Strait of Hormuz: Handles ~20–21 million barrels per day of petroleum liquids (~20% of global consumption) plus ~20% of global LNG trade.
+• Strait of Malacca: Connects the Indian and Pacific Oceans; carries ~25% of global traded goods and over 60% of East Asian crude imports.
+• Bab el-Mandeb & Suez Corridor: Accounts for ~12% of global trade and ~30% of global container traffic; rerouting around the Cape of Good Hope adds 10–14 days and ~$1M+ in fuel per voyage.
+
+3. STRATEGIC IMPLICATIONS
+States and enterprise supply chains are increasingly hedging chokepoint risk through overland pipeline bypasses, dual-port sourcing, and strategic petroleum/mineral stockpiles.`
+      },
+      {
+        id: 'ZEN-2026-859',
+        clientEmail: 'demo.client@zenclub.org',
+        topic: 'Law & constitutional studies',
+        title: 'Comparative Constitutional & Legal Developments in Digital Sovereignty (2024–2026)',
+        stage: 4,
+        estimatedDelivery: 'Delivered',
+        cost: '$0',
+        updatedAt: 'Dec 27, 2026',
+        reportBody:
+`ZENCLUB THINK TANK — EXECUTIVE LEGAL BRIEF
+Reference ID: ZEN-2026-859 | Topic: Law & constitutional studies | Cost: $0
+
+1. OVERVIEW
+Constitutional courts and legislatures across the European Union, India, Brazil, and East Asia have increasingly framed data localization, algorithmic accountability, and cross-border cloud governance as questions of constitutional sovereignty and fundamental rights.
+
+2. COMPARATIVE FINDINGS
+• Proportionality & Automated Decisions: High courts increasingly require human-in-the-loop review when public-sector algorithms affect welfare, credit, or due process rights.
+• Cross-Border Data Adequacy: Bilateral adequacy agreements now hinge on statutory limits to bulk surveillance and independent judicial redress mechanisms.
+
+3. COMPLIANCE TAKEAWAY
+Organizations operating across multiple jurisdictions should map data flows against national adequacy tiers and maintain modular audit logs for algorithmic transparency.`
+      },
+      {
+        id: 'ZEN-2026-874',
+        clientEmail: 'demo.client@zenclub.org',
+        topic: 'Technology & AI policy',
+        title: 'Semiconductor Export Controls & Compute Governance Impact Assessment',
+        stage: 2,
+        estimatedDelivery: 'Within 48 hours',
+        cost: '$0',
+        updatedAt: 'In Progress',
+        reportBody: ''
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. APPLICATION STATE & FIREBASE INITIALIZATION
+    // -----------------------------------------------------------------------
+    let activeCategory = 'all';
+    let activeSubjectId = 'geopolitics';
+    let authMode = 'signin';
+    let currentDashboardTab = 'orders';
+    let activeReaderOrder = null;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+    let currentUser = null;
+    let currentClientEmail = '';
+    let isGuestDemoSession = false;
+    let allOrdersCache = [...SEED_ORDERS];
+    let ordersUnsubscribe = null;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'zenclub-think-tank';
+
+    async function initFirebaseBackend() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error('No __firebase_config present; running in local fallback mode');
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Rule 3: Authenticate before Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        firebaseReady = true;
+        const badge = document.getElementById('backendStatusBadge');
+        if (badge) badge.classList.remove('hidden');
+
+        // Seed public/shared orders collection if empty so Quick Order Lookup & Demo always work
+        await ensureSeedOrdersInFirestore();
+        subscribeToFirestoreOrders();
+
+        onAuthStateChanged(auth, (user) => {
+          if (user && !user.isAnonymous && user.email) {
+            currentUser = user;
+            currentClientEmail = user.email.toLowerCase();
+            isGuestDemoSession = false;
+            updateAuthenticatedUI();
+          }
+        });
+      } catch (err) {
+        console.warn('Firebase fallback mode active:', err.message);
+        firebaseReady = false;
+        allOrdersCache = [...SEED_ORDERS];
+      }
     }
 
-    function copyOfficialEmail() {
-      const tempInput = document.createElement('input');
-      tempInput.value = 'zenclubhub@gmail.com';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Copied zenclubhub@gmail.com to clipboard');
+    async function ensureSeedOrdersInFirestore() {
+      if (!firebaseReady || !db || !auth?.currentUser) return;
+      try {
+        for (const seed of SEED_ORDERS) {
+          const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'zenclub_orders', seed.id);
+          const snap = await getDoc(orderRef);
+          if (!snap.exists()) {
+            await setDoc(orderRef, seed);
+          }
+        }
+      } catch (err) {
+        console.warn('Seed check skipped:', err.message);
+      }
     }
 
-    function buildFormattedEmailPayload() {
+    function subscribeToFirestoreOrders() {
+      if (!firebaseReady || !db || !auth?.currentUser) return;
+      if (ordersUnsubscribe) ordersUnsubscribe();
+
+      // Rule 1 & Rule 2: Simple collection query on /artifacts/{appId}/public/data/zenclub_orders
+      const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'zenclub_orders');
+      ordersUnsubscribe = onSnapshot(
+        ordersCol,
+        (snapshot) => {
+          const loaded = [];
+          snapshot.forEach((docSnap) => {
+            loaded.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          if (loaded.length > 0) {
+            allOrdersCache = loaded;
+          }
+          if (currentClientEmail) {
+            renderClientWorkspace();
+          }
+        },
+        (error) => {
+          console.warn('Firestore listener error:', error.message);
+        }
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. TOAST & CLIPBOARD UTILITIES
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastNotification');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('zenclubhub@gmail.com');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MODAL & DRAWER CONTROLS (RELIABLE OPEN/CLOSE)
+    // -----------------------------------------------------------------------
+    function setOverlayVisibility(id, isOpen) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isOpen) {
+        el.classList.remove('hidden');
+        el.setAttribute('aria-hidden', 'false');
+      } else {
+        el.classList.add('hidden');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function openMenuDrawer() {
+      setOverlayVisibility('menuDrawerOverlay', true);
+    }
+    function closeMenuDrawer() {
+      setOverlayVisibility('menuDrawerOverlay', false);
+    }
+
+    function openEmailComposer(preselectId, prefillQuestion) {
+      const select = document.getElementById('reqSubjectSelect');
+      if (select && preselectId) {
+        select.value = preselectId;
+      }
+      const qInput = document.getElementById('reqQuestionInput');
+      if (qInput && prefillQuestion) {
+        qInput.value = prefillQuestion;
+      }
+      setOverlayVisibility('emailRequestModal', true);
+    }
+    function closeEmailComposer() {
+      setOverlayVisibility('emailRequestModal', false);
+    }
+
+    function openClientPortal(targetTab) {
+      setOverlayVisibility('clientPortalModal', true);
+      if (currentClientEmail) {
+        updateAuthenticatedUI();
+        if (targetTab) switchDashboardTab(targetTab);
+      }
+    }
+    function closeClientPortal() {
+      setOverlayVisibility('clientPortalModal', false);
+    }
+
+    function openReportReader(orderObj) {
+      if (!orderObj) return;
+      activeReaderOrder = orderObj;
+      document.getElementById('readerOrderIdBadge').textContent = orderObj.id || 'ZEN-BRIEF';
+      document.getElementById('readerTopicBadge').textContent = orderObj.topic || 'Research Brief';
+      document.getElementById('readerReportTitle').textContent = orderObj.title || 'Commissioned Report';
+      document.getElementById('readerReportMeta').textContent = `ZenClub Think Tank • Published: ${orderObj.updatedAt || '2026'} • Client: ${orderObj.clientEmail || currentClientEmail}`;
+      document.getElementById('readerReportContent').textContent = orderObj.reportBody || 'Executive brief content is being finalized by our research desk.';
+      setOverlayVisibility('reportReaderModal', true);
+    }
+    function closeReportReader() {
+      setOverlayVisibility('reportReaderModal', false);
+    }
+
+    function toggleChatbot(forceOpen) {
+      const win = document.getElementById('chatbotWindow');
+      if (!win) return;
+      if (typeof forceOpen === 'boolean') {
+        win.classList.toggle('hidden', !forceOpen);
+      } else {
+        win.classList.toggle('hidden');
+      }
+      if (!win.classList.contains('hidden')) {
+        const inp = document.getElementById('chatbotInput');
+        if (inp) inp.focus();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE SUBJECT EXPLORER (17 TOPICS)
+    // -----------------------------------------------------------------------
+    function renderSubjectExplorer() {
+      const grid = document.getElementById('subjectPillsGrid');
+      if (!grid) return;
+
+      const filtered = activeCategory === 'all'
+        ? SUBJECTS_DATA
+        : SUBJECTS_DATA.filter(s => s.category === activeCategory);
+
+      grid.innerHTML = filtered.map(subj => {
+        const isActive = subj.id === activeSubjectId;
+        const activeClasses = isActive
+          ? 'bg-zen-gold text-zen-bg border-zen-gold font-bold shadow-md'
+          : 'bg-zen-surface hover:bg-zen-elevated text-zen-text border-zen-border font-medium';
+        return `
+          <button type="button" data-subject-id="${subj.id}" class="subject-pill px-4 py-2.5 rounded-full border text-xs sm:text-sm cursor-pointer ${activeClasses}">
+            ${subj.title}
+          </button>
+        `;
+      }).join('');
+
+      // Attach listeners to each pill
+      grid.querySelectorAll('[data-subject-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubjectId = btn.getAttribute('data-subject-id');
+          renderSubjectExplorer();
+        });
+      });
+
+      const current = SUBJECTS_DATA.find(s => s.id === activeSubjectId) || filtered[0] || SUBJECTS_DATA[0];
+      if (current) {
+        activeSubjectId = current.id;
+        document.getElementById('activeSubjectBadge').textContent = current.categoryLabel;
+        document.getElementById('activeSubjectTurnaround').textContent = `Typical turnaround: ${current.turnaround} • Cost: 0$`;
+        document.getElementById('activeSubjectTitle').textContent = current.title;
+        document.getElementById('activeSubjectDesc').textContent = current.desc;
+        document.getElementById('activeSubjectExample').textContent = current.example;
+      }
+    }
+
+    function populateSubjectDropdowns() {
+      const optionsHtml = SUBJECTS_DATA.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+      const reqSelect = document.getElementById('reqSubjectSelect');
+      const adminSelect = document.getElementById('adminTopicSelect');
+      if (reqSelect) reqSelect.innerHTML = optionsHtml;
+      if (adminSelect) {
+        adminSelect.innerHTML = SUBJECTS_DATA.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. DIRECT EMAIL COMPOSER HANDLERS (EMAIL-ONLY TO zenclubhub@gmail.com)
+    // -----------------------------------------------------------------------
+    function buildEmailComposerDraft() {
       const subjId = document.getElementById('reqSubjectSelect')?.value;
       const subjectObj = SUBJECTS_DATA.find(s => s.id === subjId) || SUBJECTS_DATA[0];
-      const question = document.getElementById('reqQuestionInput')?.value.trim() || '[Please describe your research question here]';
+      const question = document.getElementById('reqQuestionInput')?.value.trim() || '[Enter your research question here]';
       const format = document.getElementById('reqFormatSelect')?.value || 'Executive Policy Memo (4–6 pages)';
-      const senderName = document.getElementById('reqSenderNameInput')?.value.trim();
+      const sender = document.getElementById('reqSenderNameInput')?.value.trim();
 
-      const emailSubject = `Research Request (0$): ${subjectObj.title} - ZenClub Think Tank`;
+      const emailSubject = `Research Request ($0): ${subjectObj.title} - ZenClub Think Tank`;
       const emailBody =
         `Hello ZenClub Think Tank Team,\n\n` +
-        `I would like to submit a research request (We complete your request at the cost of 0$):\n\n` +
-        (senderName ? `• Name / Organization: ${senderName}\n` : '') +
-        `• Research Subject: ${subjectObj.title}\n` +
+        `I would like to submit a bespoke research request (We complete your request at the cost of 0$):\n\n` +
+        (sender ? `• Client / Organization: ${sender}\n` : '') +
+        `• Topic: ${subjectObj.title}\n` +
         `• Deliverable Format: ${format}\n` +
-        `• Research Question / Scope:\n${question}\n\n` +
-        `Thank you!`;
+        `• Research Question / Brief Scope:\n${question}\n\n` +
+        `Best regards`;
 
       return { emailSubject, emailBody };
     }
 
-    function handleDirectEmailRequest(e) {
-      e.preventDefault();
-      const { emailSubject, emailBody } = buildFormattedEmailPayload();
-      const mailtoUrl = `mailto:zenclubhub@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      showToast('Opening your email app addressed to zenclubhub@gmail.com...');
-      window.location.href = mailtoUrl;
-    }
-
-    function copyEmailDraftAndAddress() {
-      const { emailSubject, emailBody } = buildFormattedEmailPayload();
-      const fullClipboardText =
-        `To: zenclubhub@gmail.com\n` +
-        `Subject: ${emailSubject}\n\n` +
-        `${emailBody}`;
-
-      const tempArea = document.createElement('textarea');
-      tempArea.value = fullClipboardText;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempArea);
-      showToast('Copied email draft & zenclubhub@gmail.com — ready to paste into Gmail!');
-    }
-
-    function populateRequestSubjectDropdown() {
-      const select = document.getElementById('reqSubjectSelect');
-      select.innerHTML = SUBJECTS_DATA.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
-    }
-
-    function openRequestModal(preselectSubjectId) {
-      const modal = document.getElementById('requestResearchModal');
-      if (preselectSubjectId) {
-        document.getElementById('reqSubjectSelect').value = preselectSubjectId;
-      }
-      modal.classList.remove('hidden');
-    }
-
-    function closeRequestModal() {
-      document.getElementById('requestResearchModal').classList.add('hidden');
-    }
-
-    function submitResearchRequest(e) {
-      e.preventDefault();
-      const subjId = document.getElementById('reqSubjectSelect').value;
-      const question = document.getElementById('reqQuestionInput').value.trim();
-      const format = document.getElementById('reqFormatSelect').value;
-      const subjectObj = SUBJECTS_DATA.find(s => s.id === subjId) || SUBJECTS_DATA[0];
-
-      lastSubmittedDraft = { subject: subjectObj.title, question, format };
-
-      const newOrderId = `ZEN-2026-${Math.floor(880 + Math.random() * 115)}`;
-      clientOrders.unshift({
-        id: newOrderId,
-        title: question.length > 78 ? question.slice(0, 75) + '...' : question,
-        subject: subjectObj.title,
-        status: 'Brief Received (0$)',
-        stageIndex: 0,
-        analyst: 'Assigning Senior Sector Analyst...',
-        submittedDate: 'Just now',
-        deliveryDate: subjectObj.turnaround,
-        summary: `Format: ${format}. Full question: ${question}`,
-        reportContent: null
-      });
-
-      renderClientDashboard();
-      document.getElementById('generatedOrderId').textContent = newOrderId;
-      document.getElementById('customRequestForm').classList.add('hidden');
-      document.getElementById('requestConfirmationBox').classList.remove('hidden');
-      document.getElementById('reqQuestionInput').value = '';
-    }
-
     // -----------------------------------------------------------------------
-    // 8. AI CLIENT SUPPORT CHATBOT (GEMINI API + SMART FALLBACK)
+    // 8. CLIENT AUTHENTICATION, PORTAL WORKSPACE & FIRESTORE SYNC
     // -----------------------------------------------------------------------
-    const chatHistory = [];
+    function setAuthMode(mode) {
+      authMode = mode;
+      const tabSignIn = document.getElementById('authTabSignIn');
+      const tabRegister = document.getElementById('authTabRegister');
+      const nameGroup = document.getElementById('authRegisterNameGroup');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const feedback = document.getElementById('authFeedbackBox');
 
-    function toggleChatWidget(forceState) {
-      const panel = document.getElementById('chatWidgetPanel');
-      if (typeof forceState === 'boolean') {
-        panel.classList.toggle('hidden', !forceState);
+      if (feedback) feedback.classList.add('hidden');
+
+      if (mode === 'register') {
+        tabRegister.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-zen-elevated text-zen-gold transition cursor-pointer';
+        tabSignIn.className = 'px-4 py-1.5 rounded-lg text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer';
+        nameGroup.classList.remove('hidden');
+        submitBtn.textContent = 'Create Client Account';
       } else {
-        panel.classList.toggle('hidden');
-      }
-      if (!panel.classList.contains('hidden')) {
-        document.getElementById('chatInputField').focus();
+        tabSignIn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-zen-elevated text-zen-gold transition cursor-pointer';
+        tabRegister.className = 'px-4 py-1.5 rounded-lg text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer';
+        nameGroup.classList.add('hidden');
+        submitBtn.textContent = 'Sign In to Client Portal';
       }
     }
 
-    function sendQuickChat(text) {
-      const input = document.getElementById('chatInputField');
-      input.value = text;
-      handleChatSubmit(new Event('submit'));
+    async function seedClientStarterOrders(email) {
+      const normalized = email.toLowerCase();
+      const existingForUser = allOrdersCache.filter(o => (o.clientEmail || '').toLowerCase() === normalized);
+      if (existingForUser.length > 0) return;
+
+      const starterOrders = [
+        {
+          id: `ZEN-2026-${Math.floor(100 + Math.random() * 700)}`,
+          clientEmail: normalized,
+          topic: 'Geopolitics research',
+          title: 'Global Maritime Chokepoints & Supply Chain Vulnerability Brief',
+          stage: 4,
+          estimatedDelivery: 'Delivered',
+          cost: '$0',
+          updatedAt: 'Dec 27, 2026',
+          reportBody: SEED_ORDERS[0].reportBody
+        },
+        {
+          id: `ZEN-2026-${Math.floor(701 + Math.random() * 250)}`,
+          clientEmail: normalized,
+          topic: 'Economic research',
+          title: '2026–2027 Sovereign Debt & Trade Corridor Outlook',
+          stage: 2,
+          estimatedDelivery: 'Within 48 hours',
+          cost: '$0',
+          updatedAt: 'In Progress',
+          reportBody: ''
+        }
+      ];
+
+      for (const ord of starterOrders) {
+        allOrdersCache.push(ord);
+        if (firebaseReady && db && auth?.currentUser) {
+          try {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'zenclub_orders', ord.id), ord);
+          } catch (e) {
+            console.warn('Could not persist starter order:', e.message);
+          }
+        }
+      }
     }
 
-    async function handleChatSubmit(e) {
+    async function handleFirebaseAuthSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById('chatInputField');
-      const userText = input.value.trim();
-      if (!userText) return;
-
-      input.value = '';
-      appendChatMessage('user', userText);
-      const typingId = appendTypingIndicator();
+      const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
+      const password = document.getElementById('authPasswordInput').value;
+      const fullName = document.getElementById('authFullNameInput').value.trim();
+      const feedback = document.getElementById('authFeedbackBox');
+      feedback.classList.add('hidden');
 
       try {
-        const reply = await fetchGeminiConciergeReply(userText);
-        removeTypingIndicator(typingId);
-        appendChatMessage('bot', reply);
+        if (firebaseReady && auth) {
+          if (authMode === 'register') {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            if (fullName) {
+              await updateProfile(cred.user, { displayName: fullName });
+            }
+            if (db) {
+              await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'main'), {
+                email,
+                fullName: fullName || email.split('@')[0],
+                createdAt: new Date().toISOString()
+              });
+            }
+            currentUser = cred.user;
+          } else {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            currentUser = cred.user;
+          }
+        }
+
+        currentClientEmail = email;
+        isGuestDemoSession = false;
+        await seedClientStarterOrders(email);
+        updateAuthenticatedUI();
+        showToast(`Signed in as ${email}`);
       } catch (err) {
-        removeTypingIndicator(typingId);
-        appendChatMessage('bot', generateLocalConciergeFallback(userText));
+        feedback.textContent = err.message.replace('Firebase: ', '');
+        feedback.classList.remove('hidden');
       }
     }
 
-    function appendChatMessage(sender, text) {
-      const container = document.getElementById('chatMessagesContainer');
-      const wrapper = document.createElement('div');
-      const escaped = text
+    async function activateOneClickDemo() {
+      currentClientEmail = 'demo.client@zenclub.org';
+      isGuestDemoSession = true;
+      await seedClientStarterOrders(currentClientEmail);
+      updateAuthenticatedUI();
+      showToast('Signed in with Demo Client Account');
+    }
+
+    async function handleClientSignOut() {
+      try {
+        if (firebaseReady && auth && currentUser && !currentUser.isAnonymous) {
+          await signOut(auth);
+          await signInAnonymously(auth);
+        }
+      } catch (e) {
+        console.warn('Sign out cleanup:', e.message);
+      }
+      currentUser = null;
+      currentClientEmail = '';
+      isGuestDemoSession = false;
+
+      document.getElementById('headerClientLoginLabel').textContent = 'Client Login';
+      document.getElementById('portalUserControls').classList.add('hidden');
+      document.getElementById('portalDashboardSection').classList.add('hidden');
+      document.getElementById('portalAuthSection').classList.remove('hidden');
+      showToast('Signed out of Client Portal');
+    }
+
+    function updateAuthenticatedUI() {
+      if (!currentClientEmail) return;
+
+      document.getElementById('headerClientLoginLabel').textContent = currentClientEmail;
+      document.getElementById('portalUserEmailChip').textContent = currentClientEmail;
+      document.getElementById('portalUserControls').classList.remove('hidden');
+      document.getElementById('portalAuthSection').classList.add('hidden');
+      document.getElementById('portalDashboardSection').classList.remove('hidden');
+
+      const displayName = (currentUser && currentUser.displayName) ? currentUser.displayName : currentClientEmail;
+      document.getElementById('dashboardGreeting').textContent = `Welcome, ${displayName}`;
+
+      const isAdmin = currentClientEmail === 'zenclubhub@gmail.com';
+      const adminBadge = document.getElementById('adminRoleBadge');
+      const adminTab = document.getElementById('dashTabAdmin');
+      if (isAdmin) {
+        adminBadge.classList.remove('hidden');
+        adminTab.classList.remove('hidden');
+      } else {
+        adminBadge.classList.add('hidden');
+        adminTab.classList.add('hidden');
+      }
+
+      renderClientWorkspace();
+    }
+
+    function switchDashboardTab(tab) {
+      currentDashboardTab = tab;
+      const ordersPanel = document.getElementById('dashOrdersPanel');
+      const reportsPanel = document.getElementById('dashReportsPanel');
+      const adminPanel = document.getElementById('dashAdminPanel');
+
+      const tabOrders = document.getElementById('dashTabOrders');
+      const tabReports = document.getElementById('dashTabReports');
+      const tabAdmin = document.getElementById('dashTabAdmin');
+
+      const inactiveClass = 'px-4 py-2 rounded-full text-xs font-semibold bg-zen-elevated text-zen-text border border-zen-border hover:border-zen-gold/40 transition cursor-pointer';
+      const activeClass = 'px-4 py-2 rounded-full text-xs font-bold bg-zen-gold text-zen-bg transition cursor-pointer';
+
+      ordersPanel.classList.toggle('hidden', tab !== 'orders');
+      reportsPanel.classList.toggle('hidden', tab !== 'reports');
+      adminPanel.classList.toggle('hidden', tab !== 'admin');
+
+      tabOrders.className = tab === 'orders' ? activeClass : inactiveClass;
+      tabReports.className = tab === 'reports' ? activeClass : inactiveClass;
+      if (!tabAdmin.classList.contains('hidden')) {
+        tabAdmin.className = tab === 'admin' ? activeClass : inactiveClass;
+      }
+    }
+
+    function renderClientWorkspace() {
+      const isAdmin = currentClientEmail === 'zenclubhub@gmail.com';
+      const userOrders = isAdmin
+        ? allOrdersCache
+        : allOrdersCache.filter(o => (o.clientEmail || '').toLowerCase() === currentClientEmail || (o.clientEmail || '').toLowerCase() === 'demo.client@zenclub.org');
+
+      const completedReports = userOrders.filter(o => Number(o.stage) === 4 && o.reportBody);
+      document.getElementById('dashboardSummaryCounts').textContent =
+        `${userOrders.length} total orders • ${completedReports.length} published executive reports ready to read`;
+
+      // Render My Orders (4-stage tracker)
+      const ordersContainer = document.getElementById('clientOrdersListContainer');
+      if (userOrders.length === 0) {
+        ordersContainer.innerHTML = `<div class="p-6 rounded-2xl bg-zen-bg/60 border border-zen-border text-xs text-zen-muted">No orders found yet. Email your research request to <strong class="text-zen-gold">zenclubhub@gmail.com</strong> to begin.</div>`;
+      } else {
+        ordersContainer.innerHTML = userOrders.map(order => {
+          const stageNum = Math.min(4, Math.max(1, Number(order.stage) || 1));
+          const progressBars = [1, 2, 3, 4].map(step => {
+            const done = step <= stageNum;
+            return `
+              <div class="flex-1">
+                <div class="h-2 rounded-full ${done ? 'bg-zen-gold' : 'bg-zen-bg border border-zen-border'}"></div>
+                <p class="text-[10px] mt-1.5 ${done ? 'text-zen-text font-semibold' : 'text-zen-muted'}">${STAGE_LABELS[step - 1]}</p>
+              </div>
+            `;
+          }).join('');
+
+          const readBtnHtml = (stageNum === 4 && order.reportBody)
+            ? `<button type="button" data-read-order-id="${order.id}" class="read-report-trigger px-4 py-2 rounded-full bg-zen-gold hover:bg-zen-goldLight text-zen-bg font-bold text-xs transition cursor-pointer">Read Executive Report</button>`
+            : `<span class="text-xs text-zen-muted italic">Est. delivery: ${order.estimatedDelivery || '48–72 hours'}</span>`;
+
+          return `
+            <div class="p-5 rounded-2xl bg-zen-bg/75 border border-zen-border space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-zen-gold bg-zen-elevated px-2.5 py-0.5 rounded-full border border-zen-gold/30">${order.id}</span>
+                    <span class="text-xs text-zen-muted">${order.topic}</span>
+                    <span class="text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full">Cost: ${order.cost || '$0'}</span>
+                  </div>
+                  <h5 class="font-serif text-base sm:text-lg font-bold text-zen-text mt-2">${order.title}</h5>
+                </div>
+                <div>${readBtnHtml}</div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                ${progressBars}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render My Executive Reports
+      const reportsGrid = document.getElementById('clientReportsGridContainer');
+      if (completedReports.length === 0) {
+        reportsGrid.innerHTML = `<div class="sm:col-span-2 p-6 rounded-2xl bg-zen-bg/60 border border-zen-border text-xs text-zen-muted">Your published reports will appear here once Stage 4 is complete.</div>`;
+      } else {
+        reportsGrid.innerHTML = completedReports.map(rep => `
+          <div class="p-5 rounded-2xl bg-zen-bg/75 border border-zen-border hover:border-zen-gold/50 transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold text-zen-gold">${rep.id}</span>
+                <span class="text-[11px] text-zen-muted">${rep.topic}</span>
+              </div>
+              <h5 class="font-serif text-base font-bold text-zen-text leading-snug">${rep.title}</h5>
+              <p class="text-xs text-zen-muted mt-2 line-clamp-3">${(rep.reportBody || '').slice(0, 155)}...</p>
+            </div>
+            <button type="button" data-read-order-id="${rep.id}" class="read-report-trigger w-full py-2.5 rounded-full bg-zen-elevated hover:bg-zen-gold hover:text-zen-bg text-zen-text border border-zen-gold/40 font-semibold text-xs transition cursor-pointer">
+              Open Executive Report Reader
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Attach click handlers to all "Read Report" triggers
+      document.querySelectorAll('.read-report-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-read-order-id');
+          const found = allOrdersCache.find(o => o.id === targetId);
+          if (found) openReportReader(found);
+        });
+      });
+
+      // Render Admin Global Orders List if admin
+      if (isAdmin) {
+        renderAdminOrdersList();
+      }
+    }
+
+    function renderAdminOrdersList() {
+      const container = document.getElementById('adminAllOrdersList');
+      if (!container) return;
+
+      container.innerHTML = allOrdersCache.map(ord => `
+        <div class="p-4 rounded-xl bg-zen-bg/70 border border-zen-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-bold text-zen-gold">${ord.id} &bull; <span class="text-zen-text">${ord.clientEmail}</span></div>
+            <div class="text-zen-muted mt-0.5">${ord.title} (${ord.topic})</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select data-admin-stage-order="${ord.id}" class="admin-stage-updater px-3 py-1.5 rounded-lg bg-zen-surface border border-zen-border text-zen-text text-xs">
+              <option value="1" ${Number(ord.stage) === 1 ? 'selected' : ''}>Stage 1: Received</option>
+              <option value="2" ${Number(ord.stage) === 2 ? 'selected' : ''}>Stage 2: Synthesis</option>
+              <option value="3" ${Number(ord.stage) === 3 ? 'selected' : ''}>Stage 3: Drafting</option>
+              <option value="4" ${Number(ord.stage) === 4 ? 'selected' : ''}>Stage 4: Published</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.admin-stage-updater').forEach(sel => {
+        sel.addEventListener('change', async () => {
+          const orderId = sel.getAttribute('data-admin-stage-order');
+          const newStage = Number(sel.value);
+          const target = allOrdersCache.find(o => o.id === orderId);
+          if (target) {
+            target.stage = newStage;
+            target.estimatedDelivery = newStage === 4 ? 'Delivered' : 'In Progress';
+            if (firebaseReady && db && auth?.currentUser) {
+              try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'zenclub_orders', orderId), {
+                  stage: newStage,
+                  estimatedDelivery: target.estimatedDelivery
+                });
+              } catch (e) {
+                console.warn('Stage update error:', e.message);
+              }
+            }
+            renderClientWorkspace();
+            showToast(`Updated ${orderId} to Stage ${newStage}`);
+          }
+        });
+      });
+    }
+
+    async function handleAdminCreateOrPublish(e) {
+      e.preventDefault();
+      const targetEmail = document.getElementById('adminTargetClientEmail').value.trim().toLowerCase();
+      const orderId = document.getElementById('adminOrderIdInput').value.trim().toUpperCase();
+      const topic = document.getElementById('adminTopicSelect').value;
+      const stage = Number(document.getElementById('adminStageSelect').value);
+      const title = document.getElementById('adminBriefTitleInput').value.trim();
+      const estDelivery = document.getElementById('adminEstDeliveryInput').value.trim() || '48 hours';
+      const reportBody = document.getElementById('adminReportBodyInput').value.trim();
+
+      const newRecord = {
+        id: orderId,
+        clientEmail: targetEmail,
+        topic,
+        title,
+        stage,
+        estimatedDelivery: stage === 4 ? 'Delivered' : estDelivery,
+        cost: '$0',
+        updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        reportBody
+      };
+
+      const existingIdx = allOrdersCache.findIndex(o => o.id === orderId);
+      if (existingIdx >= 0) {
+        allOrdersCache[existingIdx] = newRecord;
+      } else {
+        allOrdersCache.unshift(newRecord);
+      }
+
+      if (firebaseReady && db && auth?.currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'zenclub_orders', orderId), newRecord);
+        } catch (err) {
+          console.warn('Firestore save warning:', err.message);
+        }
+      }
+
+      renderClientWorkspace();
+      showToast(`Saved & published ${orderId} for ${targetEmail}`);
+      e.target.reset();
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. GUEST QUICK ORDER LOOKUP
+    // -----------------------------------------------------------------------
+    async function handleGuestOrderLookup(e) {
+      e.preventDefault();
+      const rawId = document.getElementById('guestOrderInput').value.trim().toUpperCase();
+      const resultBox = document.getElementById('guestOrderResultBox');
+      if (!rawId) return;
+
+      let found = allOrdersCache.find(o => o.id.toUpperCase() === rawId);
+      if (!found && firebaseReady && db && auth?.currentUser) {
+        try {
+          const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'zenclub_orders', rawId));
+          if (snap.exists()) {
+            found = { id: snap.id, ...snap.data() };
+          }
+        } catch (err) {
+          console.warn('Lookup fallback:', err.message);
+        }
+      }
+
+      resultBox.classList.remove('hidden');
+      if (!found) {
+        resultBox.innerHTML = `<p class="text-rose-300">No order found for <strong>${rawId}</strong>. Try <code class="text-zen-gold">ZEN-2026-841</code> or <code class="text-zen-gold">ZEN-2026-859</code>, or email <strong class="text-zen-gold">zenclubhub@gmail.com</strong>.</p>`;
+        return;
+      }
+
+      const stageIdx = Math.min(4, Math.max(1, Number(found.stage) || 1));
+      resultBox.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zen-gold">${found.id}</span>
+            <span class="text-emerald-300 font-semibold">Cost: ${found.cost || '$0'}</span>
+          </div>
+          <p class="font-serif font-bold text-zen-text">${found.title}</p>
+          <p class="text-zen-muted">Current Milestone: <strong class="text-zen-text">${STAGE_LABELS[stageIdx - 1]}</strong></p>
+          <p class="text-zen-muted">Delivery Status: <strong class="text-zen-gold">${found.estimatedDelivery}</strong></p>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. AI CLIENT SUPPORT CHATBOT
+    // -----------------------------------------------------------------------
+    function appendChatBubble(role, text) {
+      const stream = document.getElementById('chatMessagesStream');
+      if (!stream) return;
+
+      const safeHtml = text
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\n/g, '<br/>');
 
-      if (sender === 'user') {
-        wrapper.className = 'flex justify-end';
-        wrapper.innerHTML = `
-          <div class="max-w-[82%] p-3.5 rounded-2xl rounded-tr-none bg-cream-50 text-forest-950 font-medium text-xs sm:text-sm leading-relaxed shadow-sm">
-            ${escaped}
-          </div>
-        `;
-      } else {
-        wrapper.className = 'flex items-start gap-2.5';
-        wrapper.innerHTML = `
-          <div class="w-7 h-7 rounded-full bg-forest-700 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">Z</div>
-          <div class="max-w-[84%] p-3.5 rounded-2xl rounded-tl-none bg-forest-850 border border-emerald-800/50 text-cream-100 text-xs sm:text-sm leading-relaxed">
-            ${escaped}
-          </div>
-        `;
-      }
-      container.appendChild(wrapper);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function appendTypingIndicator() {
-      const container = document.getElementById('chatMessagesContainer');
-      const id = 'typing-' + Date.now();
       const div = document.createElement('div');
-      div.id = id;
-      div.className = 'flex items-start gap-2.5';
-      div.innerHTML = `
-        <div class="w-7 h-7 rounded-full bg-forest-700 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0">Z</div>
-        <div class="px-4 py-3 rounded-2xl rounded-tl-none bg-forest-850 border border-emerald-800/50 flex items-center gap-1.5">
-          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-        </div>
-      `;
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-      return id;
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = `<div class="max-w-[82%] p-3 rounded-2xl rounded-tr-none bg-zen-gold text-zen-bg font-semibold leading-relaxed shadow-sm">${safeHtml}</div>`;
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-zen-elevated text-zen-gold border border-zen-gold/30 flex items-center justify-center text-xs font-bold shrink-0">Z</div>
+          <div class="max-w-[84%] p-3.5 rounded-2xl rounded-tl-none bg-zen-surface border border-zen-border text-zen-text leading-relaxed">${safeHtml}</div>
+        `;
+      }
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
     }
 
-    function removeTypingIndicator(id) {
-      const el = document.getElementById(id);
-      if (el) el.remove();
+    function generateSupportReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes('0$') || q.includes('$0') || q.includes('free') || q.includes('cost') || q.includes('price')) {
+        return 'At **ZenClub Think Tank**, our founding commitment is: **We complete your request at the cost of 0$**. Simply email your research question to **zenclubhub@gmail.com** and our analysts will prepare your brief at zero charge.';
+      }
+      if (q.includes('email') || q.includes('request') || q.includes('submit') || q.includes('send')) {
+        return 'All research requests are submitted directly via email to **zenclubhub@gmail.com**. Click **Request this research** on any of our 17 subjects to auto-format your email draft or copy it directly for Gmail.';
+      }
+      if (q.includes('track') || q.includes('order') || q.includes('status') || q.includes('login') || q.includes('report')) {
+        return 'Click **Client Login** in the top bar to sign into the Client Portal (or use **One-Click Demo Client Login**). You can also look up order IDs like **ZEN-2026-841** or **ZEN-2026-859** directly in the Quick Order Lookup box.';
+      }
+      if (q.includes('time') || q.includes('turnaround') || q.includes('long') || q.includes('fast')) {
+        return 'Rapid Situation Briefs and National News dossiers are typically completed within **24–48 hours**, while deep-dive policy, geopolitical, and constitutional briefs take **48–96 hours** — always at **$0 cost**.';
+      }
+      if (q.includes('topic') || q.includes('subject') || q.includes('17')) {
+        return 'We cover **17 specialized domains** grouped into Core & Humanities, Law, Policy & Society, and Tech, Security & Trade — including Geopolitics, Economics, AI Policy, Constitutional Law, and Supply Chains.';
+      }
+      return 'Welcome to **ZenClub Think Tank** (*We complete your request at the cost of 0$*). You can email any research question directly to **zenclubhub@gmail.com**, or open the **Client Portal** to track orders and read completed briefs.';
     }
 
-    async function fetchGeminiConciergeReply(userQuery) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    function sendChatbotMessage(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      appendChatBubble('user', text);
+      setTimeout(() => {
+        appendChatBubble('bot', generateSupportReply(text));
+      }, 280);
+    }
 
-      const subjectNames = SUBJECTS_DATA.map(s => s.title).join(', ');
-      const systemPrompt = `You are the ZenClub Think Tank Client Support & Research Concierge.
-Be concise, authoritative, helpful, and executive in tone (max 3-4 short sentences).
-ZenClub Think Tank slogan: "We complete your request at the cost of 0$". All research briefs are completed at 0$ cost.
-IMPORTANT: Research requests are NOT submitted inside the website database; clients submit all research requests directly by email to zenclubhub@gmail.com (either using the Request modal's "Send Request to zenclubhub@gmail.com" / "Copy Email Draft & Address" buttons or emailing zenclubhub@gmail.com directly).
-ZenClub Think Tank offers bespoke research across 17 subjects: ${subjectNames}.
-Turnaround times: 24-48 hours for Rapid Situation Briefs and National news research; 48-96 hours for Deep-Dive Sector Dossiers and Legal/Technical briefs.
-Clients can click "Client Login" (or One-Click Demo Access) to read completed sample reports and track orders using Order IDs like ZEN-2026-841 or ZEN-2026-859.`;
+    // -----------------------------------------------------------------------
+    // 11. WIRE ALL EVENT LISTENERS CLEANLY ON DOM READY
+    // -----------------------------------------------------------------------
+    function wireAllEventListeners() {
+      // Top Copy Email
+      document.getElementById('copyTopEmailBtn')?.addEventListener('click', () => {
+        copyTextToClipboard('zenclubhub@gmail.com', 'Copied zenclubhub@gmail.com to clipboard');
+      });
 
-      chatHistory.push({ role: 'user', parts: [{ text: userQuery }] });
+      // Header Buttons (Menu, Client Login, Track Order)
+      document.getElementById('headerMenuBtn')?.addEventListener('click', openMenuDrawer);
+      document.getElementById('footerMenuBtn')?.addEventListener('click', openMenuDrawer);
+      document.getElementById('closeMenuDrawerBtn')?.addEventListener('click', closeMenuDrawer);
+      document.getElementById('menuDrawerBackdrop')?.addEventListener('click', closeMenuDrawer);
 
-      const payload = {
-        contents: chatHistory,
-        systemInstruction: { parts: [{ text: systemPrompt }] }
-      };
+      document.getElementById('headerClientLoginBtn')?.addEventListener('click', () => openClientPortal('orders'));
+      document.getElementById('headerTrackOrderBtn')?.addEventListener('click', () => openClientPortal('orders'));
+      document.getElementById('heroClientPortalBtn')?.addEventListener('click', () => openClientPortal('reports'));
+      document.getElementById('footerPortalBtn')?.addEventListener('click', () => openClientPortal('orders'));
 
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            chatHistory.push({ role: 'model', parts: [{ text }] });
-            return text;
+      // Menu Navigation Items
+      document.querySelectorAll('.menu-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-menu-action');
+          closeMenuDrawer();
+          if (action === 'home-top') {
+            document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' });
+          } else if (action === 'home-explorer') {
+            document.getElementById('subject-explorer')?.scrollIntoView({ behavior: 'smooth' });
+          } else if (action === 'home-standards') {
+            document.getElementById('standards')?.scrollIntoView({ behavior: 'smooth' });
+          } else if (action === 'portal-auth') {
+            openClientPortal('orders');
+          } else if (action === 'portal-reports') {
+            openClientPortal('reports');
+          } else if (action === 'portal-orders') {
+            openClientPortal('orders');
+          } else if (action === 'email-composer') {
+            openEmailComposer(activeSubjectId);
+          } else if (action === 'open-chatbot') {
+            toggleChatbot(true);
           }
+        });
+      });
+
+      // Category Filter Tabs
+      document.querySelectorAll('#categoryFilterBar .filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('#categoryFilterBar .filter-tab').forEach(t => {
+            const isSel = t === tab;
+            t.className = isSel
+              ? 'filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-zen-elevated text-zen-gold border border-zen-gold/30 transition cursor-pointer'
+              : 'filter-tab px-3 py-1.5 rounded-xl text-xs font-medium text-zen-muted hover:text-zen-text transition cursor-pointer';
+          });
+          renderSubjectExplorer();
+        });
+      });
+
+      // Subject Explorer Action Buttons
+      document.getElementById('requestThisResearchBtn')?.addEventListener('click', () => {
+        const subj = SUBJECTS_DATA.find(s => s.id === activeSubjectId) || SUBJECTS_DATA[0];
+        const cleanSample = subj.example.replace(/^For example:\s*/i, '');
+        openEmailComposer(subj.id, cleanSample);
+      });
+
+      document.getElementById('askAiAboutTopicBtn')?.addEventListener('click', () => {
+        const subj = SUBJECTS_DATA.find(s => s.id === activeSubjectId) || SUBJECTS_DATA[0];
+        toggleChatbot(true);
+        sendChatbotMessage(`Tell me about ${subj.title} at ZenClub Think Tank.`);
+      });
+
+      // Hero & Dashboard Email Request Triggers
+      document.getElementById('heroEmailRequestBtn')?.addEventListener('click', () => openEmailComposer(activeSubjectId));
+      document.getElementById('dashNewEmailRequestBtn')?.addEventListener('click', () => {
+        closeClientPortal();
+        openEmailComposer(activeSubjectId);
+      });
+
+      // Direct Email Request Modal Controls
+      document.getElementById('closeEmailModalBtn')?.addEventListener('click', closeEmailComposer);
+      document.getElementById('emailRequestBackdrop')?.addEventListener('click', closeEmailComposer);
+
+      document.getElementById('directEmailForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { emailSubject, emailBody } = buildEmailComposerDraft();
+        const mailtoLink = `mailto:zenclubhub@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        showToast('Opening email client addressed to zenclubhub@gmail.com...');
+        window.location.href = mailtoLink;
+      });
+
+      document.getElementById('copyEmailDraftBtn')?.addEventListener('click', () => {
+        const { emailSubject, emailBody } = buildEmailComposerDraft();
+        const fullText = `To: zenclubhub@gmail.com\nSubject: ${emailSubject}\n\n${emailBody}`;
+        copyTextToClipboard(fullText, 'Copied email draft & zenclubhub@gmail.com — ready to paste into Gmail!');
+      });
+
+      // Client Portal Modal Controls
+      document.getElementById('closeClientPortalBtn')?.addEventListener('click', closeClientPortal);
+      document.getElementById('clientPortalBackdrop')?.addEventListener('click', closeClientPortal);
+
+      document.getElementById('authTabSignIn')?.addEventListener('click', () => setAuthMode('signin'));
+      document.getElementById('authTabRegister')?.addEventListener('click', () => setAuthMode('register'));
+      document.getElementById('firebaseAuthForm')?.addEventListener('submit', handleFirebaseAuthSubmit);
+      document.getElementById('oneClickDemoBtn')?.addEventListener('click', activateOneClickDemo);
+      document.getElementById('portalSignOutBtn')?.addEventListener('click', handleClientSignOut);
+
+      document.getElementById('guestOrderLookupForm')?.addEventListener('submit', handleGuestOrderLookup);
+
+      document.getElementById('dashTabOrders')?.addEventListener('click', () => switchDashboardTab('orders'));
+      document.getElementById('dashTabReports')?.addEventListener('click', () => switchDashboardTab('reports'));
+      document.getElementById('dashTabAdmin')?.addEventListener('click', () => switchDashboardTab('admin'));
+      document.getElementById('adminCreateOrderForm')?.addEventListener('submit', handleAdminCreateOrPublish);
+
+      // Executive Report Reader Controls
+      document.getElementById('closeReportReaderBtn')?.addEventListener('click', closeReportReader);
+      document.getElementById('reportReaderBackdrop')?.addEventListener('click', closeReportReader);
+
+      document.getElementById('downloadReportTxtBtn')?.addEventListener('click', () => {
+        if (!activeReaderOrder) return;
+        const content =
+          `ZENCLUB THINK TANK — EXECUTIVE RESEARCH BRIEF\n` +
+          `We complete your request at the cost of 0$\n` +
+          `Official Contact: zenclubhub@gmail.com\n` +
+          `=================================================================\n` +
+          `Order ID: ${activeReaderOrder.id}\n` +
+          `Topic: ${activeReaderOrder.topic}\n` +
+          `Title: ${activeReaderOrder.title}\n` +
+          `=================================================================\n\n` +
+          `${activeReaderOrder.reportBody || ''}`;
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${activeReaderOrder.id || 'ZenClub-Report'}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${activeReaderOrder.id}.txt`);
+      });
+
+      // AI Client Support Chatbot Controls
+      document.getElementById('toggleChatbotBtn')?.addEventListener('click', () => toggleChatbot());
+      document.getElementById('closeChatbotBtn')?.addEventListener('click', () => toggleChatbot(false));
+
+      document.getElementById('chatbotForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chatbotInput');
+        if (!inp) return;
+        const val = inp.value;
+        inp.value = '';
+        sendChatbotMessage(val);
+      });
+
+      document.querySelectorAll('.quick-chat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const prompt = chip.getAttribute('data-quick-chat');
+          if (prompt) sendChatbotMessage(prompt);
+        });
+      });
+
+      // Escape key closes active modals/drawers
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMenuDrawer();
+          closeEmailComposer();
+          closeClientPortal();
+          closeReportReader();
         }
-        await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
-      }
-      throw new Error('Fallback triggered');
+      });
     }
 
-    function generateLocalConciergeFallback(q) {
-      const lower = q.toLowerCase();
-      if (lower.includes('0$') || lower.includes('cost') || lower.includes('price') || lower.includes('free')) {
-        return 'At **ZenClub Think Tank**, our core promise is simple: **We complete your request at the cost of 0$**. Send your research question directly to **zenclubhub@gmail.com**.';
-      }
-      if (lower.includes('email') || lower.includes('gmail') || lower.includes('send') || lower.includes('submit') || lower.includes('request')) {
-        return 'All research requests are sent directly via email to **zenclubhub@gmail.com**. Click **Request this research** on any topic to auto-format your email or copy the draft to paste into Gmail.';
-      }
-      if (lower.includes('ai') || lower.includes('chip') || lower.includes('tech')) {
-        return 'Our **Technology & AI policy** track covers semiconductor export controls, compute governance, and data sovereignty, typically delivered within **48–72 hours** at **0$** cost via **zenclubhub@gmail.com**.';
-      }
-      if (lower.includes('track') || lower.includes('order') || lower.includes('login') || lower.includes('report')) {
-        return 'Click **Client Login** in the top bar (or open **Menu → Live Order Tracking**) to inspect milestone progress by Order ID (such as **ZEN-2026-859**) and read completed reports.';
-      }
-      return 'Welcome to **ZenClub Think Tank** — *We complete your request at the cost of 0$*. Explore our 17 subjects and email your research request directly to **zenclubhub@gmail.com**.';
-    }
+    // Boot Application
+    populateSubjectDropdowns();
+    renderSubjectExplorer();
+    wireAllEventListeners();
+    initFirebaseBackend();
   </script>
 </body>
 </html>
-
-
